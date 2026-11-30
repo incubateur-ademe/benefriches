@@ -16,14 +16,10 @@ const site1: UserSiteEvaluation = {
   isExpressSite: false,
   isEditable: true,
   notEditableReason: null,
-  reconversionProjects: {
-    total: 2,
-    lastProjects: [
-      { id: "p1", name: "Project 1", projectType: "URBAN_PROJECT", isExpressProject: false },
-      { id: "p2", name: "Project 2", projectType: "URBAN_PROJECT", isExpressProject: false },
-    ],
-  },
-  compatibilityEvaluation: { top3Usages: [] },
+  reconversionProjects: [
+    { id: "p1", name: "Project 1", projectType: "URBAN_PROJECT", isExpressProject: false },
+    { id: "p2", name: "Project 2", projectType: "URBAN_PROJECT", isExpressProject: false },
+  ],
 };
 
 const site2: UserSiteEvaluation = {
@@ -33,8 +29,7 @@ const site2: UserSiteEvaluation = {
   isExpressSite: false,
   isEditable: true,
   notEditableReason: null,
-  reconversionProjects: { total: 0, lastProjects: [] },
-  compatibilityEvaluation: { top3Usages: [] },
+  reconversionProjects: [],
 };
 
 describe("evaluationsList reducer", () => {
@@ -81,7 +76,7 @@ describe("evaluationsList reducer", () => {
     expect(store.getState().evaluationsList.siteEvaluations).toEqual([site2]);
   });
 
-  it("removes a project from a site's last projects when it is removed from the evaluation list", () => {
+  it("removes a project from a site's projects when it is removed from the evaluation list", () => {
     const store = createStore(getTestAppDependencies(), {
       evaluationsList: {
         loadingState: "success",
@@ -92,12 +87,9 @@ describe("evaluationsList reducer", () => {
     store.dispatch(projectRemovedFromEvaluationList({ siteId: "site-1", projectId: "p1" }));
 
     const [updatedSite1, updatedSite2] = store.getState().evaluationsList.siteEvaluations;
-    expect(updatedSite1?.reconversionProjects).toEqual({
-      total: 1,
-      lastProjects: [
-        { id: "p2", name: "Project 2", projectType: "URBAN_PROJECT", isExpressProject: false },
-      ],
-    });
+    expect(updatedSite1?.reconversionProjects).toEqual([
+      { id: "p2", name: "Project 2", projectType: "URBAN_PROJECT", isExpressProject: false },
+    ]);
     expect(updatedSite2).toEqual(site2);
   });
 

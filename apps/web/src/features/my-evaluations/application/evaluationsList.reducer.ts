@@ -38,10 +38,9 @@ const evaluationsListReducer = createReducer(initialState, (builder) => {
       (siteEval) => siteEval.siteId === action.payload.siteId,
     );
     if (state.siteEvaluations[index]) {
-      state.siteEvaluations[index].reconversionProjects.lastProjects = state.siteEvaluations[
+      state.siteEvaluations[index].reconversionProjects = state.siteEvaluations[
         index
-      ].reconversionProjects.lastProjects.filter(({ id }) => id !== action.payload.projectId);
-      state.siteEvaluations[index].reconversionProjects.total -= 1;
+      ].reconversionProjects.filter(({ id }) => id !== action.payload.projectId);
     }
   });
 });

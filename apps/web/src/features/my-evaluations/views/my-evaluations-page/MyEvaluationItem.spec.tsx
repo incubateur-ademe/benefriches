@@ -23,8 +23,7 @@ const evaluation: UserSiteEvaluation = {
   isExpressSite: true,
   isEditable: false,
   notEditableReason: "NOT_CUSTOM",
-  reconversionProjects: { total: 0, lastProjects: [] },
-  compatibilityEvaluation: { top3Usages: [] },
+  reconversionProjects: [],
 };
 
 describe("MyEvaluationItem", () => {

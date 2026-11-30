@@ -12,8 +12,14 @@ describe("selectMyEvaluationsViewData", () => {
       isExpressSite: false,
       isEditable: true,
       notEditableReason: null,
-      reconversionProjects: { total: 1, lastProjects: [] },
-      compatibilityEvaluation: { top3Usages: [] },
+      reconversionProjects: [
+        {
+          id: "project-1",
+          name: "My project",
+          projectType: "URBAN_PROJECT" as const,
+          isExpressProject: false,
+        },
+      ],
     };
 
     const store = createStore(getTestAppDependencies(), {

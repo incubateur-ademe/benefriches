@@ -1,3 +1,5 @@
+import type { GetUserSiteEvaluationsResponseDto } from "shared";
+
 import type { SiteEvaluationGateway } from "../../application/evaluationsList.actions";
 import type { UserSiteEvaluation } from "../../core/types";
 
@@ -7,7 +9,7 @@ export class HttpSiteEvaluationApi implements SiteEvaluationGateway {
 
     if (!response.ok) throw new Error(`Error while fetching site evaluation list`);
 
-    const jsonResponse = (await response.json()) as UserSiteEvaluation[];
+    const jsonResponse = (await response.json()) as GetUserSiteEvaluationsResponseDto;
     return jsonResponse;
   }
 }
