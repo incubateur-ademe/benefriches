@@ -89,3 +89,5 @@ Single file (paths are relative to the app directory):
 ## Git
 
 Trunk-based: every push to `main` runs CI and deploys to staging; production deploy is manual, and a successful production deploy posts a release note to Teams. Don't bypass the pre-commit hook with `--no-verify`: a hook blocks it in Claude and trusted Codex sessions, not in other agents or untrusted Codex sessions.
+
+Commits follow conventional commits, `type(scope): subject`, where the type is one of `feat`, `fix`, `refactor`, `test`, `docs` or `chore` and the scope is the workspace touched (`web`, `api`, `shared`, `e2e-tests`, `agents`; omit it when a change spans several). Write the subject in the imperative, lower-case, and keep commits small: one coherent step each.
