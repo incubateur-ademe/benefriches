@@ -1,9 +1,15 @@
+import type { ClassValue } from "@/shared/views/clsx";
+import classNames from "@/shared/views/clsx";
 import Badge from "@/shared/views/components/Badge/Badge";
 import InfoTooltip from "@/shared/views/components/InfoTooltip/InfoTooltip";
 
-const ExpressProjectTooltipBadge = () => {
+type Props = {
+  className?: ClassValue;
+};
+
+const ExpressProjectTooltipBadge = ({ className = "my-2 shrink-1 sm:ml-3" }: Props) => {
   return (
-    <Badge small className="my-2 shrink-1 sm:ml-3 py-0.5" style="blue">
+    <Badge small className={classNames(className, "py-0.5")} style="blue">
       <span className="mr-1 whitespace-nowrap">Projet démo</span>
       <InfoTooltip
         title="⚠️ Attention, cette évaluation comporte des limites.
