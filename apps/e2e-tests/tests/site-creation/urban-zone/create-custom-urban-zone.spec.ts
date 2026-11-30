@@ -1,7 +1,7 @@
 import { asSquareMeters } from "../../../fixtures/helpers/format.helpers";
 import { test } from "../fixtures";
 
-test.describe("site creation - urban zone - custom mode", { tag: "@external" }, () => {
+test.describe("site creation - urban zone - custom mode", () => {
   test("allows authenticated user to create an urban zone site with activity park manager", async ({
     myEvaluationsPage,
     siteCreationPage,

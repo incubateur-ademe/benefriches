@@ -1,7 +1,7 @@
 import { asSquareMeters } from "../../../fixtures/helpers/format.helpers";
 import { test } from "../fixtures";
 
-test.describe("site creation - natural area - express mode", { tag: "@external" }, () => {
+test.describe("site creation - natural area - express mode", () => {
   test("allows authenticated user to create a natural area site via express mode", async ({
     myEvaluationsPage,
     siteCreationPage,

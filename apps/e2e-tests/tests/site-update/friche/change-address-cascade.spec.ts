@@ -1,6 +1,6 @@
 import { test } from "../fixtures";
 
-test.describe("site update - friche - address change cascade", { tag: "@external" }, () => {
+test.describe("site update - friche - address change cascade", () => {
   test("changing the site commune asks to confirm, resets the local-authority owner and refreshes municipality data", async ({
     siteUpdatePage,
     siteCreationPage,
@@ -48,14 +48,7 @@ test.describe("site update - friche - address change cascade", { tag: "@external
     // data was refetched, not left stale on the old commune ---
     await siteUpdatePage.expectStepTitle(/propriétaire actuel/);
     await municipalityLookup;
-    await authenticatedPage.getByRole("radio", { name: "Une collectivité" }).check({
-      force: true,
-    });
-    await siteCreationPage.expectMunicipalityLocalAuthorityOption("Mairie de Blajan");
-    await authenticatedPage
-      .getByRole("combobox", { name: /type de collectivité/i })
-      .selectOption("municipality");
-    await authenticatedPage.getByRole("button", { name: "Valider" }).click();
+    await siteCreationPage.selectOwnerLocalAuthority("Mairie de Blajan");
 
     // --- Submitting OWNER lands on IS_FRICHE_LEASED, not straight back on the summary: the rest
     // of "Gestion du site" is untouched by the cascade (only OWNER was invalidated) and gets

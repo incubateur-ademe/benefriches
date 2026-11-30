@@ -347,13 +347,9 @@ export class SiteCreationPage {
   }
 
   /**
-   * Waits for the live geo.api.gouv.fr lookup of the site's commune that the local-authority
-   * steps (owner, tenant, operator, urban-zone manager) fire when they open. Until it resolves,
-   * they show generic options ("Mairie") instead of the commune's ("Mairie de Blajan").
-   *
-   * Call it before the action that opens the first such step for a commune, and await it after:
-   * a response that has already arrived can't be waited for. Later steps reuse the fetched data
-   * and make no request.
+   * Waits for the geo.api.gouv.fr lookup of the site's commune, fired when the first
+   * local-authority step opens (later steps reuse the data). Call it before the action that opens
+   * that step and await it after: a response that already arrived can't be waited for.
    */
   waitForMunicipalityLookup(): Promise<void> {
     return this.page
