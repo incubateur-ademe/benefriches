@@ -1,4 +1,5 @@
-// Isolated e2e environment per port slot: `env up <slot>` / `env down` for a worktree.
+// Isolated e2e environment per port slot: `up <slot>` / `down` / `free-slot` for a worktree.
+// Runnable as `node scripts/e2e-stack.ts <command>` (Node type stripping, no dependencies).
 // A slot (0-99) derives every host port and the compose project name, so stacks of
 // different slots run side by side. Env up writes `.e2e-stack` at the worktree root:
 // a KEY=value file read by Playwright, the e2e skills, and compose itself (--env-file).
@@ -152,6 +153,9 @@ export async function envUp(worktree: string, slot: number): Promise<EnvUpResult
     await run(cwd, "pnpm", ["install", "--frozen-lockfile"]);
     step = "shared build";
     await run(cwd, "pnpm", ["--filter", "shared", "build"]);
+    step = "playwright browser";
+    // Only the projects of apps/e2e-tests/playwright.config.ts: chromium.
+    await run(cwd, "pnpm", ["--filter", "e2e-tests", "exec", "playwright", "install", "chromium"]);
     step = "compose up";
     const up = ["--progress", "quiet", "up", "-d", "--build", "--wait", "--renew-anon-volumes"];
     try {
@@ -176,7 +180,7 @@ export async function envUp(worktree: string, slot: number): Promise<EnvUpResult
     const lines = Object.entries(vars).map(([k, v]) => `${k}=${v}`);
     await writeFile(
       envFile,
-      `# e2e stack of port slot ${slot}, written by adws/env.ts\n${lines.join("\n")}\n`,
+      `# e2e stack of port slot ${slot}, written by scripts/e2e-stack.ts\n${lines.join("\n")}\n`,
     );
     return { outcome: "ready", envFile, vars };
   } catch (error) {
@@ -231,11 +235,13 @@ async function main(argv: string[]) {
     const result = await envUp(worktree, slot);
     console.log(JSON.stringify(result, null, 2));
     process.exitCode = result.outcome === "ready" ? 0 : 1;
+  } else if (command === "free-slot") {
+    console.log(String(await freeSlot(worktree)));
   } else if (command === "down") {
     await envDown(worktree, slot);
     console.log("e2e stack removed");
   } else {
-    console.error("usage: node adws/env.ts up <slot> | down [slot] [--worktree <dir>]");
+    console.error("usage: node scripts/e2e-stack.ts up <slot> | down [slot] | free-slot [--worktree <dir>]");
     process.exitCode = 2;
   }
 }

@@ -23,6 +23,7 @@
     "agent-config:sync": "node scripts/sync-agent-config.mjs",
     "agent-config:check": "node scripts/sync-agent-config.mjs --check",
     "env-files:check": "node scripts/check-env-files.mjs",
+    "e2e-stack:test:integration": "node --test scripts/e2e-stack.integration-spec.ts",
     "test:scripts": "node --test \"scripts/**/*.spec.mjs\" \".tooling/**/*.spec.mjs\" \".claude/hooks/**/*.spec.mjs\""
   },
   "devDependencies": {

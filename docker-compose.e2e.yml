@@ -1,5 +1,5 @@
 # No project name or named volume: each stack is named by COMPOSE_PROJECT_NAME (default in
-# .env.e2e, per port slot in the .e2e-stack file written by `node adws/env.ts up <slot>`) and
+# .env.e2e, per port slot in the .e2e-stack file written by `node scripts/e2e-stack.ts up <slot>`) and
 # keeps its database in an anonymous volume that `down -v` removes.
 services:
   postgres:

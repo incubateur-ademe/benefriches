@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 
-import { ENV_FILE, envDown, envUp, portsForSlot } from "./env.ts";
+import { ENV_FILE, envDown, envUp, portsForSlot } from "./e2e-stack.ts";
 
 const repo = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
 const git = (...args: string[]) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" });
@@ -16,7 +16,7 @@ const sh = (cwd: string, cmd: string, args: string[]) =>
   execFileSync(cmd, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 
 const [SLOT_A, SLOT_B, SLOT_TAKEN, SLOT_BROKEN] = [92, 93, 94, 95];
-const tmp = mkdtempSync(join(tmpdir(), "adw-env-"));
+const tmp = mkdtempSync(join(tmpdir(), "e2e-stack-"));
 const worktreeA = join(tmp, "a");
 const worktreeB = join(tmp, "b");
 
@@ -78,7 +78,7 @@ describe("e2e environment per port slot", { timeout: 20 * 60_000 }, () => {
   });
 
   it("removes containers and volume on env down, and the next env up starts empty", async () => {
-    psql(worktreeA, "create table adw_marker (id int)");
+    psql(worktreeA, "create table e2e_marker (id int)");
     const volume = sh(repo, "docker", [
       "inspect",
       `benefriches-e2e-${SLOT_A}-postgres-1`,
@@ -92,7 +92,7 @@ describe("e2e environment per port slot", { timeout: 20 * 60_000 }, () => {
 
     const again = await envUp(worktreeA, SLOT_A);
     assert.equal(again.outcome, "ready", JSON.stringify(again));
-    assert.equal(psql(worktreeA, "select to_regclass('adw_marker') is null"), "t");
+    assert.equal(psql(worktreeA, "select to_regclass('e2e_marker') is null"), "t");
   });
 
   it("fails with the compose output when a port of the slot is taken", async () => {
@@ -123,7 +123,7 @@ describe("e2e environment per port slot", { timeout: 20 * 60_000 }, () => {
     mkdirSync(join(broken, "packages/shared"), { recursive: true });
     writeFileSync(join(broken, ".env.e2e"), readFileSync(join(repo, ".env.e2e")));
     const root = { name: "broken", private: true, dependencies: { shared: "workspace:*" } };
-    const unpublished = { ...root, dependencies: { "adw-env-no-such-package": "1.0.0" } };
+    const unpublished = { ...root, dependencies: { "e2e-stack-no-such-package": "1.0.0" } };
     writeFileSync(join(broken, "package.json"), JSON.stringify(unpublished));
     writeFileSync(join(broken, "pnpm-workspace.yaml"), "packages:\n  - packages/*\n");
     const shared = {

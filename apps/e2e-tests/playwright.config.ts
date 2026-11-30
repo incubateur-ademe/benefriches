@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 
 import { resolveTargetEnv } from "./target-environment";
 
-// `node adws/env.ts up <slot>` describes its stack in <repo root>/.e2e-stack (BASE_URL,
+// `node scripts/e2e-stack.ts up <slot>` describes its stack in <repo root>/.e2e-stack (BASE_URL,
 // MAILCATCHER_URL, ...). Variables already set in the environment win over the file.
 const E2E_STACK_FILE = resolve(__dirname, "../../.e2e-stack");
 if (existsSync(E2E_STACK_FILE)) process.loadEnvFile(E2E_STACK_FILE);

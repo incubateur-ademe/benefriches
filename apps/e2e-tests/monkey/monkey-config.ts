@@ -118,7 +118,7 @@ export function buildPlaywrightMcpConfig(
 ) {
   return {
     browser: {
-      // No browserName: Playwright MCP drives the installed Google Chrome, as the ADW QA step does.
+      // No browserName: Playwright MCP drives the installed Google Chrome.
       isolated: true,
       launchOptions: { headless: !headed },
       contextOptions: {

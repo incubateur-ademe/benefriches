@@ -8,7 +8,7 @@ allowed-tools: Bash
 
 # Run E2E Tests
 
-Run Playwright against an isolated e2e stack. A stack belongs to a **port slot** (0-99): the slot sets every host port and the compose project name, so stacks of different worktrees run side by side. `node adws/env.ts up <slot>` writes `.e2e-stack` at the repository root (web, API and mail catcher URLs, ports, `DATABASE_URL`, `COMPOSE_PROJECT_NAME`); Playwright reads it, so the tests hit that stack.
+Run Playwright against an isolated e2e stack. A stack belongs to a **port slot** (0-99): the slot sets every host port and the compose project name, so stacks of different worktrees run side by side. `node scripts/e2e-stack.ts up <slot>` writes `.e2e-stack` at the repository root (web, API and mail catcher URLs, ports, `DATABASE_URL`, `COMPOSE_PROJECT_NAME`); Playwright reads it, so the tests hit that stack.
 
 ## Arguments
 
@@ -20,15 +20,15 @@ Run every command from the repository root (the worktree root). Stop and report 
 
 ### 1. Get a stack
 
-If `.e2e-stack` exists, a stack is already up for this worktree (for example started by the ADW runner): `cat .e2e-stack`, use it, and **skip step 3**: its owner tears it down.
+If `.e2e-stack` exists, a stack is already up for this worktree (for example started by an automated runner): `cat .e2e-stack`, use it, and **skip step 3**: its owner tears it down.
 
 Otherwise bring one up. Pick a slot no other worktree uses (`docker ps --format '{{.Names}}' | grep benefriches-e2e-` lists the slots in use); default to `$E2E_SLOT`, else 1. Slot 0 uses the same ports as `make e2e-up`.
 
 ```bash
-node adws/env.ts up <slot>
+node scripts/e2e-stack.ts up <slot>
 ```
 
-It installs dependencies, builds `shared`, builds and starts the stack with a fresh database, health-checks the web app, API, database and mail catcher, then prints JSON:
+It installs dependencies, builds `shared`, installs the Playwright Chromium browser, builds and starts the stack with a fresh database, health-checks the web app, API, database and mail catcher, then prints JSON:
 
 - `"outcome": "ready"`: the stack is up and `.e2e-stack` is written.
 - `"outcome": "env-failed"`: `step`, `command` and `output` say what failed (service logs are appended for compose and health-check failures); the half-started stack has already been removed. Report it and stop: this is an environment problem, not a test failure. If a port is taken, retry with another slot. The full output of every step is in `.e2e-stack.log`.
@@ -54,7 +54,7 @@ The database is reachable from the host at the `DATABASE_URL` of `.e2e-stack`.
 Only if you brought the stack up in step 1 and tests passed:
 
 ```bash
-node adws/env.ts down
+node scripts/e2e-stack.ts down
 ```
 
-It removes the containers and the database volume, and deletes `.e2e-stack`; the next `up` starts from an empty database. If tests failed, keep the stack running and tell the user so they can investigate; they stop it with `node adws/env.ts down` from the repository root.
+It removes the containers and the database volume, and deletes `.e2e-stack`; the next `up` starts from an empty database. If tests failed, keep the stack running and tell the user so they can investigate; they stop it with `node scripts/e2e-stack.ts down` from the repository root.

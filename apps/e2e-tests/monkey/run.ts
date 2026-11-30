@@ -47,7 +47,7 @@ import {
 
 const E2E_TESTS_DIR = resolve(__dirname, "..");
 const RUNS_DIR = join(E2E_TESTS_DIR, "monkey-runs");
-// @playwright/mcp is a root devDependency, shared with the ADW QA step.
+// @playwright/mcp is a root devDependency.
 const PLAYWRIGHT_MCP_BIN = join(
   E2E_TESTS_DIR,
   "..",
