@@ -8,7 +8,7 @@ import { useProjectForm } from "@/features/create-project/views/project-form/use
 
 function ReinstatementExpensesFormContainer() {
   const { onBack, onRequestStepCompletion, selectReinstatementExpensesViewData } = useProjectForm();
-  const { reinstatementExpenses, decontaminatedSurfaceArea } = useAppSelector(
+  const { reinstatementExpenses, defaultValues, decontaminatedSurfaceArea } = useAppSelector(
     selectReinstatementExpensesViewData,
   );
 
@@ -26,10 +26,13 @@ function ReinstatementExpensesFormContainer() {
       hasProjectedDecontamination={Boolean(
         decontaminatedSurfaceArea && decontaminatedSurfaceArea > 0,
       )}
-      initialValues={
+      currentValues={
         reinstatementExpenses
           ? mapReinstatementExpensesToFormValues(reinstatementExpenses)
           : undefined
+      }
+      defaultValues={
+        defaultValues ? mapReinstatementExpensesToFormValues(defaultValues) : undefined
       }
     />
   );

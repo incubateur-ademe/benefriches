@@ -15,6 +15,7 @@ type Props = {
   value:
     | "soilsDistribution"
     | "contaminatedSurfaceArea"
+    | "decontaminatedSurfaceArea"
     | "photovoltaicSurfaceArea"
     | "electricalPowerKwc"
     | "newNatureSoilsSurface"
@@ -56,6 +57,9 @@ const getSiteFeatureValue = ({
       return siteContaminatedSurfaceArea && decontaminatedSurfaceArea
         ? formatSurfaceFn(siteContaminatedSurfaceArea - decontaminatedSurfaceArea)
         : undefined;
+
+    case "decontaminatedSurfaceArea":
+      return decontaminatedSurfaceArea ? formatSurfaceFn(decontaminatedSurfaceArea) : undefined;
 
     case "photovoltaicSurfaceArea":
       return projectDevelopmentPlan.type === "PHOTOVOLTAIC_POWER_PLANT"

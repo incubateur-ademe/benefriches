@@ -10,6 +10,7 @@ import { ReadStateHelper } from "../../../helpers/readState";
 type PVReinstatementExpensesViewData = {
   decontaminatedSurfaceArea: number;
   reinstatementExpenses: ReinstatementExpense[] | undefined;
+  defaultValues: ReinstatementExpense[] | undefined;
 };
 
 export const createSelectPVReinstatementExpensesViewData = (
@@ -20,13 +21,16 @@ export const createSelectPVReinstatementExpensesViewData = (
       steps,
       "RENEWABLE_ENERGY_SOILS_DECONTAMINATION",
     );
-    const reinstatementExpenses =
-      ReadStateHelper.getStepAnswers(steps, "RENEWABLE_ENERGY_EXPENSES_REINSTATEMENT")
-        ?.reinstatementExpenses ??
-      ReadStateHelper.getDefaultAnswers(steps, "RENEWABLE_ENERGY_EXPENSES_REINSTATEMENT")
-        ?.reinstatementExpenses;
+    const reinstatementExpenses = ReadStateHelper.getStepAnswers(
+      steps,
+      "RENEWABLE_ENERGY_EXPENSES_REINSTATEMENT",
+    )?.reinstatementExpenses;
     return {
       decontaminatedSurfaceArea: decontamination?.decontaminatedSurfaceArea ?? 0,
       reinstatementExpenses: reinstatementExpenses,
+      defaultValues: ReadStateHelper.getDefaultAnswers(
+        steps,
+        "RENEWABLE_ENERGY_EXPENSES_REINSTATEMENT",
+      )?.reinstatementExpenses,
     };
   });

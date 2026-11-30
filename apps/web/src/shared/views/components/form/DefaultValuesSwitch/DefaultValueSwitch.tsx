@@ -20,10 +20,10 @@ export default ({ defaultChecked, onChange, badge, ModalContent }: Props) => {
         classes={{ root: "my-8", label: "after:top-[unset] items-center" }}
         defaultChecked={defaultChecked}
         showCheckedHint={false}
-        inputTitle={`Utiliser la valeur par défaut`}
+        inputTitle={`Appliquer les valeurs par défaut`}
         label={
           <div className="flex flex-col">
-            Appliquer la valeur par défaut{" "}
+            Appliquer les valeurs par défaut{" "}
             <div className="md:inline-flex justify-center items-center">
               {badge && <span className="fr-badge fr-badge--sm my-0">{badge}</span>}
               {ModalContent && (
@@ -39,7 +39,7 @@ export default ({ defaultChecked, onChange, badge, ModalContent }: Props) => {
                     e.preventDefault();
                   }}
                 >
-                  Comment est-elle calculée ?
+                  Comment sont-elles calculées ?
                 </Button>
               )}
             </div>
@@ -49,7 +49,10 @@ export default ({ defaultChecked, onChange, badge, ModalContent }: Props) => {
         onChange={onChange}
       />
       {ModalContent && (
-        <DsfrA11yDialog dialogId={DIALOG_ID} title="🪄 Comment est calculée la valeur par défaut ?">
+        <DsfrA11yDialog
+          dialogId={DIALOG_ID}
+          title="🪄 Comment sont calculées les valeurs par défaut ?"
+        >
           {ModalContent}
         </DsfrA11yDialog>
       )}

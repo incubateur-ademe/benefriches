@@ -42,6 +42,9 @@ export const mapReinstatementExpensesToFormValues = (
   values: ReinstatementExpense[],
 ): FormValues => {
   return values.reduce<FormValues>((acc, cur) => {
+    if (cur.amount === 0) {
+      return acc;
+    }
     return { ...acc, [expensesToFormValuesMap[cur.purpose]]: cur.amount };
   }, {});
 };

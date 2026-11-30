@@ -102,7 +102,8 @@ describe("Renewable energy creation - Steps - expenses reinstatement", () => {
 
     expect(selectPVReinstatementExpensesViewData(store.getState())).toEqual({
       decontaminatedSurfaceArea: 500,
-      reinstatementExpenses: [
+      reinstatementExpenses: undefined,
+      defaultValues: [
         { purpose: "asbestos_removal", amount: 75000 },
         { purpose: "deimpermeabilization", amount: 0 },
         { purpose: "demolition", amount: 75000 },

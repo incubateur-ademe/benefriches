@@ -9,9 +9,11 @@ import {
 function ReinstatementExpensesFormContainer() {
   const { onBack, onRequestStepCompletion, selectPVReinstatementExpensesViewData } =
     useRenewableEnergyForm();
-  const { decontaminatedSurfaceArea, reinstatementExpenses: initialValues } = useAppSelector(
-    selectPVReinstatementExpensesViewData,
-  );
+  const {
+    decontaminatedSurfaceArea,
+    reinstatementExpenses: currentValues,
+    defaultValues,
+  } = useAppSelector(selectPVReinstatementExpensesViewData);
 
   return (
     <ReinstatementsExpensesForm
@@ -25,8 +27,11 @@ function ReinstatementExpensesFormContainer() {
       hasProjectedDecontamination={Boolean(
         decontaminatedSurfaceArea && decontaminatedSurfaceArea > 0,
       )}
-      initialValues={
-        initialValues ? mapReinstatementExpensesToFormValues(initialValues) : undefined
+      currentValues={
+        currentValues ? mapReinstatementExpensesToFormValues(currentValues) : undefined
+      }
+      defaultValues={
+        defaultValues ? mapReinstatementExpensesToFormValues(defaultValues) : undefined
       }
     />
   );

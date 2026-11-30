@@ -243,6 +243,12 @@ text.highcharts-data-label {
   mask-image: url("/img/icons/demo.svg");
 }
 
+.fr-icon-value-computed::before,
+.fr-icon-value-computed::after {
+  -webkit-mask-image: url("/img/icons/computed.svg");
+  mask-image: url("/img/icons/computed.svg");
+}
+
 /* Page Impacts: couleurs par type de projet */
 
 #project-impacts-page {
