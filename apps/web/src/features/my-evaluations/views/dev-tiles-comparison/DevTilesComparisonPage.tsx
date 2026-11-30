@@ -3,6 +3,7 @@
 // Delete it together with the old components once the new ones are validated.
 import { fr } from "@codegouvfr/react-dsfr";
 import type { ReactNode } from "react";
+import { useId } from "react";
 
 import ArchiveProjectDialogButton from "@/features/archive-project/views/ArchiveProjectDialogButton";
 import NewProjectTile from "@/features/projects/views/shared/project-tile/NewProjectTile";
@@ -99,9 +100,13 @@ function ComparisonRow({
   oldVersion: ReactNode;
   newVersion: ReactNode;
 }) {
+  const headingId = useId();
+
   return (
-    <section className="mb-12">
-      <h2 className="text-xl">{title}</h2>
+    <section className="mb-12" aria-labelledby={headingId}>
+      <h2 id={headingId} className="text-xl">
+        {title}
+      </h2>
       <div className="grid grid-cols-[repeat(2,max-content)] gap-8 overflow-x-auto">
         <div>
           <p className="text-sm font-bold uppercase text-(--text-mention-grey)">Actuel</p>
