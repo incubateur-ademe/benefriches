@@ -54,14 +54,14 @@ function ProjectTile({
         <img
           src={pictogram.src}
           alt={pictogram.label}
-          width={64}
-          height={64}
-          className="w-16 h-16"
+          width={80}
+          height={80}
+          className="w-20 h-20"
         />
         <p className="m-0 font-bold line-clamp-2 break-words">{projectName}</p>
         {isDemoProject && <ExpressProjectTooltipBadge className="shrink-1" />}
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 whitespace-nowrap">
         <Button
           size="small"
           iconId="fr-icon-arrow-right-line"
