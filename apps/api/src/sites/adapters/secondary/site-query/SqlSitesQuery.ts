@@ -27,6 +27,52 @@ import { SiteFeaturesView, SiteViewData } from "src/sites/core/models/views";
 
 import { parseUrbanZoneLandParcels } from "../parseUrbanZoneLandParcels";
 
+type SqlSiteFeaturesRow = {
+  id: SqlSite["id"];
+  name: SqlSite["name"];
+  nature: SqlSite["nature"];
+  creation_mode: SqlSite["creation_mode"];
+  description: SqlSite["description"];
+  friche_activity: SqlSite["friche_activity"];
+  agricultural_operation_activity: SqlSite["agricultural_operation_activity"];
+  natural_area_type: SqlSite["natural_area_type"];
+  is_operated: SqlSite["is_operated"];
+  surface_area: SqlSite["surface_area"];
+  owner_name: SqlSite["owner_name"];
+  owner_structure_type: SqlSite["owner_structure_type"];
+  tenant_name: SqlSite["tenant_name"];
+  tenant_structure_type: SqlSite["tenant_structure_type"];
+  friche_has_contaminated_soils: SqlSite["friche_has_contaminated_soils"];
+  friche_contaminated_soil_surface_area: SqlSite["friche_contaminated_soil_surface_area"];
+  friche_accidents_minor_injuries: SqlSite["friche_accidents_minor_injuries"];
+  friche_accidents_severe_injuries: SqlSite["friche_accidents_severe_injuries"];
+  friche_accidents_deaths: SqlSite["friche_accidents_deaths"];
+  address_ban_id: SqlAddress["ban_id"];
+  address_value: SqlAddress["value"];
+  address_city: SqlAddress["city"];
+  address_city_code: SqlAddress["city_code"];
+  address_post_code: SqlAddress["post_code"];
+  address_lat: SqlAddress["lat"];
+  address_long: SqlAddress["long"];
+  address_street_name: SqlAddress["street_name"];
+  address_street_number: SqlAddress["street_number"];
+  urban_zone_type: SqlSiteUrbanZoneFeatures["urban_zone_type"] | null;
+  land_parcels: SqlSiteUrbanZoneFeatures["land_parcels"];
+  has_contaminated_soils: SqlSiteUrbanZoneFeatures["has_contaminated_soils"];
+  contaminated_soil_surface: SqlSiteUrbanZoneFeatures["contaminated_soil_surface"];
+  manager_structure_type: SqlSiteUrbanZoneFeatures["manager_structure_type"] | null;
+  manager_name: SqlSiteUrbanZoneFeatures["manager_name"] | null;
+  vacant_commercial_premises_footprint:
+    SqlSiteUrbanZoneFeatures["vacant_commercial_premises_footprint"] | null;
+  vacant_commercial_premises_floor_area:
+    SqlSiteUrbanZoneFeatures["vacant_commercial_premises_floor_area"] | null;
+  full_time_jobs_equivalent: SqlSiteUrbanZoneFeatures["full_time_jobs_equivalent"] | null;
+  soils_distribution: Pick<SqlSiteSoilsDistribution, "soil_type" | "surface_area">[] | null;
+  yearly_expenses:
+    (Pick<SqlSiteExpense, "amount" | "purpose"> & { bearer: "owner" | "tenant" })[] | null;
+  yearly_incomes: Pick<SqlSiteIncome, "amount" | "source">[] | null;
+};
+
 export class SqlSitesQuery implements SitesQuery {
   private readonly sqlConnection: Knex;
   constructor(@Inject(SqlConnection) sqlConnection: Knex) {
@@ -34,7 +80,7 @@ export class SqlSitesQuery implements SitesQuery {
   }
 
   async getSiteFeaturesById(siteId: string): Promise<SiteFeaturesView | undefined> {
-    const sqlResult = (await this.sqlConnection("sites")
+    const sqlResult = await this.sqlConnection("sites")
       .where("sites.id", siteId)
       // A deleted site is archived, not removed: it must read as not found.
       .where("sites.status", "active")
@@ -115,55 +161,9 @@ export class SqlSitesQuery implements SitesQuery {
           ) FILTER (WHERE soils_distribution.id IS NOT NULL) AS "soils_distribution"
         `),
       )
-      .groupBy("sites.id", "address.id", "urban_zone_features.id")) as
-      | undefined
-      | {
-          id: SqlSite["id"];
-          name: SqlSite["name"];
-          nature: SqlSite["nature"];
-          creation_mode: SqlSite["creation_mode"];
-          description: SqlSite["description"];
-          friche_activity: SqlSite["friche_activity"];
-          agricultural_operation_activity: SqlSite["agricultural_operation_activity"];
-          natural_area_type: SqlSite["natural_area_type"];
-          is_operated: SqlSite["is_operated"];
-          surface_area: SqlSite["surface_area"];
-          owner_name: SqlSite["owner_name"];
-          owner_structure_type: SqlSite["owner_structure_type"];
-          tenant_name: SqlSite["tenant_name"];
-          tenant_structure_type: SqlSite["tenant_structure_type"];
-          friche_has_contaminated_soils: SqlSite["friche_has_contaminated_soils"];
-          friche_contaminated_soil_surface_area: SqlSite["friche_contaminated_soil_surface_area"];
-          friche_accidents_minor_injuries: SqlSite["friche_accidents_minor_injuries"];
-          friche_accidents_severe_injuries: SqlSite["friche_accidents_severe_injuries"];
-          friche_accidents_deaths: SqlSite["friche_accidents_deaths"];
-          address_ban_id: SqlAddress["ban_id"];
-          address_value: SqlAddress["value"];
-          address_city: SqlAddress["city"];
-          address_city_code: SqlAddress["city_code"];
-          address_post_code: SqlAddress["post_code"];
-          address_lat: SqlAddress["lat"];
-          address_long: SqlAddress["long"];
-          address_street_name: SqlAddress["street_name"];
-          address_street_number: SqlAddress["street_number"];
-          urban_zone_type: SqlSiteUrbanZoneFeatures["urban_zone_type"] | null;
-          land_parcels: SqlSiteUrbanZoneFeatures["land_parcels"];
-          has_contaminated_soils: SqlSiteUrbanZoneFeatures["has_contaminated_soils"];
-          contaminated_soil_surface: SqlSiteUrbanZoneFeatures["contaminated_soil_surface"];
-          manager_structure_type: SqlSiteUrbanZoneFeatures["manager_structure_type"] | null;
-          manager_name: SqlSiteUrbanZoneFeatures["manager_name"] | null;
-          vacant_commercial_premises_footprint:
-            SqlSiteUrbanZoneFeatures["vacant_commercial_premises_footprint"] | null;
-          vacant_commercial_premises_floor_area:
-            SqlSiteUrbanZoneFeatures["vacant_commercial_premises_floor_area"] | null;
-          full_time_jobs_equivalent: SqlSiteUrbanZoneFeatures["full_time_jobs_equivalent"] | null;
-          soils_distribution: Pick<SqlSiteSoilsDistribution, "soil_type" | "surface_area">[] | null;
-          yearly_expenses:
-            (Pick<SqlSiteExpense, "amount" | "purpose"> & { bearer: "owner" | "tenant" })[] | null;
-          yearly_incomes: Pick<SqlSiteIncome, "amount" | "source">[] | null;
-        }[];
+      .groupBy<SqlSiteFeaturesRow[]>("sites.id", "address.id", "urban_zone_features.id");
 
-    const sqlSite = sqlResult?.[0];
+    const sqlSite = sqlResult[0];
     if (!sqlSite) return undefined;
 
     const urbanZoneLandParcels = parseUrbanZoneLandParcels(sqlSite.land_parcels);
@@ -268,7 +268,7 @@ export class SqlSitesQuery implements SitesQuery {
       .select("created_by", "creation_mode")
       .first()) as { created_by: SqlSite["created_by"]; creation_mode: SqlSite["creation_mode"] };
 
-    const projectsResult = (await this.sqlConnection("reconversion_projects")
+    const projectsResult = await this.sqlConnection("reconversion_projects")
       .where("reconversion_projects.related_site_id", siteId)
       .where("reconversion_projects.status", "=", "active")
       .leftJoin(
@@ -276,17 +276,19 @@ export class SqlSitesQuery implements SitesQuery {
         "reconversion_projects.id",
         "dev_plan.reconversion_project_id",
       )
-      .select(
+      .select<
+        {
+          id: string;
+          name: string;
+          project_type: DevelopmentPlanType;
+          creation_mode: ReconversionProjectCreationMode;
+        }[]
+      >(
         "reconversion_projects.id",
         "reconversion_projects.name",
         "dev_plan.type as project_type",
         "reconversion_projects.creation_mode",
-      )) as {
-      id: string;
-      name: string;
-      project_type: DevelopmentPlanType;
-      creation_mode: ReconversionProjectCreationMode;
-    }[];
+      );
 
     const reconversionProjects = projectsResult.map((project) => ({
       id: project.id,

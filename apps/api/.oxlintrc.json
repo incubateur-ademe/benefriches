@@ -101,6 +101,14 @@
   },
   "overrides": [
     {
+      // Migrations already on main must not be edited (see api-db-migrations rule), so a newer
+      // type-aware lint finding in one of them can't be fixed in place.
+      "files": ["src/shared-kernel/adapters/sql-knex/migrations/**/*.ts"],
+      "rules": {
+        "typescript/no-unnecessary-type-assertion": "off"
+      }
+    },
+    {
       // Node ESM loader hook: inherently untyped module APIs
       "files": ["test/swc-esm-loader.mjs"],
       "rules": {
