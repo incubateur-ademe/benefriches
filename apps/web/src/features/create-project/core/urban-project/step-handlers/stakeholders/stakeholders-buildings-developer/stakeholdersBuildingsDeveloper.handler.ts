@@ -1,4 +1,4 @@
-import { shouldAskReinstatementContractOwner } from "@/features/create-project/core/urban-project/step-handlers/stakeholders/stakeholdersReaders";
+import { willInvolveReinstatementOnFriche } from "@/features/create-project/core/urban-project/helpers/readers/soilsReaders";
 
 import type { AnswerStepHandler, StepInvalidationRule } from "../../stepHandler.type";
 
@@ -10,7 +10,7 @@ export const StakeholdersBuildingsDeveloperHandler: AnswerStepHandler<typeof STE
     return "URBAN_PROJECT_STAKEHOLDERS_PROJECT_DEVELOPER";
   },
   getNextStepId({ answers, context }) {
-    if (shouldAskReinstatementContractOwner(answers, context.siteData?.nature)) {
+    if (willInvolveReinstatementOnFriche(answers, context.siteData?.nature)) {
       return "URBAN_PROJECT_STAKEHOLDERS_REINSTATEMENT_CONTRACT_OWNER";
     }
     return "URBAN_PROJECT_SITE_RESALE_INTRODUCTION";

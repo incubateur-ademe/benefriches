@@ -1,4 +1,5 @@
 import { getProjectSoilDistributionByType, typedObjectEntries } from "shared";
+import type { SiteNature } from "shared";
 
 import { ReadStateHelper } from "@/shared/core/wizard-form/helpers/readState";
 
@@ -36,4 +37,16 @@ export function getProjectSoilDistribution(steps: Steps) {
 
 export function getProjectSoilDistributionBySoilType(steps: Steps) {
   return getProjectSoilDistributionByType(getProjectSoilDistribution(steps));
+}
+
+export function willInvolveReinstatementOnFriche(
+  steps: Steps,
+  siteNature: SiteNature | undefined,
+): boolean {
+  const involvesReinstatement = ReadStateHelper.getStepAnswers(
+    steps,
+    "URBAN_PROJECT_INVOLVES_REINSTATEMENT",
+  )?.involvesReinstatement;
+
+  return involvesReinstatement !== false && siteNature === "FRICHE";
 }

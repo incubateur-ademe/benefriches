@@ -1,7 +1,11 @@
 import { describe, it, expect } from "vitest";
 
 import type { UrbanProjectStepsState } from "../../urbanProject.state";
-import { getProjectSoilDistribution } from "./soilsReaders";
+import { getProjectSoilDistribution, willInvolveReinstatementOnFriche } from "./soilsReaders";
+
+const involvesReinstatementAnswered = (involvesReinstatement: boolean): UrbanProjectStepsState => ({
+  URBAN_PROJECT_INVOLVES_REINSTATEMENT: { completed: true, payload: { involvesReinstatement } },
+});
 
 describe("soilsReaders", () => {
   describe("getProjectSoilDistribution", () => {
@@ -120,6 +124,37 @@ describe("soilsReaders", () => {
       const result = getProjectSoilDistribution(steps);
 
       expect(result).toEqual([]);
+    });
+  });
+
+  describe("willInvolveReinstatementOnFriche", () => {
+    it("is true on a friche when reinstatement is involved", () => {
+      expect(willInvolveReinstatementOnFriche(involvesReinstatementAnswered(true), "FRICHE")).toBe(
+        true,
+      );
+    });
+
+    it("is true on a friche when the reinstatement question has not been answered", () => {
+      expect(willInvolveReinstatementOnFriche({}, "FRICHE")).toBe(true);
+    });
+
+    it("is false on a friche when no reinstatement is involved", () => {
+      expect(willInvolveReinstatementOnFriche(involvesReinstatementAnswered(false), "FRICHE")).toBe(
+        false,
+      );
+    });
+
+    it("is false when the site is not a friche", () => {
+      expect(
+        willInvolveReinstatementOnFriche(
+          involvesReinstatementAnswered(true),
+          "AGRICULTURAL_OPERATION",
+        ),
+      ).toBe(false);
+    });
+
+    it("is false when the site nature is unknown", () => {
+      expect(willInvolveReinstatementOnFriche({}, undefined)).toBe(false);
     });
   });
 });

@@ -1,5 +1,5 @@
 import { willHaveBuildings } from "@/features/create-project/core/urban-project/helpers/readers/buildingsReaders";
-import { shouldAskReinstatementContractOwner } from "@/features/create-project/core/urban-project/step-handlers/stakeholders/stakeholdersReaders";
+import { willInvolveReinstatementOnFriche } from "@/features/create-project/core/urban-project/helpers/readers/soilsReaders";
 
 import type { AnswerStepHandler } from "../../stepHandler.type";
 
@@ -15,7 +15,7 @@ export const StakeholdersProjectDeveloperHandler = {
       return "URBAN_PROJECT_STAKEHOLDERS_BUILDINGS_DEVELOPER";
     }
 
-    if (shouldAskReinstatementContractOwner(answers, context.siteData?.nature)) {
+    if (willInvolveReinstatementOnFriche(answers, context.siteData?.nature)) {
       return "URBAN_PROJECT_STAKEHOLDERS_REINSTATEMENT_CONTRACT_OWNER";
     }
 

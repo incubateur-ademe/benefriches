@@ -1,6 +1,6 @@
 import { computePropertyTransferDutiesFromSellingPrice, roundToInteger } from "shared";
 
-import { ReadStateHelper } from "@/shared/core/wizard-form/helpers/readState";
+import { willInvolveReinstatementOnFriche } from "@/features/create-project/core/urban-project/helpers/readers/soilsReaders";
 
 import type { AnswerStepHandler } from "../../stepHandler.type";
 
@@ -12,12 +12,7 @@ export const ExpensesSitePurchaseAmountsHandler = {
   },
 
   getNextStepId({ answers, context }) {
-    const involvesReinstatement = ReadStateHelper.getStepAnswers(
-      answers,
-      "URBAN_PROJECT_INVOLVES_REINSTATEMENT",
-    )?.involvesReinstatement;
-
-    if (involvesReinstatement !== false && context.siteData?.nature === "FRICHE") {
+    if (willInvolveReinstatementOnFriche(answers, context.siteData?.nature)) {
       return "URBAN_PROJECT_EXPENSES_REINSTATEMENT";
     }
     return "URBAN_PROJECT_EXPENSES_INSTALLATION";
