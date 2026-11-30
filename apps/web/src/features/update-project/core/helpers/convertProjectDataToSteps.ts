@@ -8,6 +8,7 @@ import type {
 
 import { inferDecontaminationPlan } from "@/features/create-project/core/project-form/soilsDecontamination";
 import type { ProjectStakeholder } from "@/features/create-project/core/project.types";
+import { involvesReinstatementOnFriche } from "@/features/create-project/core/urban-project/helpers/readers/soilsReaders";
 import { EXPENSE_PURPOSE_TO_FIELD } from "@/features/create-project/core/urban-project/step-handlers/expenses/expenses-buildings-construction-and-rehabilitation/expensesBuildingsConstructionAndRehabilitation.schema";
 import { UrbanProjectReinstatementExpensesHandler } from "@/features/create-project/core/urban-project/step-handlers/expenses/expenses-reinstatement/expensesReinstatement.handler";
 import { isDeveloperBuildingsConstructor } from "@/features/create-project/core/urban-project/step-handlers/stakeholders/stakeholdersReaders";
@@ -34,6 +35,13 @@ export const convertProjectDataToSteps = ({ projectData, siteData }: UpdateProje
 
   const hasBuildings =
     typedObjectKeys(developmentPlan.features.buildingsFloorAreaDistribution).length > 0;
+
+  // Same rule as the creation navigation: the reinstatement-only steps exist only on a friche
+  // with reinstatement, so they must not be pre-filled otherwise.
+  const hasReinstatementSteps = involvesReinstatementOnFriche(
+    projectData.involvesReinstatement,
+    siteData.nature,
+  );
 
   const publicGreenSpaceSoils = projectData.soilsDistribution.filter(
     ({ spaceCategory }) => spaceCategory === "PUBLIC_GREEN_SPACE",
@@ -153,7 +161,7 @@ export const convertProjectDataToSteps = ({ projectData, siteData }: UpdateProje
         break;
       }
       case "URBAN_PROJECT_STAKEHOLDERS_REINSTATEMENT_CONTRACT_OWNER": {
-        if (siteData.nature === "FRICHE" && projectData.involvesReinstatement) {
+        if (hasReinstatementSteps) {
           steps["URBAN_PROJECT_STAKEHOLDERS_REINSTATEMENT_CONTRACT_OWNER"] = {
             payload: {
               reinstatementContractOwner:
@@ -182,9 +190,9 @@ export const convertProjectDataToSteps = ({ projectData, siteData }: UpdateProje
         };
         break;
       case "URBAN_PROJECT_EXPENSES_REINSTATEMENT":
-        // Without reinstatement the step is out of the sequence (and deleted by the creation flow):
-        // keeping a completed empty one would be skipped if the user later switches to true.
-        if (projectData.involvesReinstatement) {
+        // Out of the sequence otherwise (and deleted by the creation flow): keeping a completed
+        // empty one would be skipped if the user later switches to reinstatement.
+        if (hasReinstatementSteps) {
           steps["URBAN_PROJECT_EXPENSES_REINSTATEMENT"] = {
             payload: {
               reinstatementExpenses: projectData.reinstatementCosts as ReinstatementExpense[],

@@ -48,5 +48,12 @@ export function willInvolveReinstatementOnFriche(
     "URBAN_PROJECT_INVOLVES_REINSTATEMENT",
   )?.involvesReinstatement;
 
+  return involvesReinstatementOnFriche(involvesReinstatement, siteNature);
+}
+
+export function involvesReinstatementOnFriche(
+  involvesReinstatement: boolean | undefined,
+  siteNature: SiteNature | undefined,
+): boolean {
   return involvesReinstatement !== false && siteNature === "FRICHE";
 }

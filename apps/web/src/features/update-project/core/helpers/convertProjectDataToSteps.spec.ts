@@ -371,4 +371,19 @@ describe("convertProjectDataToSteps - involves reinstatement", () => {
     expect(steps.URBAN_PROJECT_EXPENSES_REINSTATEMENT).toBeUndefined();
     expect(steps.URBAN_PROJECT_STAKEHOLDERS_REINSTATEMENT_CONTRACT_OWNER).toBeUndefined();
   });
+
+  it("does not hydrate the reinstatement-only steps on a site that is not a friche", () => {
+    const steps = convertProjectDataToSteps({
+      projectData: {
+        ...BASE_PROJECT_DATA,
+        involvesReinstatement: true,
+        reinstatementContractOwner: { name: "Owner", structureType: "company" },
+        reinstatementCosts: [{ purpose: "demolition", amount: 1000 }],
+      },
+      siteData: { ...BASE_SITE_DATA, nature: "AGRICULTURAL_OPERATION" },
+    });
+
+    expect(steps.URBAN_PROJECT_EXPENSES_REINSTATEMENT).toBeUndefined();
+    expect(steps.URBAN_PROJECT_STAKEHOLDERS_REINSTATEMENT_CONTRACT_OWNER).toBeUndefined();
+  });
 });
