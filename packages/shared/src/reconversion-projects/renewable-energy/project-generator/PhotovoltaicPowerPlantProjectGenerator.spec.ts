@@ -185,15 +185,15 @@ describe("PhotovoltaicPowerPlantProjectGenerator", () => {
             purpose: "deimpermeabilization",
           },
           {
-            amount: 247500,
+            amount: 248000,
             purpose: "remediation",
           },
           {
-            amount: 187500,
+            amount: 188000,
             purpose: "demolition",
           },
           {
-            amount: 187500,
+            amount: 188000,
             purpose: "asbestos_removal",
           },
         ],

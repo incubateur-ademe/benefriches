@@ -1,7 +1,7 @@
 import z from "zod";
 
 import type { TExpense } from "../../../financial";
-import { roundToInteger } from "../../../services";
+import { roundEstimatedValue } from "../../../services/round-numbers/roundEstimatedValue";
 import type { SoilsDistribution } from "../../../soils/soilDistribution";
 import {
   getGreenArtificalSurfaceArea,
@@ -51,25 +51,25 @@ export const computeProjectReinstatementExpenses = (
   return {
     deimpermeabilization:
       impermeableSoilsDelta < 0
-        ? roundToInteger(
+        ? roundEstimatedValue(
             Math.abs(impermeableSoilsDelta) * EURO_PER_SQUARE_METERS_FOR_DEIMPERMEABILIZATION,
           )
         : undefined,
     sustainableSoilsReinstatement:
       impermeableSoilsDelta < 0 && artificialGreenSoilsDelta > 0
-        ? roundToInteger(
+        ? roundEstimatedValue(
             artificialGreenSoilsDelta * EURO_PER_SQUARE_METERS_FOR_SUSTAINABLE_SOILS_REINSTATEMENT,
           )
         : undefined,
     remediation:
       decontaminatedSoilSurface > 0
-        ? roundToInteger(decontaminatedSoilSurface * EURO_PER_SQUARE_METERS_FOR_REMEDIATION)
+        ? roundEstimatedValue(decontaminatedSoilSurface * EURO_PER_SQUARE_METERS_FOR_REMEDIATION)
         : undefined,
     demolition: siteSoilsDistribution.BUILDINGS
-      ? roundToInteger(siteSoilsDistribution.BUILDINGS * EURO_PER_SQUARE_METERS_FOR_DEMOLITION)
+      ? roundEstimatedValue(siteSoilsDistribution.BUILDINGS * EURO_PER_SQUARE_METERS_FOR_DEMOLITION)
       : undefined,
     asbestosRemoval: siteSoilsDistribution.BUILDINGS
-      ? roundToInteger(
+      ? roundEstimatedValue(
           siteSoilsDistribution.BUILDINGS * EURO_PER_SQUARE_METERS_FOR_ASBESTOS_REMOVAL,
         )
       : undefined,
