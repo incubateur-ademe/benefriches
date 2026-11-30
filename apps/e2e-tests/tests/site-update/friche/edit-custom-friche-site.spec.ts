@@ -65,17 +65,13 @@ test.describe("site update - friche", () => {
     await siteUpdatePage.expectSummaryLineValue("Nom du site", UPDATED_SITE_NAME);
 
     // --- Navigate to the owner step via the sidebar group and confirm it opens pre-selected ---
+    const municipalityLookup = siteCreationPage.waitForMunicipalityLookup();
     await siteUpdatePage.selectSidebarStep("Gestion du site");
     await siteUpdatePage.expectStepTitle(/propriétaire actuel/);
     await expect(authenticatedPage.getByRole("radio", { name: "Une collectivité" })).toBeChecked();
-    // Wait for the city-specific local-authority label (not the generic "Mairie" placeholder
-    // shown while fetchSiteMunicipalityData is in flight, see siteMunicipalityData.reducer.ts)
-    // before snapshotting, so the aria baseline isn't racing that fetch.
-    await expect(
-      authenticatedPage
-        .getByRole("combobox", { name: /type de collectivité/i })
-        .locator("option[value='municipality']"),
-    ).toHaveText("Mairie de Meylan", { timeout: 15000 });
+    // Settle the commune lookup before snapshotting, so the aria baseline doesn't race it.
+    await municipalityLookup;
+    await siteCreationPage.expectMunicipalityLocalAuthorityOption("Mairie de Meylan");
     await siteUpdatePage.expectWizardAriaSnapshot("friche-update-owner-step.aria.yml");
 
     await authenticatedPage.getByRole("button", { name: "Valider" }).click();

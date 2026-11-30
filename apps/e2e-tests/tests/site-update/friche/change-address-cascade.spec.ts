@@ -1,4 +1,4 @@
-import { expect, test } from "../fixtures";
+import { test } from "../fixtures";
 
 test.describe("site update - friche - address change cascade", () => {
   test("changing the site commune asks to confirm, resets the local-authority owner and refreshes municipality data", async ({
@@ -41,24 +41,14 @@ test.describe("site update - friche - address change cascade", () => {
     await siteUpdatePage.clickEditSection(/Localisation/);
     await siteCreationPage.fillAddress("Blajan");
     await siteUpdatePage.expectCascadeDialogListsStep("Gestion du site → Propriétaire");
+    const municipalityLookup = siteCreationPage.waitForMunicipalityLookup();
     await siteUpdatePage.confirmCascadeAndComplete();
 
     // --- Owner step is now blank, and offers the NEW commune's mairie: proof municipality
     // data was refetched, not left stale on the old commune ---
     await siteUpdatePage.expectStepTitle(/propriétaire actuel/);
-    await authenticatedPage.getByRole("radio", { name: "Une collectivité" }).check({
-      force: true,
-    });
-    const combobox = authenticatedPage.getByRole("combobox", { name: /type de collectivité/i });
-    // Generous timeout: the label only becomes city-specific once fetchSiteMunicipalityData's
-    // real network round-trip resolves (siteMunicipalityData.reducer.ts shows the generic
-    // "Mairie" placeholder while it's in flight, by design) — the default 5s can be tight under
-    // local Docker load.
-    await expect(combobox.locator("option[value='municipality']")).toHaveText("Mairie de Blajan", {
-      timeout: 15000,
-    });
-    await combobox.selectOption("municipality");
-    await authenticatedPage.getByRole("button", { name: "Valider" }).click();
+    await municipalityLookup;
+    await siteCreationPage.selectOwnerLocalAuthority("Mairie de Blajan");
 
     // --- Submitting OWNER lands on IS_FRICHE_LEASED, not straight back on the summary: the rest
     // of "Gestion du site" is untouched by the cascade (only OWNER was invalidated) and gets

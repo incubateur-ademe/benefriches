@@ -182,6 +182,9 @@ await this.page.getByRole("option").first().waitFor({ state: "visible", timeout:
 await expect(this.page).toHaveURL("/expected-path");
 ```
 
+### Tests that depend on an external service
+Never mock geo.api.gouv.fr or the BAN address search; wait for their response (see "Live third-party services" in `apps/e2e-tests/AGENTS.md`).
+
 ### Form Autocomplete
 ```typescript
 async fillAutocomplete(searchText: string): Promise<void> {

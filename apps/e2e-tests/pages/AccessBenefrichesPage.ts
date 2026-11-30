@@ -16,6 +16,8 @@ export class AccessBenefrichesPage {
   }
 
   async clickContinueWithEmail(): Promise<void> {
+    // DSFR loads async: clicked before it has bound the modal, the button throws and nothing opens.
+    await expect(this.page.locator("#request-auth-link-modal[data-fr-js-modal]")).toBeAttached();
     await this.page.getByRole("button", { name: "Continuer avec mon adresse e-mail" }).click();
   }
 }

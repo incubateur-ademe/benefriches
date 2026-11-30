@@ -163,7 +163,8 @@ export class UrbanZoneSiteCreationPage {
 
     if (type === "local_authority" && localAuthority) {
       const combobox = this.page.getByRole("combobox", { name: /type de collectivité/i });
-      // Wait for municipality data to load (fallback labels like "Mairie" or "Département" are replaced with actual names)
+      // The commune's names replace the generic labels ("Mairie") once its geo.api.gouv.fr lookup
+      // resolves: callers wait for it first (SiteCreationPage.waitForMunicipalityLookup).
       await expect(combobox.locator("option[value='municipality']")).not.toHaveText("Mairie");
       await combobox.selectOption(localAuthority);
     }

@@ -10,6 +10,9 @@ import { getLabelForAgriculturalOperationActivity, getLabelForNaturalAreaType } 
 
 export type CreateMode = "express" | "custom";
 
+// geo.api.gouv.fr is a live third-party service: leave it far more than the default 5 s.
+const MUNICIPALITY_LOOKUP_TIMEOUT_MS = 20_000;
+
 // Labels for friche activity (matching the form's FRICHE_ACTIVITY_OPTIONS)
 // These include extra text in parentheses that the shared label functions don't have
 const FRICHE_ACTIVITY_LABELS: Record<FricheActivity, string> = {
@@ -341,6 +344,33 @@ export class SiteCreationPage {
     const label = value === "yes" ? "Oui" : "Non / Ne sait pas";
     await this.page.getByRole("radio", { name: label, exact: true }).check({ force: true });
     await this.submit();
+  }
+
+  /**
+   * Waits for the geo.api.gouv.fr lookup of the site's commune, fired when the first
+   * local-authority step opens (later steps reuse the data). Call it before the action that opens
+   * that step and await it after: a response that already arrived can't be waited for.
+   */
+  waitForMunicipalityLookup(): Promise<void> {
+    return this.page
+      .waitForResponse(
+        (response) => {
+          const url = new URL(response.url());
+          return url.hostname === "geo.api.gouv.fr" && /^\/communes\/[^/]+$/.test(url.pathname);
+        },
+        { timeout: MUNICIPALITY_LOOKUP_TIMEOUT_MS },
+      )
+      .then((response) => {
+        expect(response.ok(), `geo.api.gouv.fr answered ${response.status()}`).toBe(true);
+      });
+  }
+
+  async expectMunicipalityLocalAuthorityOption(name: string): Promise<void> {
+    await expect(
+      this.page
+        .getByRole("combobox", { name: /type de collectivité/i })
+        .locator("option[value='municipality']"),
+    ).toHaveText(name);
   }
 
   async selectOwnerLocalAuthority(localAuthorityLabel: string): Promise<void> {
