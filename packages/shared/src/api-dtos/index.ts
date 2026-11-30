@@ -38,6 +38,12 @@ export {
   type GetSiteImpactsDto,
 } from "./sites";
 
+// Site Evaluations DTOs
+export {
+  getUserSiteEvaluationsResponseDtoSchema,
+  type GetUserSiteEvaluationsResponseDto,
+} from "./site-evaluations";
+
 // Urban Sprawl Impacts Comparison DTOs
 export {
   getUrbanSprawlImpactsComparisonDtoSchema,
