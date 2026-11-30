@@ -73,4 +73,31 @@ describe("Urban project creation - Steps - Expenses site purchase amounts naviga
 
     expect(getCurrentStep(storeNonFriche)).toBe("URBAN_PROJECT_EXPENSES_INSTALLATION");
   });
+
+  it("skips reinstatement expenses both ways on a friche that involves no reinstatement", () => {
+    // Arrange
+    const store = new StoreBuilder()
+      .withSiteData(mockSiteData)
+      .withSteps({
+        URBAN_PROJECT_INVOLVES_REINSTATEMENT: {
+          completed: true,
+          payload: { involvesReinstatement: false },
+        },
+      })
+      .withCurrentStep("URBAN_PROJECT_EXPENSES_SITE_PURCHASE_AMOUNTS")
+      .build();
+
+    // Act / Assert — forward skips reinstatement expenses
+    store.dispatch(
+      stepCompletionRequested({
+        stepId: "URBAN_PROJECT_EXPENSES_SITE_PURCHASE_AMOUNTS",
+        answers: { sitePurchaseSellingPrice: 500000 },
+      }),
+    );
+    expect(getCurrentStep(store)).toBe("URBAN_PROJECT_EXPENSES_INSTALLATION");
+
+    // Act / Assert — back from installation skips reinstatement expenses too
+    store.dispatch(previousStepRequested());
+    expect(getCurrentStep(store)).toBe("URBAN_PROJECT_EXPENSES_SITE_PURCHASE_AMOUNTS");
+  });
 });

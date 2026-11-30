@@ -1,5 +1,6 @@
 import { computeDefaultInstallationExpensesFromSiteSurfaceArea } from "shared";
 
+import { willInvolveReinstatementOnFriche } from "@/features/create-project/core/urban-project/helpers/readers/soilsReaders";
 import { isDeveloperBuildingsConstructor } from "@/features/create-project/core/urban-project/step-handlers/stakeholders/stakeholdersReaders";
 
 import type { AnswerStepHandler } from "../../stepHandler.type";
@@ -15,8 +16,8 @@ export const UrbanProjectInstallationExpensesHandler = {
     return "URBAN_PROJECT_REVENUE_INTRODUCTION";
   },
 
-  getPreviousStepId({ context }) {
-    return context?.siteData?.nature === "FRICHE"
+  getPreviousStepId({ answers, context }) {
+    return willInvolveReinstatementOnFriche(answers, context.siteData?.nature)
       ? "URBAN_PROJECT_EXPENSES_REINSTATEMENT"
       : "URBAN_PROJECT_EXPENSES_SITE_PURCHASE_AMOUNTS";
   },
