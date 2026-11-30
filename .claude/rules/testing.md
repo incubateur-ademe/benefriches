@@ -25,6 +25,13 @@ A test fails when behaviour breaks and stays green through a behaviour-preservin
 - Drive and observe through the public surface: query the UI by role, label or text (not CSS classes, test ids or DOM structure); assert a use case's `Result` and published events, not its helpers; read a selector's output, not the reducer's state shape.
 - Prefer real collaborators and our InMemory fakes over ad-hoc mocks. Assert an interaction ("was called with") only when the call is the behaviour: an event published, a gateway notified.
 
+## Don't write tests that cannot fail
+
+A tautological test still passes when the behaviour it names is broken: it asserts what a fake was told to return, re-computes the expected value the way the code does, checks only that a function was called, or snapshots output nobody read.
+
+- Check it: break the behaviour (change the line, flip the condition) and see the test go red for the right reason. A test you have never seen fail proves nothing.
+- Take expected values from outside the implementation: a literal, a worked example, the spec. Assert the outcome through the public surface, not the wiring that produces it.
+
 ## One behaviour per test
 
 - Each test guards one behaviour and is named after it, not after the method it calls, so a failure says what broke.
