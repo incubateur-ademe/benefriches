@@ -2,6 +2,7 @@ import { NestExpressApplication } from "@nestjs/platform-express";
 import type { Knex } from "knex";
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
+import { type GetUserSiteEvaluationsResponseDto } from "shared";
 import supertest from "supertest";
 import { authenticateUser, createTestApp } from "test/testApp";
 import { v4 as uuid } from "uuid";
@@ -10,24 +11,12 @@ import { ACCESS_TOKEN_COOKIE_KEY } from "src/auth/adapters/access-token/accessTo
 import { SqlConnection } from "src/shared-kernel/adapters/sql-knex/sqlConnection.module";
 import { UserBuilder } from "src/users/core/model/user.mock";
 
-import { InMemoryMutabilityEvaluationQuery } from "../secondary/queries/InMemoryMutabilityEvaluationQuery";
-import { MutafrichesEvaluationQuery } from "../secondary/queries/MutafrichesEvaluationQuery";
-
 describe("SiteEvaluations controller", () => {
   let app: NestExpressApplication;
   let sqlConnection: Knex;
-  let mutafrichesEvaluationId: string;
 
   before(async () => {
-    mutafrichesEvaluationId = uuid();
-    const inMemoryMutafrichesQuery = new InMemoryMutabilityEvaluationQuery();
-    inMemoryMutafrichesQuery.withDefaultDataForId(mutafrichesEvaluationId);
-
-    app = await createTestApp({
-      providerOverrides: [
-        { token: MutafrichesEvaluationQuery, useValue: inMemoryMutafrichesQuery },
-      ],
-    });
+    app = await createTestApp();
     await app.init();
     sqlConnection = app.get(SqlConnection);
   });
@@ -44,7 +33,7 @@ describe("SiteEvaluations controller", () => {
       assert.strictEqual(response.status, 401);
     });
 
-    it("gets a 200 with list of site evaluations for given user", async () => {
+    it("gets a 200 with the user's sites, each with all its projects newest first and no compatibility evaluation", async () => {
       const userId = "71eeda1d-9688-455a-981a-1aca18fe00b0";
       const siteInDb1 = {
         id: uuid(),
@@ -59,7 +48,7 @@ describe("SiteEvaluations controller", () => {
         tenant_structure_type: "company",
         created_at: new Date("2024-02-10"),
         creation_mode: "express",
-      };
+      } as const;
       const siteInDb2 = {
         id: uuid(),
         created_by: userId,
@@ -73,7 +62,7 @@ describe("SiteEvaluations controller", () => {
         created_at: new Date("2024-02-01"),
         nature: "NATURAL_AREA",
         creation_mode: "custom",
-      };
+      } as const;
       const projectInDb1 = {
         id: uuid(),
         created_by: userId,
@@ -124,7 +113,7 @@ describe("SiteEvaluations controller", () => {
         id: uuid(),
         created_by: userId,
         completed_at: new Date(),
-        mutafriches_evaluation_id: mutafrichesEvaluationId,
+        mutafriches_evaluation_id: uuid(),
         created_at: new Date(),
         status: "related_site_created",
         related_site_id: siteInDb1.id,
@@ -149,44 +138,20 @@ describe("SiteEvaluations controller", () => {
           isExpressSite: true,
           isEditable: false,
           notEditableReason: "NOT_CUSTOM",
-          compatibilityEvaluation: {
-            id: compatibilityEvaluation.id,
-            mutafrichesEvaluationId: compatibilityEvaluation.mutafriches_evaluation_id,
-            top3Usages: [
-              {
-                rank: 1,
-                score: 0.7,
-                usage: "equipements",
-              },
-              {
-                rank: 2,
-                score: 0.65,
-                usage: "culture",
-              },
-              {
-                rank: 3,
-                score: 0.5,
-                usage: "residentiel",
-              },
-            ],
-          },
-          reconversionProjects: {
-            total: 2,
-            lastProjects: [
-              {
-                id: projectInDb1.id,
-                name: projectInDb1.name,
-                projectType: "PHOTOVOLTAIC_POWER_PLANT",
-                isExpressProject: false,
-              },
-              {
-                id: projectInDb2.id,
-                name: projectInDb2.name,
-                projectType: "URBAN_PROJECT",
-                isExpressProject: true,
-              },
-            ],
-          },
+          reconversionProjects: [
+            {
+              id: projectInDb1.id,
+              name: projectInDb1.name,
+              projectType: "PHOTOVOLTAIC_POWER_PLANT",
+              isExpressProject: false,
+            },
+            {
+              id: projectInDb2.id,
+              name: projectInDb2.name,
+              projectType: "URBAN_PROJECT",
+              isExpressProject: true,
+            },
+          ],
         },
         {
           siteName: siteInDb2.name,
@@ -195,9 +160,9 @@ describe("SiteEvaluations controller", () => {
           isExpressSite: false,
           isEditable: true,
           notEditableReason: null,
-          reconversionProjects: { total: 0, lastProjects: [] },
+          reconversionProjects: [],
         },
-      ]);
+      ] satisfies GetUserSiteEvaluationsResponseDto);
     });
 
     it("reports a csv-imported site as not editable while still reporting it as not express", async () => {

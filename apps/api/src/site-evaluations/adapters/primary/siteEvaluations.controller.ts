@@ -1,4 +1,5 @@
 import { Controller, Get, NotFoundException, Req, UseGuards } from "@nestjs/common";
+import { type GetUserSiteEvaluationsResponseDto } from "shared";
 
 import { JwtAuthGuard, type RequestWithAuthenticatedUser } from "src/auth/adapters/JwtAuthGuard";
 import { GetUserSiteEvaluationsUseCase } from "src/site-evaluations/core/usecases/getUserSiteEvaluations.usecase";
@@ -12,7 +13,9 @@ export class SiteEvaluationController {
 
   @UseGuards(JwtAuthGuard)
   @Get()
-  async getUserList(@Req() req: RequestWithAuthenticatedUser) {
+  async getUserList(
+    @Req() req: RequestWithAuthenticatedUser,
+  ): Promise<GetUserSiteEvaluationsResponseDto> {
     const result = await this.getUserSiteEvaluationsUseCase.execute({
       userId: req.accessTokenPayload.userId,
     });

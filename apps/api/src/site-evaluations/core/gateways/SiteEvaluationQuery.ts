@@ -1,7 +1,5 @@
 import { DevelopmentPlanType, SiteCreationMode, SiteNature } from "shared";
 
-import { ReconversionCompatibilityEvaluation } from "src/reconversion-compatibility/core/reconversionCompatibilityEvaluation";
-
 export type SiteEvaluationDataView = {
   siteId: string;
   siteName: string;
@@ -9,19 +7,13 @@ export type SiteEvaluationDataView = {
   siteNature: SiteNature;
   siteCreatedBy: string;
   siteCreationMode: SiteCreationMode;
-  compatibilityEvaluation?: Pick<
-    ReconversionCompatibilityEvaluation,
-    "mutafrichesEvaluationId" | "id"
-  >;
+  // every active reconversion project of the site, newest first
   reconversionProjects: {
-    total: number;
-    lastProjects: {
-      id: string;
-      name: string;
-      projectType: DevelopmentPlanType;
-      isExpressProject: boolean;
-    }[];
-  };
+    id: string;
+    name: string;
+    projectType: DevelopmentPlanType;
+    isExpressProject: boolean;
+  }[];
 };
 
 export interface SiteEvaluationQuery {

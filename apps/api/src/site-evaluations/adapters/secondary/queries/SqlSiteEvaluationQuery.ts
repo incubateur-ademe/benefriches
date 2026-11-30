@@ -13,15 +13,9 @@ export class SqlSiteEvaluationQuery implements SiteEvaluationQuery {
     this.sqlConnection = sqlConnection;
   }
   async getUserSiteEvaluations(userId: string): Promise<SiteEvaluationDataView[]> {
-    const result = await this.sqlConnection("sites")
+    const result: SiteEvaluationDataView[] = await this.sqlConnection("sites")
       .where("sites.created_by", userId)
       .where("sites.status", "=", "active")
-      .leftJoin(
-        "reconversion_compatibility_evaluations as rce",
-        "sites.id",
-        "=",
-        "rce.related_site_id",
-      )
       .select(
         "sites.id as siteId",
         "sites.name as siteName",
@@ -32,52 +26,28 @@ export class SqlSiteEvaluationQuery implements SiteEvaluationQuery {
           `COALESCE(sites.creation_mode = 'express', false) as "isExpressSite"`,
         ),
         this.sqlConnection.raw(`
-      (
-        SELECT json_build_object(
-          'total', COUNT(*)::int,
-          'lastProjects', COALESCE(
-            (
-              SELECT json_agg(sub.project_data)
-              FROM (
-                SELECT json_build_object(
-                  'id', rp3.id, 
-                  'name', rp3.name, 
-                  'projectType', rpdp3.type, 
-                  'isExpressProject', rp3.creation_mode = 'express' 
-                ) as project_data
-                FROM reconversion_projects as rp3
-                LEFT JOIN reconversion_project_development_plans as rpdp3 
-                  ON rp3.id = rpdp3.reconversion_project_id
-                WHERE rp3.related_site_id = sites.id and rp3.status = 'active'
-                ORDER BY rp3.created_at DESC
-                LIMIT 4
-              ) as sub
-            ),
-            '[]'::json
+      COALESCE(
+        (
+          SELECT json_agg(
+            json_build_object(
+              'id', rp.id,
+              'name', rp.name,
+              'projectType', rpdp.type,
+              'isExpressProject', rp.creation_mode = 'express'
+            )
+            ORDER BY rp.created_at DESC
           )
-        )
-        FROM reconversion_projects as rp2
-        WHERE rp2.related_site_id = sites.id and rp2.status = 'active'
+          FROM reconversion_projects as rp
+          LEFT JOIN reconversion_project_development_plans as rpdp
+            ON rp.id = rpdp.reconversion_project_id
+          WHERE rp.related_site_id = sites.id and rp.status = 'active'
+        ),
+        '[]'::json
       ) as "reconversionProjects"
     `),
-        this.sqlConnection.raw(`
-      (
-        SELECT json_build_object(
-          'id', rce2.id,
-          'mutafrichesEvaluationId', rce2.mutafriches_evaluation_id
-        )
-        FROM reconversion_compatibility_evaluations as rce2
-        WHERE rce2.related_site_id = sites.id
-        ORDER BY rce2.created_at DESC
-        LIMIT 1
-      ) as "compatibilityEvaluation"
-    `),
       )
-      .groupBy("sites.id")
       .orderBy("sites.created_at", "desc");
 
-    return result.map(({ compatibilityEvaluation, ...row }: SiteEvaluationDataView) =>
-      compatibilityEvaluation ? Object.assign(row, { compatibilityEvaluation }) : row,
-    );
+    return result;
   }
 }

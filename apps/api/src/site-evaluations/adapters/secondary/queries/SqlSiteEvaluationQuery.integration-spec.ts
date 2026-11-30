@@ -53,7 +53,7 @@ describe("SqlSiteEvaluationQuery integration", () => {
       assert.deepStrictEqual(result, [] satisfies SiteEvaluationDataView[]);
     });
 
-    it("returns sites with no projects nor compability evaluation", async () => {
+    it("returns sites with no projects", async () => {
       const userId = uuid();
       const siteInDb = {
         id: uuid(),
@@ -84,12 +84,12 @@ describe("SqlSiteEvaluationQuery integration", () => {
           isExpressSite: false,
           siteCreatedBy: siteInDb.created_by,
           siteCreationMode: siteInDb.creation_mode,
-          reconversionProjects: { total: 0, lastProjects: [] },
+          reconversionProjects: [],
         },
       ] satisfies SiteEvaluationDataView[]);
     });
 
-    it("returns sites with for each the 2 last projects and compatibility evaluation id if exists", async () => {
+    it("returns sites with every active project newest first and no compatibility evaluation", async () => {
       const userId = uuid();
 
       const siteInDb1 = {
@@ -204,6 +204,14 @@ describe("SqlSiteEvaluationQuery integration", () => {
           creation_mode: "custom",
           status: "archived",
         },
+        {
+          id: uuid(),
+          created_by: userId,
+          name: "Projet urbain mixte",
+          related_site_id: siteInDb3.id,
+          created_at: new Date("2025-09-01"),
+          creation_mode: "express",
+        },
       ] as const;
 
       await sqlConnection("reconversion_projects").insert(testProjects);
@@ -265,23 +273,20 @@ describe("SqlSiteEvaluationQuery integration", () => {
           isExpressSite: true,
           siteCreatedBy: siteInDb2.created_by,
           siteCreationMode: siteInDb2.creation_mode,
-          reconversionProjects: {
-            total: 2,
-            lastProjects: [
-              {
-                id: testProjects[1].id,
-                name: testProjects[1].name,
-                projectType: "PHOTOVOLTAIC_POWER_PLANT",
-                isExpressProject: false,
-              },
-              {
-                id: testProjects[2].id,
-                name: testProjects[2].name,
-                projectType: "PHOTOVOLTAIC_POWER_PLANT",
-                isExpressProject: false,
-              },
-            ],
-          },
+          reconversionProjects: [
+            {
+              id: testProjects[1].id,
+              name: testProjects[1].name,
+              projectType: "PHOTOVOLTAIC_POWER_PLANT",
+              isExpressProject: false,
+            },
+            {
+              id: testProjects[2].id,
+              name: testProjects[2].name,
+              projectType: "PHOTOVOLTAIC_POWER_PLANT",
+              isExpressProject: false,
+            },
+          ],
         },
         {
           siteName: siteInDb3.name,
@@ -290,39 +295,38 @@ describe("SqlSiteEvaluationQuery integration", () => {
           siteNature: siteInDb3.nature,
           siteCreatedBy: siteInDb3.created_by,
           siteCreationMode: siteInDb3.creation_mode,
-          compatibilityEvaluation: {
-            id: compatibilityEvaluations[2]?.id,
-            mutafrichesEvaluationId: compatibilityEvaluations[2]?.mutafriches_evaluation_id,
-          },
-          reconversionProjects: {
-            total: 4,
-            lastProjects: [
-              {
-                id: testProjects[4].id,
-                name: testProjects[4].name,
-                projectType: "PHOTOVOLTAIC_POWER_PLANT",
-                isExpressProject: false,
-              },
-              {
-                id: testProjects[3].id,
-                name: testProjects[3].name,
-                projectType: "PHOTOVOLTAIC_POWER_PLANT",
-                isExpressProject: false,
-              },
-              {
-                id: testProjects[5].id,
-                name: testProjects[5].name,
-                projectType: "PHOTOVOLTAIC_POWER_PLANT",
-                isExpressProject: false,
-              },
-              {
-                id: testProjects[6].id,
-                name: testProjects[6].name,
-                projectType: "PHOTOVOLTAIC_POWER_PLANT",
-                isExpressProject: false,
-              },
-            ],
-          },
+          reconversionProjects: [
+            {
+              id: testProjects[4].id,
+              name: testProjects[4].name,
+              projectType: "PHOTOVOLTAIC_POWER_PLANT",
+              isExpressProject: false,
+            },
+            {
+              id: testProjects[3].id,
+              name: testProjects[3].name,
+              projectType: "PHOTOVOLTAIC_POWER_PLANT",
+              isExpressProject: false,
+            },
+            {
+              id: testProjects[5].id,
+              name: testProjects[5].name,
+              projectType: "PHOTOVOLTAIC_POWER_PLANT",
+              isExpressProject: false,
+            },
+            {
+              id: testProjects[6].id,
+              name: testProjects[6].name,
+              projectType: "PHOTOVOLTAIC_POWER_PLANT",
+              isExpressProject: false,
+            },
+            {
+              id: testProjects[8].id,
+              name: testProjects[8].name,
+              projectType: "PHOTOVOLTAIC_POWER_PLANT",
+              isExpressProject: true,
+            },
+          ],
         },
         {
           siteName: siteInDb1.name,
@@ -331,21 +335,14 @@ describe("SqlSiteEvaluationQuery integration", () => {
           siteNature: siteInDb1.nature,
           siteCreatedBy: siteInDb1.created_by,
           siteCreationMode: siteInDb1.creation_mode,
-          compatibilityEvaluation: {
-            id: compatibilityEvaluations[0]?.id,
-            mutafrichesEvaluationId: compatibilityEvaluations[0]?.mutafriches_evaluation_id,
-          },
-          reconversionProjects: {
-            total: 1,
-            lastProjects: [
-              {
-                id: testProjects[0].id,
-                name: testProjects[0].name,
-                projectType: "PHOTOVOLTAIC_POWER_PLANT",
-                isExpressProject: false,
-              },
-            ],
-          },
+          reconversionProjects: [
+            {
+              id: testProjects[0].id,
+              name: testProjects[0].name,
+              projectType: "PHOTOVOLTAIC_POWER_PLANT",
+              isExpressProject: false,
+            },
+          ],
         },
       ] satisfies SiteEvaluationDataView[]);
     });
