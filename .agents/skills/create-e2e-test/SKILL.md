@@ -182,6 +182,13 @@ await this.page.getByRole("option").first().waitFor({ state: "visible", timeout:
 await expect(this.page).toHaveURL("/expected-path");
 ```
 
+### Tests that depend on an external service
+A test whose outcome depends on a live third-party service (geo.api.gouv.fr, the BAN address search behind `SiteCreationPage.fillAddress`) is tagged `@external`. Only tagged tests get retries (the `chromium-external` project in `playwright.config.ts`); never mock the service.
+```typescript
+test.describe("site creation - friche - custom mode", { tag: "@external" }, () => { … });
+```
+Wait for the service's response, not a fixed timeout: start `page.waitForResponse(…)` before the action that fires the request, await it after (see `SiteCreationPage.waitForMunicipalityLookup`).
+
 ### Form Autocomplete
 ```typescript
 async fillAutocomplete(searchText: string): Promise<void> {

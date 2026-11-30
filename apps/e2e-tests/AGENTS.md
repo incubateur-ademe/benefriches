@@ -29,6 +29,12 @@ Run `pnpm --filter e2e-tests typecheck && pnpm --filter e2e-tests lint && pnpm -
 - `tests/<feature>/`: a single-flow feature has `<feature>.fixtures.ts` and `<feature>.spec.ts`. A feature with several site natures or project types has one `fixtures.ts` and a folder per type holding `<mode>-<type>.spec.ts`, e.g. [tests/site-creation/](tests/site-creation/) with `friche/create-custom-friche.spec.ts`.
 - [monkey/](monkey/README.md): not a test suite (see Monkey agent).
 
+## Tests that hit external services
+
+- Tag `@external` every test whose outcome depends on a live third-party service: the BAN address search (`data.geopf.fr`, behind `SiteCreationPage.fillAddress`) or geo.api.gouv.fr (commune names on the local-authority steps). Tag the `test.describe` when all its tests depend on it: `test.describe("…", { tag: "@external" }, () => …)`.
+- Only `@external` tests get retries: they run in the `chromium-external` project with 2 retries (`E2E_RETRIES` overrides it), the others in `chromium` with none locally. A test that fails only on retry is a flake to report, not a pass to ignore.
+- Never mock these services. Wait for their response instead of a longer timeout: start `page.waitForResponse(…)` before the action that fires the request and await it after, as `SiteCreationPage.waitForMunicipalityLookup` does.
+
 ## Seed preconditions through the API, not the flow under test
 
 - Only the flow under test goes through the UI. Create the site or project it starts from in a feature fixture, with `authenticatedApiClient` and the `create*ViaApi` helpers: [tests/project-update/urban/fixtures.ts](tests/project-update/urban/fixtures.ts).
@@ -36,6 +42,7 @@ Run `pnpm --filter e2e-tests typecheck && pnpm --filter e2e-tests lint && pnpm -
 
 ## Gotchas
 
+- The app imports the DSFR JS asynchronously: it can still be loading after the page's `load` event, so after `page.goto()` resolves. A button that opens a DSFR modal from code (`modal.open()`) throws "window.dsfr is not a function" if clicked before DSFR has loaded, and the modal never opens: first wait for `#<modal id>[data-fr-js-modal]`, the attribute DSFR sets once it has bound the modal (`AccessBenefrichesPage.clickContinueWithEmail`).
 - DSFR labels overlay native radio and checkbox inputs, so `.check()` fails with "intercepts pointer events": use `.check({ force: true })`.
 - `CreateCustomSiteDto` is a discriminated union on `nature`: narrow it with `Extract<CreateCustomSiteDto, { nature: "AGRICULTURAL_OPERATION" }>`, not `Omit<>` on the whole union.
 - `MonthYearInput` formats as you type, so `fill()` doesn't work: `pressSequentially("092027")` for "09/2027".

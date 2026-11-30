@@ -1,7 +1,7 @@
 import { asSquareMeters } from "../../../fixtures/helpers/format.helpers";
 import { test } from "../fixtures";
 
-test.describe("site creation - friche - custom mode", () => {
+test.describe("site creation - friche - custom mode", { tag: "@external" }, () => {
   test("allows authenticated user to create a friche site via custom mode", async ({
     myEvaluationsPage,
     siteCreationPage,

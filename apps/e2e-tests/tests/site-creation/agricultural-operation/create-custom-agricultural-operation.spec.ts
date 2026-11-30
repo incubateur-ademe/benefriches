@@ -1,7 +1,7 @@
 import { asSquareMeters } from "../../../fixtures/helpers/format.helpers";
 import { test } from "../fixtures";
 
-test.describe("site creation - agricultural operation - custom mode", () => {
+test.describe("site creation - agricultural operation - custom mode", { tag: "@external" }, () => {
   test("allows authenticated user to create an agricultural site via custom mode", async ({
     myEvaluationsPage,
     siteCreationPage,

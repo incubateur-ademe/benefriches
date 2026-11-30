@@ -12,6 +12,8 @@ if (existsSync(E2E_STACK_FILE)) process.loadEnvFile(E2E_STACK_FILE);
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3001";
 const TARGET_ENV = resolveTargetEnv();
 const IS_CI = !!process.env.CI;
+const EXTERNAL_TAG = /@external/;
+const EXTERNAL_RETRIES = 2;
 
 function readIntegerEnv(name: string): number | undefined {
   const raw = process.env[name];
@@ -58,6 +60,16 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
+      grepInvert: EXTERNAL_TAG,
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      // Tests tagged @external depend on live third-party services (geo.api.gouv.fr, the BAN
+      // address search): they alone get retries, so a slow or failing service doesn't fail the
+      // run while every other test stays at 0 retries locally.
+      name: "chromium-external",
+      grep: EXTERNAL_TAG,
+      retries: readIntegerEnv("E2E_RETRIES") ?? EXTERNAL_RETRIES,
       use: { ...devices["Desktop Chrome"] },
     },
   ],
