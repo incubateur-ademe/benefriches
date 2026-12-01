@@ -3,7 +3,7 @@ import { createAction, createReducer } from "@reduxjs/toolkit";
 import type { RootState } from "@/app/store/store";
 
 export type AppSettings = {
-  displayExpressSiteDisclaimer: boolean;
+  displayDemoSiteDisclaimer: boolean;
   displayImpactsAccuracyDisclaimer: boolean;
   askForConfirmationOnStepRevert: boolean;
   impactsOnboardingLastSeenAt: string | null;
@@ -11,7 +11,7 @@ export type AppSettings = {
 };
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
-  displayExpressSiteDisclaimer: true,
+  displayDemoSiteDisclaimer: true,
   displayImpactsAccuracyDisclaimer: true,
   askForConfirmationOnStepRevert: true,
   impactsOnboardingLastSeenAt: null,
