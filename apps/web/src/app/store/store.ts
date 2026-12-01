@@ -26,6 +26,7 @@ import type { UpdateProjectServiceGateway } from "@/features/update-project/core
 import type { UpdateSiteServiceGateway } from "@/features/update-site/core/updateSite.types";
 import type { CreateFeatureAlertGateway } from "@/features/user-feature-alerts/core/CreateFeatureAlertGateway";
 import type { AdministrativeDivisionGateway } from "@/shared/core/gateways/AdministrativeDivisionGateway";
+import type { DuplicateProjectGateway } from "@/shared/core/gateways/DuplicateProjectGateway";
 import type { SoilsCarbonStorageGateway } from "@/shared/core/gateways/SoilsCarbonStorageGateway";
 
 import { getListener, setupAllListeners } from "./listenerMiddleware";
@@ -53,6 +54,7 @@ export type AppDependencies = {
   urbanSprawlImpactsComparisonService: UrbanSprawlImpactsComparisonGateway;
   reconversionCompatibilityEvaluationService: ReconversionCompatibilityEvaluationGateway;
   updateProjectService: UpdateProjectServiceGateway;
+  duplicateProjectService: DuplicateProjectGateway;
   updateSiteService: UpdateSiteServiceGateway;
   supportChatService: SupportChatGateway;
   analyticsService: AnalyticsGateway;

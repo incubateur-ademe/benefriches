@@ -1,10 +1,10 @@
-type Props = {
-  reconversionProjectId: string;
-  newProjectId: string;
-};
+import type {
+  DuplicateProjectGateway,
+  DuplicateProjectPayload,
+} from "@/shared/core/gateways/DuplicateProjectGateway";
 
-export class HttpDuplicateProjectService {
-  async duplicate({ reconversionProjectId, newProjectId }: Props): Promise<void> {
+export class HttpDuplicateProjectService implements DuplicateProjectGateway {
+  async duplicate({ reconversionProjectId, newProjectId }: DuplicateProjectPayload): Promise<void> {
     const response = await fetch(`/api/reconversion-projects/${reconversionProjectId}/duplicate`, {
       method: "POST",
       body: JSON.stringify({ newProjectId }),

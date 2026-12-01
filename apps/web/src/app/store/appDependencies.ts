@@ -26,6 +26,7 @@ import { HttpUpdateReconversionProjectService } from "@/features/update-project/
 import { HttpUpdateSiteService } from "@/features/update-site/infrastructure/update-site-service/HttpUpdateSiteService";
 import { CreateFeatureAlertService } from "@/features/user-feature-alerts/infrastructure/create-feature-alert-service/CreateFeatureAlertService";
 import { MunicipalityDataService } from "@/shared/infrastructure/administrative-division-service/municipalityDataService";
+import { HttpDuplicateProjectService } from "@/shared/infrastructure/duplicate-project-service/HttpDuplicateProjectService";
 import { SoilsCarbonStorageApi } from "@/shared/infrastructure/soils-carbon-storage-service/soilsCarbonStorageApi";
 
 import type { AppDependencies } from "./store";
@@ -52,6 +53,7 @@ export const appDependencies: AppDependencies = {
   urbanSprawlImpactsComparisonService: new HttpUrbanSprawlImpactsComparisonService(),
   reconversionCompatibilityEvaluationService: new HttpReconversionCompatibilityEvaluation(),
   updateProjectService: new HttpUpdateReconversionProjectService(),
+  duplicateProjectService: new HttpDuplicateProjectService(),
   updateSiteService: new HttpUpdateSiteService(),
   supportChatService: BENEFRICHES_ENV.crispEnabled
     ? new CrispSupportChatService(BENEFRICHES_ENV.crispWebsiteId)

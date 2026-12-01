@@ -27,6 +27,7 @@ import { InMemoryUpdateReconversionProjectService } from "@/features/update-proj
 import { InMemoryUpdateSiteService } from "@/features/update-site/infrastructure/update-site-service/InMemoryUpdateSiteService";
 import { InMemoryCreateFeatureAlertService } from "@/features/user-feature-alerts/infrastructure/create-feature-alert-service/InMemoryCreateFeatureAlertService";
 import { AdministrativeDivisionMock } from "@/shared/infrastructure/administrative-division-service/administrativeDivisionMock";
+import { InMemoryDuplicateProjectService } from "@/shared/infrastructure/duplicate-project-service/InMemoryDuplicateProjectService";
 import { SoilsCarbonStorageMock } from "@/shared/infrastructure/soils-carbon-storage-service/soilsCarbonStorageMock";
 
 export const getTestAppDependencies = (
@@ -84,6 +85,7 @@ export const getTestAppDependencies = (
     reconversionCompatibilityEvaluationService:
       new InMemoryReconversionCompatibilityEvaluationService(),
     updateProjectService: new InMemoryUpdateReconversionProjectService(),
+    duplicateProjectService: new InMemoryDuplicateProjectService(),
     updateSiteService: new InMemoryUpdateSiteService(),
     supportChatService: new InMemorySupportChatService(),
     analyticsService: new InMemoryAnalytics(),
