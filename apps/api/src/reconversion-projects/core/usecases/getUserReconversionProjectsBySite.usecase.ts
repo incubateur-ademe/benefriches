@@ -9,13 +9,13 @@ export type ReconversionProjectsGroupedBySite = {
   siteName: string;
   siteId: string;
   siteNature: SiteNature;
-  isExpressSite: boolean;
+  isDemoSite: boolean;
   fricheActivity?: string;
   reconversionProjects: {
     id: string;
     name: string;
     type: DevelopmentPlan["type"];
-    isExpressProject: boolean;
+    isDemoProject: boolean;
   }[];
 }[];
 

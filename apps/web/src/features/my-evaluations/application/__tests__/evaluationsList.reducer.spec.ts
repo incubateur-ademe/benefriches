@@ -13,12 +13,12 @@ const site1: UserSiteEvaluation = {
   siteId: "site-1",
   siteName: "Site 1",
   siteNature: "FRICHE",
-  isExpressSite: false,
+  isDemoSite: false,
   isEditable: true,
   notEditableReason: null,
   reconversionProjects: [
-    { id: "p1", name: "Project 1", projectType: "URBAN_PROJECT", isExpressProject: false },
-    { id: "p2", name: "Project 2", projectType: "URBAN_PROJECT", isExpressProject: false },
+    { id: "p1", name: "Project 1", projectType: "URBAN_PROJECT", isDemoProject: false },
+    { id: "p2", name: "Project 2", projectType: "URBAN_PROJECT", isDemoProject: false },
   ],
 };
 
@@ -26,7 +26,7 @@ const site2: UserSiteEvaluation = {
   siteId: "site-2",
   siteName: "Site 2",
   siteNature: "FRICHE",
-  isExpressSite: false,
+  isDemoSite: false,
   isEditable: true,
   notEditableReason: null,
   reconversionProjects: [],
@@ -88,7 +88,7 @@ describe("evaluationsList reducer", () => {
 
     const [updatedSite1, updatedSite2] = store.getState().evaluationsList.siteEvaluations;
     expect(updatedSite1?.reconversionProjects).toEqual([
-      { id: "p2", name: "Project 2", projectType: "URBAN_PROJECT", isExpressProject: false },
+      { id: "p2", name: "Project 2", projectType: "URBAN_PROJECT", isDemoProject: false },
     ]);
     expect(updatedSite2).toEqual(site2);
   });

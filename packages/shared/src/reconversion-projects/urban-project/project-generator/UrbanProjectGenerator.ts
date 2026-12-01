@@ -95,7 +95,7 @@ export class UrbanProjectGenerator extends DefaultProjectGenerator {
       createdBy: this.createdBy,
       createdAt: this.dateProvider.now(),
       status: "active",
-      creationMode: "express",
+      creationMode: "demo",
       involvesReinstatement: true,
       projectPhase: "planning",
       soilsDistribution: this.projectSoilsDistribution,

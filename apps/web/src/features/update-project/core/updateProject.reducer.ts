@@ -127,7 +127,7 @@ const projectUpdateReducer = createReducer(getInitialState(), (builder) => {
         loadingState: "success",
         updatedAt: action.payload.projectData.updatedAt,
         projectName: action.payload.projectData.name,
-        isExpress: action.payload.projectData.creationMode === "express",
+        isExpress: action.payload.projectData.creationMode === "demo",
         projectType: action.payload.projectData.developmentPlan.type,
         projectPhase: action.payload.projectData.projectPhase as ProjectPhase,
       };

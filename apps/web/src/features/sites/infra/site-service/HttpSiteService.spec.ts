@@ -6,7 +6,7 @@ const urbanZoneFeaturesResponse = {
   id: "site-1",
   name: "ZAE Chartres",
   nature: "URBAN_ZONE",
-  isExpressSite: false,
+  isDemoSite: false,
   owner: { name: "Mairie de Chartres", structureType: "municipality" },
   surfaceArea: 10000,
   soilsDistribution: { BUILDINGS: 6000, MINERAL_SOIL: 4000 },

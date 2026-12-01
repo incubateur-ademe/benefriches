@@ -21,7 +21,7 @@ export const getSiteViewResponseDtoSchema = z
         id: z.string(),
         name: z.string(),
         type: developmentPlanTypeSchema,
-        express: z.boolean(),
+        demo: z.boolean(),
       }),
     ),
     compatibilityEvaluation: z

@@ -47,7 +47,7 @@ describe("SiteEvaluations controller", () => {
         tenant_name: "Tenant name",
         tenant_structure_type: "company",
         created_at: new Date("2024-02-10"),
-        creation_mode: "express",
+        creation_mode: "demo",
       } as const;
       const siteInDb2 = {
         id: uuid(),
@@ -77,7 +77,7 @@ describe("SiteEvaluations controller", () => {
         name: "Centrale pv",
         related_site_id: siteInDb1.id,
         created_at: new Date("2024-03-05"),
-        creation_mode: "express",
+        creation_mode: "demo",
       };
       const siteOfAnotherUser = {
         id: uuid(),
@@ -135,7 +135,7 @@ describe("SiteEvaluations controller", () => {
           siteName: siteInDb1.name,
           siteId: siteInDb1.id,
           siteNature: siteInDb1.nature,
-          isExpressSite: true,
+          isDemoSite: true,
           isEditable: false,
           notEditableReason: "NOT_CUSTOM",
           reconversionProjects: [
@@ -143,13 +143,13 @@ describe("SiteEvaluations controller", () => {
               id: projectInDb1.id,
               name: projectInDb1.name,
               projectType: "PHOTOVOLTAIC_POWER_PLANT",
-              isExpressProject: false,
+              isDemoProject: false,
             },
             {
               id: projectInDb2.id,
               name: projectInDb2.name,
               projectType: "URBAN_PROJECT",
-              isExpressProject: true,
+              isDemoProject: true,
             },
           ],
         },
@@ -157,7 +157,7 @@ describe("SiteEvaluations controller", () => {
           siteName: siteInDb2.name,
           siteId: siteInDb2.id,
           siteNature: siteInDb2.nature,
-          isExpressSite: false,
+          isDemoSite: false,
           isEditable: true,
           notEditableReason: null,
           reconversionProjects: [],
@@ -165,7 +165,7 @@ describe("SiteEvaluations controller", () => {
       ] satisfies GetUserSiteEvaluationsResponseDto);
     });
 
-    it("reports a csv-imported site as not editable while still reporting it as not express", async () => {
+    it("reports a csv-imported site as not editable while still reporting it as not demo", async () => {
       const userId = uuid();
       const siteInDb = {
         id: uuid(),
@@ -189,11 +189,11 @@ describe("SiteEvaluations controller", () => {
 
       assert.strictEqual(response.status, 200);
       const body = response.body as {
-        isExpressSite: boolean;
+        isDemoSite: boolean;
         isEditable: boolean;
         notEditableReason: string;
       }[];
-      assert.strictEqual(body[0]?.isExpressSite, false);
+      assert.strictEqual(body[0]?.isDemoSite, false);
       assert.strictEqual(body[0]?.isEditable, false);
       assert.strictEqual(body[0]?.notEditableReason, "NOT_CUSTOM");
     });

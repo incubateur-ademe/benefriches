@@ -32,7 +32,7 @@ const DEFAULT_EVALUATION_PERIOD_IN_YEARS = 50;
 
 export type EvaluatedProjectsImpactsStatsResult = {
   id: string;
-  isExpressProject: boolean;
+  isDemoProject: boolean;
 
   stakeholders: {
     siteOwner: { name?: string; structureType: string };
@@ -83,7 +83,7 @@ export type EvaluatedProjectsImpactsStatsResult = {
     agriculturalOperationActivity?: AgriculturalOperationActivity;
     naturalAreaType?: NaturalAreaType;
     isSiteOperated?: boolean;
-    isExpressSite: boolean;
+    isDemoSite: boolean;
     siteCityCode?: string;
     surfaceArea: number;
     contaminatedSoilSurface?: number;
@@ -196,7 +196,7 @@ export class ComputeEvaluatedProjectStatsUseCase implements UseCase<
 
     for (const [
       index,
-      { projectDevelopment, relatedSite, isExpressProject, stakeholders },
+      { projectDevelopment, relatedSite, isDemoProject, stakeholders },
     ] of eligibleProjects.entries()) {
       if (
         !relatedSite.cityData?.stats?.propertyValueMedianPricePerSquareMeters ||
@@ -216,7 +216,7 @@ export class ComputeEvaluatedProjectStatsUseCase implements UseCase<
             name: "",
             relatedSiteId: relatedSite.id,
             soilsDistribution: projectDevelopment.projectedSoilsDistribution,
-            isExpressProject: isExpressProject,
+            isDemoProject: isDemoProject,
             conversionSchedule: projectDevelopment.schedules.installation,
             reinstatementSchedule: projectDevelopment.schedules.reinstatement,
             futureOperatorStructureType: stakeholders.futureOperator?.structureType,

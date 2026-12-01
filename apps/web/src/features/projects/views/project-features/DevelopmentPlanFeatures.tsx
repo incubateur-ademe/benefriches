@@ -28,7 +28,7 @@ const DevelopmentPlanFeatures = ({
   developmentPlan,
   decontaminatedSoilSurface,
   soilsDistribution,
-  isExpress,
+  isDemo,
 }: Props) => {
   switch (developmentPlan.type) {
     case "PHOTOVOLTAIC_POWER_PLANT":
@@ -60,7 +60,7 @@ const DevelopmentPlanFeatures = ({
               />
             ) : null}
             <SoilsDistribution
-              isExpressProject={isExpress}
+              isExpressProject={isDemo}
               projectType="PHOTOVOLTAIC_POWER_PLANT"
               soilsDistribution={soilsDistribution}
             />
@@ -116,7 +116,7 @@ const DevelopmentPlanFeatures = ({
                 labelTooltip="Les lieux d'habitation et d’activité regroupent les lots dédiés aux logements, aux activités économiques, les emprises des équipements publics, en dehors des espaces verts publics et autres espaces publics de type rues, places, parking…"
                 value={formatSurfaceArea(roundToInteger(totalLivingAndActivitiesSpaces))}
                 valueTooltip={
-                  isExpress
+                  isDemo
                     ? `On considère que les lieux d'habitation et d’activité occupent ${formatPercentage(computePercentage(totalLivingAndActivitiesSpaces, totalSurfaceArea))} de la surface du site ; fonction du type de projet « ${urbanProjectCategoryLabel} ». Cette valeur est issue du retour d’expérience ADEME.`
                     : undefined
                 }
@@ -127,7 +127,7 @@ const DevelopmentPlanFeatures = ({
                 label="Espaces publics"
                 value={formatSurfaceArea(roundToInteger(totalOtherPublicSpaces))}
                 valueTooltip={
-                  isExpress
+                  isDemo
                     ? `On considère que les espaces publics occupent ${formatPercentage(computePercentage(totalOtherPublicSpaces, totalSurfaceArea))} de la surface du site ; fonction du type de projet « ${urbanProjectCategoryLabel} ». Cette valeur est issue du retour d’expérience ADEME.`
                     : undefined
                 }
@@ -138,7 +138,7 @@ const DevelopmentPlanFeatures = ({
                 label="Espaces verts publics"
                 labelTooltip="Il s’agit des espaces verts publics (parcs, jardins, forêt urbaines, alignements d’arbres, noues, etc.)."
                 valueTooltip={
-                  isExpress
+                  isDemo
                     ? `On considère que les espaces verts occupent ${formatPercentage(computePercentage(totalPublicGreenSpacesAndPublicGrassSpaces, totalSurfaceArea))} de la surface du site ; fonction du type de projet « ${urbanProjectCategoryLabel} ». Cette valeur est issue du retour d’expérience ADEME.`
                     : undefined
                 }
@@ -158,7 +158,7 @@ const DevelopmentPlanFeatures = ({
                   label="Surface dépolluée"
                   value={formatSurfaceArea(roundToInteger(decontaminatedSoilSurface))}
                   valueTooltip={
-                    isExpress
+                    isDemo
                       ? `Bénéfriches considère que 75% de la surface polluée est dépolluée. Cette valeur est issue du retour d’expérience ADEME.`
                       : undefined
                   }
@@ -189,7 +189,7 @@ const DevelopmentPlanFeatures = ({
                         key={`${spaceCategory}-${soilType}`}
                         isDetails
                         valueTooltip={
-                          isExpress
+                          isDemo
                             ? `On considère que ${(() => {
                                 switch (soilType) {
                                   case "BUILDINGS":
@@ -230,7 +230,7 @@ const DevelopmentPlanFeatures = ({
                     value={formatSurfaceArea(roundToInteger(totalGrassPublicSpaces))}
                     isDetails
                     valueTooltip={
-                      isExpress
+                      isDemo
                         ? `On considère que les jardins et allées enherbées publics occupent ${formatPercentage(computePercentage(totalGrassPublicSpaces, totalSurfaceArea))} de la surface du site des lieux d’habitation et d’activité ; fonction du type de projet « ${urbanProjectCategoryLabel} ». Cette valeur est issue du retour d’expérience ADEME.`
                         : undefined
                     }
@@ -242,7 +242,7 @@ const DevelopmentPlanFeatures = ({
                     value={formatSurfaceArea(roundToInteger(totalPublicGreenSpaces))}
                     isDetails
                     valueTooltip={
-                      isExpress
+                      isDemo
                         ? `On considère que les espaces verts publics occupent ${formatPercentage(computePercentage(totalPublicGreenSpaces, totalSurfaceArea))} de la surface du site des lieux d’habitation et d’activité ; fonction du type de projet « ${urbanProjectCategoryLabel} ». Cette valeur est issue du retour d’expérience ADEME.`
                         : undefined
                     }
@@ -271,7 +271,7 @@ const DevelopmentPlanFeatures = ({
                         key={`${spaceCategory}-${soilType}`}
                         isDetails
                         valueTooltip={
-                          isExpress
+                          isDemo
                             ? `On considère que ${(() => {
                                 switch (soilType) {
                                   case "MINERAL_SOIL":
@@ -290,7 +290,7 @@ const DevelopmentPlanFeatures = ({
 
             <div className="mt-4">
               <SoilsDistribution
-                isExpressProject={isExpress}
+                isExpressProject={isDemo}
                 projectType="URBAN_PROJECT"
                 soilsDistribution={soilsDistribution}
               />
@@ -303,7 +303,7 @@ const DevelopmentPlanFeatures = ({
               existingBuildingsUsesFloorSurfaceArea={existingBuildingsUsesFloorSurfaceArea}
               newBuildingsUsesFloorSurfaceArea={newBuildingsUsesFloorSurfaceArea}
               developerWillBeBuildingsConstructor={developerWillBeBuildingsConstructor}
-              isExpress={isExpress}
+              isExpress={isDemo}
               projectBuildingsFootprint={projectBuildingsFootprint}
               totalSurfaceArea={totalSurfaceArea}
               buildingsFloorAreaDistribution={buildingsFloorAreaDistribution}

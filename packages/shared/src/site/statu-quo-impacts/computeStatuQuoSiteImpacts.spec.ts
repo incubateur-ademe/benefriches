@@ -28,7 +28,7 @@ const fricheSite = {
     long: 0,
     lat: 0,
   },
-  isExpressSite: false,
+  isDemoSite: false,
   yearlyIncomes: [],
   ownerName: "Current owner",
   ownerStructureType: "company",

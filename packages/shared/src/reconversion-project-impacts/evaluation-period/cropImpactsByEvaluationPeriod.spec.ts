@@ -296,7 +296,7 @@ describe("cropUrbanSprawlSimulationByEvaluationPeriod", () => {
         id: "3f1e2b1c-5d4a-4c7e-9a8b-1c2d3e4f5a6b",
         name: "Terrain agricole de Blajan",
         nature: "AGRICULTURAL_OPERATION",
-        isExpressSite: true,
+        isDemoSite: true,
         address: {
           value: "Blajan",
           city: "Blajan",

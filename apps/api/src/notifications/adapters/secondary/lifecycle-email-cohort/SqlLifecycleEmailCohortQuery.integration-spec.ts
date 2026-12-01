@@ -354,14 +354,14 @@ describe("SqlLifecycleEmailCohortQuery integration", () => {
       ] satisfies FirstProjectReminderSite[]);
     });
 
-    it("returns an express site", async () => {
+    it("returns a demo site", async () => {
       const userId = await insertUser({
         email: "gregoire.bailleux@example.fr",
         createdAt: hoursBeforeNow(200),
       });
       const siteId = await insertSite({
         createdBy: userId,
-        creationMode: "express",
+        creationMode: "demo",
         status: "active",
         createdAt: hoursBeforeNow(36),
       });
@@ -606,7 +606,7 @@ describe("SqlLifecycleEmailCohortQuery integration", () => {
       });
       const site40hId = await insertSite({
         createdBy: userId,
-        creationMode: "express",
+        creationMode: "demo",
         status: "active",
         createdAt: hoursBeforeNow(40),
       });

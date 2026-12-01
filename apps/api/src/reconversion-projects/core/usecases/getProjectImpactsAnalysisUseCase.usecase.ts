@@ -176,8 +176,8 @@ export class GetProjectImpactAnalysisUseCase implements UseCase<
       projectName: reconversionProject.name,
       relatedSiteId: reconversionProject.relatedSiteId,
       relatedSiteName: relatedSite.name,
-      isExpressSite: relatedSite.isExpressSite,
-      isExpressProject: reconversionProject.isExpressProject,
+      isDemoSite: relatedSite.isDemoSite,
+      isDemoProject: reconversionProject.isDemoProject,
       projectDevelopmentPlan: extractProjectDevelopmentPlan(
         reconversionProject.developmentPlan as DevelopmentPlanFeatures,
       ),

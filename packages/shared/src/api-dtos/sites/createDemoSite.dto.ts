@@ -3,28 +3,28 @@ import z from "zod";
 import { addressSchema, fricheActivitySchema, siteNatureSchema } from "../../site";
 import { surfaceAreaSchema } from "../../surface-area";
 
-const baseExpressSiteDtoSchema = z.object({
+const baseDemoSiteDtoSchema = z.object({
   id: z.string(),
   surfaceArea: surfaceAreaSchema,
   address: addressSchema,
   nature: siteNatureSchema,
 });
 
-export const createExpressSiteDtoSchema = z.discriminatedUnion("nature", [
-  baseExpressSiteDtoSchema.extend({
+export const createDemoSiteDtoSchema = z.discriminatedUnion("nature", [
+  baseDemoSiteDtoSchema.extend({
     nature: z.literal("FRICHE"),
     fricheActivity: fricheActivitySchema,
     builtSurfaceArea: surfaceAreaSchema.optional(),
     hasContaminatedSoils: z.boolean().optional(),
   }),
-  baseExpressSiteDtoSchema.extend({
+  baseDemoSiteDtoSchema.extend({
     nature: z.literal("AGRICULTURAL_OPERATION"),
     activity: z.string(),
   }),
-  baseExpressSiteDtoSchema.extend({
+  baseDemoSiteDtoSchema.extend({
     nature: z.literal("NATURAL_AREA"),
     type: z.string(),
   }),
 ]);
 
-export type CreateExpressSiteDto = z.infer<typeof createExpressSiteDtoSchema>;
+export type CreateDemoSiteDto = z.infer<typeof createDemoSiteDtoSchema>;

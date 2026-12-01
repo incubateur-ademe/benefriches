@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import {
   CreateCustomSiteDto,
-  CreateExpressSiteDto,
+  CreateDemoSiteDto,
   GetSiteImpactsDto,
   UpdateCustomSiteDto,
 } from "shared";
@@ -55,9 +55,9 @@ describe("Sites controller", () => {
     await sqlConnection.destroy();
   });
 
-  describe("POST /sites/create-express", () => {
+  describe("POST /sites/create-demo", () => {
     it("responds with a 401 when no access token is provided", async () => {
-      const requestBody: CreateExpressSiteDto = {
+      const requestBody: CreateDemoSiteDto = {
         id: "03a53ffd-4f71-419e-8d04-041311eefa23",
         nature: "AGRICULTURAL_OPERATION",
         activity: "CATTLE_FARMING",
@@ -74,7 +74,7 @@ describe("Sites controller", () => {
       };
 
       const response = await supertest(app.getHttpServer())
-        .post("/api/sites/create-express")
+        .post("/api/sites/create-demo")
         .send(requestBody);
 
       assert.strictEqual(response.status, 401);
@@ -85,7 +85,7 @@ describe("Sites controller", () => {
       it(`can't create a site without mandatory field ${mandatoryField}`, async () => {
         const user = new UserBuilder().asLocalAuthority().build();
         const { accessToken } = await authenticateUser(app)(user);
-        const requestBody: CreateExpressSiteDto = {
+        const requestBody: CreateDemoSiteDto = {
           id: "03a53ffd-4f71-419e-8d04-041311eefa23",
           nature: "AGRICULTURAL_OPERATION",
           activity: "CATTLE_FARMING",
@@ -104,7 +104,7 @@ describe("Sites controller", () => {
         delete requestBody[mandatoryField];
 
         const response = await supertest(app.getHttpServer())
-          .post("/api/sites/create-express")
+          .post("/api/sites/create-demo")
           .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
           .send(requestBody);
 
@@ -112,11 +112,11 @@ describe("Sites controller", () => {
       });
     }
 
-    it("can't create an express friche without friche activity", async () => {
+    it("can't create a demo friche without friche activity", async () => {
       const user = new UserBuilder().asLocalAuthority().build();
       const { accessToken } = await authenticateUser(app)(user);
 
-      const requestBody: Omit<CreateExpressSiteDto, "fricheActivity"> = {
+      const requestBody: Omit<CreateDemoSiteDto, "fricheActivity"> = {
         id: "03a53ffd-4f71-419e-8d04-041311eefa23",
         nature: "FRICHE",
         surfaceArea: 12399,
@@ -132,18 +132,18 @@ describe("Sites controller", () => {
       };
 
       const response = await supertest(app.getHttpServer())
-        .post("/api/sites/create-express")
+        .post("/api/sites/create-demo")
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
         .send(requestBody);
 
       assertBadRequestWithMissingField(response, "fricheActivity");
     });
 
-    it("can't create an express agricultral operation without activity", async () => {
+    it("can't create a demo agricultral operation without activity", async () => {
       const user = new UserBuilder().asLocalAuthority().build();
       const { accessToken } = await authenticateUser(app)(user);
 
-      const requestBody: Omit<CreateExpressSiteDto, "activity"> = {
+      const requestBody: Omit<CreateDemoSiteDto, "activity"> = {
         id: "03a53ffd-4f71-419e-8d04-041311eefa23",
         nature: "AGRICULTURAL_OPERATION",
         surfaceArea: 12399,
@@ -159,18 +159,18 @@ describe("Sites controller", () => {
       };
 
       const response = await supertest(app.getHttpServer())
-        .post("/api/sites/create-express")
+        .post("/api/sites/create-demo")
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
         .send(requestBody);
 
       assertBadRequestWithMissingField(response, "activity");
     });
 
-    it("can't create an express natural area without activity", async () => {
+    it("can't create a demo natural area without activity", async () => {
       const user = new UserBuilder().asLocalAuthority().build();
       const { accessToken } = await authenticateUser(app)(user);
 
-      const requestBody: Omit<CreateExpressSiteDto, "type"> = {
+      const requestBody: Omit<CreateDemoSiteDto, "type"> = {
         id: "03a53ffd-4f71-419e-8d04-041311eefa23",
         nature: "NATURAL_AREA",
         surfaceArea: 12399,
@@ -186,18 +186,18 @@ describe("Sites controller", () => {
       };
 
       const response = await supertest(app.getHttpServer())
-        .post("/api/sites/create-express")
+        .post("/api/sites/create-demo")
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
         .send(requestBody);
 
       assertBadRequestWithMissingField(response, "type");
     });
 
-    it("can create an agricultural operation from express props", async () => {
+    it("can create an agricultural operation from demo props", async () => {
       const user = new UserBuilder().asLocalAuthority().build();
       const { accessToken } = await authenticateUser(app)(user);
 
-      const agriculturalOperationDto: CreateExpressSiteDto = {
+      const agriculturalOperationDto: CreateDemoSiteDto = {
         id: "03a53ffd-4f71-419e-8d04-041311eefa23",
         nature: "AGRICULTURAL_OPERATION",
         surfaceArea: 12000,
@@ -214,7 +214,7 @@ describe("Sites controller", () => {
         },
       };
       const response = await supertest(app.getHttpServer())
-        .post("/api/sites/create-express")
+        .post("/api/sites/create-demo")
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
         .send(agriculturalOperationDto);
 
@@ -235,11 +235,11 @@ describe("Sites controller", () => {
       });
     });
 
-    it("can create a friche from express props", async () => {
+    it("can create a friche from demo props", async () => {
       const user = new UserBuilder().asLocalAuthority().build();
       const { accessToken } = await authenticateUser(app)(user);
 
-      const frichDto: CreateExpressSiteDto = {
+      const frichDto: CreateDemoSiteDto = {
         id: "599e0580-06eb-4cdd-9c87-aa84ae41a5aa",
         nature: "FRICHE",
         surfaceArea: 134000,
@@ -256,7 +256,7 @@ describe("Sites controller", () => {
         },
       };
       const response = await supertest(app.getHttpServer())
-        .post("/api/sites/create-express")
+        .post("/api/sites/create-demo")
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
         .send(frichDto);
 
@@ -285,7 +285,7 @@ describe("Sites controller", () => {
       const { accessToken } = await authenticateUser(app)(authenticatedUser);
 
       const response = await supertest(app.getHttpServer())
-        .post("/api/sites/create-express")
+        .post("/api/sites/create-demo")
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
         .send({
           id: "599e0580-06eb-4cdd-9c87-aa84ae41a5aa",
@@ -1088,7 +1088,7 @@ describe("Sites controller", () => {
         id: siteId,
         name: "Friche Amiens",
         nature: "FRICHE",
-        isExpressSite: false,
+        isDemoSite: false,
         surfaceArea: 14000,
         owner: { name: "Owner name", structureType: "company" },
         tenant: { structureType: "company" },
@@ -1188,7 +1188,7 @@ describe("Sites controller", () => {
         name: "Viticulture Amiens",
         nature: "AGRICULTURAL_OPERATION",
         agriculturalOperationActivity: "CATTLE_FARMING",
-        isExpressSite: false,
+        isDemoSite: false,
         surfaceArea: 14000,
         owner: { name: "Owner name", structureType: "company" },
         tenant: { structureType: "company" },
@@ -1314,7 +1314,7 @@ describe("Sites controller", () => {
         nature: "NATURAL_AREA",
         name: "Prairie Amiens",
         naturalAreaType: "PRAIRIE",
-        isExpressSite: false,
+        isDemoSite: false,
         surfaceArea: 15000,
         owner: { name: "Owner name", structureType: "company" },
         address: {
@@ -1414,7 +1414,7 @@ describe("Sites controller", () => {
           name: "Urban Project",
           related_site_id: siteId,
           created_by: user.id,
-          creation_mode: "express",
+          creation_mode: "demo",
           created_at: new Date(),
         },
       ]);
@@ -1463,7 +1463,7 @@ describe("Sites controller", () => {
           id: siteId,
           name: "Friche with projects",
           nature: "FRICHE",
-          isExpressSite: false,
+          isDemoSite: false,
           surfaceArea: 20000,
           owner: { name: "Owner name", structureType: "company" },
           address: {
@@ -1492,13 +1492,13 @@ describe("Sites controller", () => {
             id: project1Id,
             name: "Solar Project",
             type: "PHOTOVOLTAIC_POWER_PLANT",
-            express: false,
+            demo: false,
           },
           {
             id: project2Id,
             name: "Urban Project",
             type: "URBAN_PROJECT",
-            express: true,
+            demo: true,
           },
         ],
         compatibilityEvaluation: null,
@@ -1594,7 +1594,7 @@ describe("Sites controller", () => {
           id: siteId,
           name: "Friche with compatibility evaluation",
           nature: "FRICHE",
-          isExpressSite: false,
+          isDemoSite: false,
           surfaceArea: 25000,
           owner: { name: "Owner name", structureType: "company" },
           address: {
@@ -1656,7 +1656,7 @@ describe("Sites controller", () => {
       );
     });
 
-    it("returns notEditableReason NOT_CUSTOM for an express site", async () => {
+    it("returns notEditableReason NOT_CUSTOM for a demo site", async () => {
       const user = new UserBuilder().asLocalAuthority().build();
       const { accessToken } = await authenticateUser(app)(user);
 
@@ -1665,7 +1665,7 @@ describe("Sites controller", () => {
         ...site,
         createdAt: new Date(),
         createdBy: user.id,
-        creationMode: "express",
+        creationMode: "demo",
         status: "active",
       });
 
@@ -1682,7 +1682,7 @@ describe("Sites controller", () => {
       );
     });
 
-    it("returns notEditableReason NOT_CUSTOM for a csv-imported site, while features.isExpressSite stays false", async () => {
+    it("returns notEditableReason NOT_CUSTOM for a csv-imported site, while features.isDemoSite stays false", async () => {
       const user = new UserBuilder().asLocalAuthority().build();
       const { accessToken } = await authenticateUser(app)(user);
 
@@ -1704,11 +1704,11 @@ describe("Sites controller", () => {
       const body = response.body as {
         isEditable: boolean;
         notEditableReason: string;
-        features: { isExpressSite: boolean };
+        features: { isDemoSite: boolean };
       };
       assert.strictEqual(body.isEditable, false);
       assert.strictEqual(body.notEditableReason, "NOT_CUSTOM");
-      assert.strictEqual(body.features.isExpressSite, false);
+      assert.strictEqual(body.features.isDemoSite, false);
     });
 
     it("returns notEditableReason ACTIVE_RECONVERSION_PROJECT when the site has an active reconversion project", async () => {
@@ -2001,12 +2001,12 @@ describe("Sites controller", () => {
       assert.strictEqual(response.status, 403);
     });
 
-    it("gets a 403 when the site is express-created (not custom)", async () => {
+    it("gets a 403 when the site is demo-created (not custom)", async () => {
       const authenticatedUser = new UserBuilder().asLocalAuthority().build();
       const { accessToken } = await authenticateUser(app)(authenticatedUser);
       const { siteId } = await seedSite({
         createdBy: authenticatedUser.id,
-        creationMode: "express",
+        creationMode: "demo",
       });
 
       const response = await supertest(app.getHttpServer())
@@ -2208,7 +2208,7 @@ describe("Sites controller", () => {
         tenant_name: "Tenant name",
         tenant_structure_type: "company",
         created_at: new Date("2024-02-10"),
-        creation_mode: "express",
+        creation_mode: "demo",
       };
 
       const address = {

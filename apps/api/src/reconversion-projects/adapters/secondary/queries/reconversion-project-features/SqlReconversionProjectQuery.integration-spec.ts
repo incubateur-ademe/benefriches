@@ -191,7 +191,7 @@ describe("SqlReconversionProjectQuery integration", () => {
         id: reconversionProjectId,
         name: "Urban project",
         description: "A urban project description",
-        isExpress: false,
+        isDemo: false,
         soilsDistribution: [
           { soilType: "BUILDINGS", spaceCategory: "LIVING_AND_ACTIVITY_SPACE", surfaceArea: 7000 },
           {
@@ -371,7 +371,7 @@ describe("SqlReconversionProjectQuery integration", () => {
         id: reconversionProjectId,
         name: "Photovoltaic power station",
         description: "A description of a photovoltaic power station",
-        isExpress: false,
+        isDemo: false,
         soilsDistribution: [
           {
             soilType: "ARTIFICIAL_GRASS_OR_BUSHES_FILLED",
@@ -475,7 +475,7 @@ describe("SqlReconversionProjectQuery integration", () => {
         id: reconversionProjectId,
         name: "Photovoltaic power station",
         description: undefined,
-        isExpress: false,
+        isDemo: false,
         soilsDistribution: [
           {
             soilType: "ARTIFICIAL_GRASS_OR_BUSHES_FILLED",

@@ -63,12 +63,12 @@ export class SqlReconversionProjectsListQuery implements ReconversionProjectsLis
     return result.map(({ creationMode, ...reconversionProjectsBySite }) => {
       return {
         ...reconversionProjectsBySite,
-        isExpressSite: creationMode === "express",
+        isDemoSite: creationMode === "demo",
         reconversionProjects: reconversionProjectsBySite.reconversionProjects.map((rp) => ({
           id: rp.id,
           name: rp.name,
           type: rp.type,
-          isExpressProject: rp.creationMode === "express",
+          isDemoProject: rp.creationMode === "demo",
         })),
         fricheActivity: reconversionProjectsBySite.fricheActivity ?? undefined,
       };

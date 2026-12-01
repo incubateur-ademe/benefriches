@@ -1,4 +1,4 @@
-import type { CreateExpressSiteDto } from "shared";
+import type { CreateDemoSiteDto } from "shared";
 import { createCustomSiteDtoSchema } from "shared";
 import type z from "zod";
 
@@ -8,7 +8,7 @@ export type CustomSitePayload = z.infer<typeof customSiteSchema>;
 
 export interface CreateSiteGateway {
   saveCustom(siteData: CustomSitePayload): Promise<void>;
-  saveExpress(siteData: CreateExpressSiteDto): Promise<void>;
+  saveExpress(siteData: CreateDemoSiteDto): Promise<void>;
 }
 
 export { customSiteSchema };

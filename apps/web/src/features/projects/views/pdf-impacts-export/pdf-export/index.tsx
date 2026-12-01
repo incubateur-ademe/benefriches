@@ -41,7 +41,7 @@ export default function ProjectPdfExport({
   return (
     <ExportImpactsContext
       value={{
-        withDemoWatermark: siteFeatures.isExpressSite || projectFeatures.isExpress,
+        withDemoWatermark: siteFeatures.isExpressSite || projectFeatures.isDemo,
         projectName: projectFeatures.name,
         siteName: siteFeatures.name,
         selectedSections,

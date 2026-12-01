@@ -1,6 +1,5 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import { Controller, useForm } from "react-hook-form";
-import type { ReconversionProjectCreationMode } from "shared";
 
 import BackNextButtonsGroup from "@/shared/views/components/BackNextButtons/BackNextButtons";
 import HorizontalCheckableTile from "@/shared/views/components/CheckableTile/HorizontalCheckableTile";
@@ -13,7 +12,7 @@ type Props = {
 };
 
 type FormValues = {
-  createMode: Extract<ReconversionProjectCreationMode, "custom" | "express">;
+  createMode: "custom" | "demo";
 };
 
 type Option = {
@@ -31,7 +30,7 @@ const options: Option[] = [
     imgSrc: "/img/pictograms/creation-mode/custom-creation.svg",
   },
   {
-    value: "express" as const,
+    value: "demo" as const,
     title: "J'ai pas ou peu de données ou ne sais pas encore ce que je veux faire.",
     description: "Bénéfriches réalisera une évaluation d’un projet d’aménagement “démo”.",
     imgSrc: "/img/icons/demo.svg",

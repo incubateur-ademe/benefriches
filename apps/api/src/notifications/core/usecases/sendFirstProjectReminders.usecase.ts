@@ -46,7 +46,7 @@ const CONTACT_NOT_CONFIGURED_WARNING =
 
 /**
  * Sends the first project reminder for every site the cohort query finds eligible (custom or
- * express, active, created 24–72 h ago, no project, no reminder row for that site yet, owner
+ * demo, active, created 24–72 h ago, no project, no reminder row for that site yet, owner
  * not unsubscribed). One email per site, not per user: each ledger row is scoped to its site
  * (related_entity_id). Run by the daily job. The kill switch is not read here: with it off,
  * every `send()` returns "skipped-disabled" before any write. A dry run never calls the

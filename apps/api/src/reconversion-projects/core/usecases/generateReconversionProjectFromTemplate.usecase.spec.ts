@@ -68,7 +68,7 @@ describe("GenerateAndSaveReconversionProjectFromTemplateUseCase Use Case", () =>
       id: uuid(),
       name: "Base site",
       nature: "FRICHE",
-      isExpressSite: false,
+      isDemoSite: false,
       surfaceArea: 10000,
       soilsDistribution: {
         ARTIFICIAL_GRASS_OR_BUSHES_FILLED: 5000,
@@ -134,7 +134,7 @@ describe("GenerateAndSaveReconversionProjectFromTemplateUseCase Use Case", () =>
         assert.deepStrictEqual(data.relatedSiteId, site.id);
         assert.deepStrictEqual(data.createdBy, creatorId);
         assert.deepStrictEqual(data.createdAt, dateProvider.now());
-        assert.deepStrictEqual(data.creationMode, "express");
+        assert.deepStrictEqual(data.creationMode, "demo");
         assert.deepStrictEqual(data.name, expectedName);
       });
     }
@@ -810,7 +810,7 @@ describe("GenerateAndSaveReconversionProjectFromTemplateUseCase Use Case", () =>
     const site = {
       id: uuid(),
       nature: "AGRICULTURAL_OPERATION",
-      isExpressSite: true,
+      isDemoSite: true,
       name: "Base site",
       surfaceArea: 50000,
       agriculturalOperationActivity: "CATTLE_FARMING",

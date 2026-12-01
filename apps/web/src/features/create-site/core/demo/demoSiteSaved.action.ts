@@ -1,5 +1,5 @@
-import type { CreateExpressSiteDto } from "shared";
-import { createExpressSiteDtoSchema } from "shared";
+import type { CreateDemoSiteDto } from "shared";
+import { createDemoSiteDtoSchema } from "shared";
 
 import { createAppAsyncThunk } from "@/app/store/appAsyncThunk";
 import { siteCreated } from "@/features/analytics/core/analyticsEvents";
@@ -26,7 +26,7 @@ export const demoSiteSaved = createAppAsyncThunk(
 
     const siteActivity = DEMO_SITE_ACTIVITY_SELECTION?.payload;
 
-    const siteToCreate: CreateExpressSiteDto = createExpressSiteDtoSchema.parse({
+    const siteToCreate: CreateDemoSiteDto = createDemoSiteDtoSchema.parse({
       id: siteCreation.initialSiteData.id,
       surfaceArea: DEMO_SITE_SURFACE_AREA?.payload?.surfaceArea,
       address: DEMO_SITE_ADDRESS?.payload?.address,

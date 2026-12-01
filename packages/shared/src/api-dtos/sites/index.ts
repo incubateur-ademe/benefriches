@@ -2,7 +2,7 @@ export { createCustomSiteDtoSchema, type CreateCustomSiteDto } from "./createCus
 
 export { updateCustomSiteDtoSchema, type UpdateCustomSiteDto } from "./updateCustomSite.dto";
 
-export { createExpressSiteDtoSchema, type CreateExpressSiteDto } from "./createExpressSite.dto";
+export { createDemoSiteDtoSchema, type CreateDemoSiteDto } from "./createDemoSite.dto";
 
 export {
   getSiteFeaturesResponseDtoSchema,

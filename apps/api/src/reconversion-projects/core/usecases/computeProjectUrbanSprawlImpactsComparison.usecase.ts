@@ -141,7 +141,7 @@ export class ComputeProjectUrbanSprawlImpactsComparisonUseCase implements UseCas
 
     const comparisonSiteData = {
       ...comparisonSite,
-      isExpressSite: true,
+      isDemoSite: true,
       ownerName: comparisonSite.owner.name,
       ownerStructureType: comparisonSite.owner.structureType,
       soilsDistribution: comparisonSite.soilsDistribution.toJSON(),

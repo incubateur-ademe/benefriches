@@ -327,7 +327,7 @@ describe("ReconversionProjects controller", () => {
           .send();
         assert.strictEqual(response.status, 200);
         const result = response.body as ReconversionProjectFeaturesView;
-        assert.strictEqual(result.isExpress, true);
+        assert.strictEqual(result.isDemo, true);
         assert.ok(result.name !== undefined);
       });
     }
@@ -462,7 +462,7 @@ describe("ReconversionProjects controller", () => {
           id: requestBody.reconversionProjectId,
           created_by: user.id,
           related_site_id: requestBody.siteId,
-          creation_mode: "express",
+          creation_mode: "demo",
         });
       });
     }
@@ -534,7 +534,7 @@ describe("ReconversionProjects controller", () => {
         tenant_name: "Tenant name",
         tenant_structure_type: "company",
         created_at: new Date("2024-02-10"),
-        creation_mode: "express",
+        creation_mode: "demo",
       };
       const siteInDb2 = {
         id: uuid(),
@@ -563,7 +563,7 @@ describe("ReconversionProjects controller", () => {
         name: "Centrale pv",
         related_site_id: siteInDb1.id,
         created_at: new Date(),
-        creation_mode: "express",
+        creation_mode: "demo",
       };
       const siteOfAnotherUser = {
         id: uuid(),
@@ -608,19 +608,19 @@ describe("ReconversionProjects controller", () => {
           siteName: siteInDb1.name,
           siteId: siteInDb1.id,
           siteNature: siteInDb1.nature,
-          isExpressSite: true,
+          isDemoSite: true,
           reconversionProjects: [
             {
               id: projectInDb1.id,
               name: projectInDb1.name,
               type: "PHOTOVOLTAIC_POWER_PLANT",
-              isExpressProject: false,
+              isDemoProject: false,
             },
             {
               id: projectInDb2.id,
               name: projectInDb2.name,
               type: "URBAN_PROJECT",
-              isExpressProject: true,
+              isDemoProject: true,
             },
           ],
         },
@@ -628,7 +628,7 @@ describe("ReconversionProjects controller", () => {
           siteName: siteInDb2.name,
           siteId: siteInDb2.id,
           siteNature: siteInDb2.nature,
-          isExpressSite: false,
+          isDemoSite: false,
           reconversionProjects: [],
         },
       ]);
@@ -706,7 +706,7 @@ describe("ReconversionProjects controller", () => {
         id: reconversionProjectId,
         name: "Centrale photovoltaique",
         description: "Description of reconversion project",
-        isExpress: false,
+        isDemo: false,
         decontaminatedSoilSurface: 3000,
         firstYearOfOperation: 2029,
         developmentPlan: {
@@ -978,7 +978,7 @@ describe("ReconversionProjects controller", () => {
         tenant_name: "Tenant name",
         tenant_structure_type: "company",
         created_at: new Date("2024-02-10"),
-        creation_mode: "express",
+        creation_mode: "demo",
       };
       const projectInDb = {
         id: uuid(),
@@ -1045,7 +1045,7 @@ describe("ReconversionProjects controller", () => {
           surface_area: 14000,
           owner_structure_type: "company",
           created_at: new Date("2024-02-10"),
-          creation_mode: "express",
+          creation_mode: "demo",
         });
         await db("addresses").insert({
           id: uuid(),

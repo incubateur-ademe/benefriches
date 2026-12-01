@@ -18,8 +18,8 @@ export type GetReconversionProjectImpactsResultDto = {
     projectName: string;
     relatedSiteId: string;
     relatedSiteName: string;
-    isExpressSite: boolean;
-    isExpressProject: boolean;
+    isDemoSite: boolean;
+    isDemoProject: boolean;
     projectDevelopmentPlan:
       | {
           type: "PHOTOVOLTAIC_POWER_PLANT";

@@ -20,7 +20,7 @@ const formatSiteDataAsFeatures = (siteData: SiteImpactsDataView): SiteFeatures =
   const base = {
     id: siteData.id,
     name: siteData.name,
-    isExpressSite: siteData.isExpressSite,
+    isExpressSite: siteData.isDemoSite,
     address: siteData.address.value,
     ownerName: siteData.ownerName,
     tenantName: siteData.tenantName,

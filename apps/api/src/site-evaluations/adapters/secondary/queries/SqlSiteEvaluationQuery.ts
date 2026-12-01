@@ -22,9 +22,7 @@ export class SqlSiteEvaluationQuery implements SiteEvaluationQuery {
         "sites.nature as siteNature",
         "sites.created_by as siteCreatedBy",
         "sites.creation_mode as siteCreationMode",
-        this.sqlConnection.raw(
-          `COALESCE(sites.creation_mode = 'express', false) as "isExpressSite"`,
-        ),
+        this.sqlConnection.raw(`COALESCE(sites.creation_mode = 'demo', false) as "isDemoSite"`),
         this.sqlConnection.raw(`
       COALESCE(
         (
@@ -33,7 +31,7 @@ export class SqlSiteEvaluationQuery implements SiteEvaluationQuery {
               'id', rp.id,
               'name', rp.name,
               'projectType', rpdp.type,
-              'isExpressProject', rp.creation_mode = 'express'
+              'isDemoProject', rp.creation_mode = 'demo'
             )
             ORDER BY rp.created_at DESC
           )

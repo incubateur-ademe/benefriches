@@ -10,14 +10,14 @@ export const getUserSiteEvaluationsResponseDtoSchema = z.array(
       siteId: z.string(),
       siteName: z.string(),
       siteNature: siteNatureSchema,
-      isExpressSite: z.boolean(),
+      isDemoSite: z.boolean(),
       // every active project of the site, newest first
       reconversionProjects: z.array(
         z.object({
           id: z.string(),
           name: z.string(),
           projectType: developmentPlanTypeSchema,
-          isExpressProject: z.boolean(),
+          isDemoProject: z.boolean(),
         }),
       ),
     })

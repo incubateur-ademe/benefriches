@@ -27,14 +27,14 @@ const ECOQUARTIER = {
   id: "project-1",
   name: "Écoquartier",
   projectType: "URBAN_PROJECT",
-  isExpressProject: false,
+  isDemoProject: false,
 } as const;
 
 const DEMO_SOLAR_PLANT = {
   id: "project-2",
   name: "Centrale photovoltaïque",
   projectType: "PHOTOVOLTAIC_POWER_PLANT",
-  isExpressProject: true,
+  isDemoProject: true,
 } as const;
 
 function buildSiteEvaluation(
@@ -45,7 +45,7 @@ function buildSiteEvaluation(
     siteId: "site-1",
     siteName: "Friche de Coutances",
     siteNature: "FRICHE",
-    isExpressSite: false,
+    isDemoSite: false,
     isEditable: true,
     notEditableReason: null,
     reconversionProjects,
@@ -157,7 +157,7 @@ describe("MyEvaluationsPage", () => {
         [
           buildSiteEvaluation([], { siteId: "site-1", siteName: "Site démo de Blajan" }),
           buildSiteEvaluation([], { siteId: "site-2", siteName: "Friche de Segré" }),
-        ].map((site, index) => ({ ...site, isExpressSite: index === 0 })),
+        ].map((site, index) => ({ ...site, isDemoSite: index === 0 })),
       );
 
       const [demoSiteCard, customSiteCard] = screen.getAllByRole("article");
@@ -212,10 +212,10 @@ describe("MyEvaluationsPage", () => {
     it("shows every project of a site, including a 4th one, then the new-project tile", async () => {
       await renderLoadedMyEvaluationsPage([
         buildSiteEvaluation([
-          { id: "p-4", name: "Projet 4", projectType: "URBAN_PROJECT", isExpressProject: false },
-          { id: "p-3", name: "Projet 3", projectType: "URBAN_PROJECT", isExpressProject: false },
-          { id: "p-2", name: "Projet 2", projectType: "URBAN_PROJECT", isExpressProject: false },
-          { id: "p-1", name: "Projet 1", projectType: "URBAN_PROJECT", isExpressProject: false },
+          { id: "p-4", name: "Projet 4", projectType: "URBAN_PROJECT", isDemoProject: false },
+          { id: "p-3", name: "Projet 3", projectType: "URBAN_PROJECT", isDemoProject: false },
+          { id: "p-2", name: "Projet 2", projectType: "URBAN_PROJECT", isDemoProject: false },
+          { id: "p-1", name: "Projet 1", projectType: "URBAN_PROJECT", isDemoProject: false },
         ]),
       ]);
 
@@ -298,7 +298,7 @@ describe("MyEvaluationsPage", () => {
             id: "project-3",
             name: "Parc solaire",
             projectType: "PHOTOVOLTAIC_POWER_PLANT",
-            isExpressProject: false,
+            isDemoProject: false,
           },
         ]),
       ]);

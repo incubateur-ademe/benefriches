@@ -56,7 +56,7 @@ describe("ComputeReconversionProjectImpactsUseCase", () => {
       projectQuery._setData({
         id: reconversionProjectId,
         involvesReinstatement: true,
-        isExpressProject: false,
+        isDemoProject: false,
         name: "Test reconversion project",
         relatedSiteId: siteId,
         soilsDistribution: [],
@@ -92,7 +92,7 @@ describe("ComputeReconversionProjectImpactsUseCase", () => {
       projectQuery._setData({
         id: reconversionProjectId,
         involvesReinstatement: true,
-        isExpressProject: false,
+        isDemoProject: false,
         name: "Test reconversion project",
         developmentPlan: {
           type: "PHOTOVOLTAIC_POWER_PLANT",
@@ -135,7 +135,7 @@ describe("ComputeReconversionProjectImpactsUseCase", () => {
       name: "Project with big impacts",
       relatedSiteId: uuid(),
       involvesReinstatement: true,
-      isExpressProject: false,
+      isDemoProject: false,
       soilsDistribution: [
         {
           soilType: "ARTIFICIAL_GRASS_OR_BUSHES_FILLED",
@@ -213,7 +213,7 @@ describe("ComputeReconversionProjectImpactsUseCase", () => {
         lat: 2.347,
         long: 48.859,
       },
-      isExpressSite: false,
+      isDemoSite: false,
       yearlyIncomes: [],
       ownerName: "Current owner",
       ownerStructureType: "company",
@@ -530,7 +530,7 @@ describe("ComputeReconversionProjectImpactsUseCase", () => {
       name: "Project with big impacts",
       relatedSiteId: uuid(),
       involvesReinstatement: true,
-      isExpressProject: false,
+      isDemoProject: false,
       soilsDistribution: [
         {
           soilType: "ARTIFICIAL_GRASS_OR_BUSHES_FILLED",
@@ -618,7 +618,7 @@ describe("ComputeReconversionProjectImpactsUseCase", () => {
         { amount: 500, bearer: "tenant", purpose: "taxes" },
       ],
       yearlyIncomes: [],
-      isExpressSite: false,
+      isDemoSite: false,
     } as const;
 
     it("returns impacts over 10 years for a reconversion project on site still operated", async () => {

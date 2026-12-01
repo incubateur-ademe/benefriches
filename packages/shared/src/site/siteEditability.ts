@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const siteCreationModeSchema = z.enum(["express", "custom", "csv-import"]);
+export const siteCreationModeSchema = z.enum(["demo", "custom", "csv-import"]);
 export type SiteCreationMode = z.infer<typeof siteCreationModeSchema>;
 
 export const siteNotEditableReasonSchema = z.enum([

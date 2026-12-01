@@ -29,7 +29,7 @@ describe("getSiteEditability", () => {
     assert.deepStrictEqual(result, { isEditable: false, notEditableReason: "NOT_CREATOR" });
   });
 
-  for (const creationMode of ["express", "csv-import"] as const) {
+  for (const creationMode of ["demo", "csv-import"] as const) {
     it(`reports NOT_CUSTOM when the site's creation mode is ${creationMode}`, () => {
       const userId = "4550d9f0-ce28-43ae-a319-94851ae033db";
       const site = {
@@ -63,7 +63,7 @@ describe("getSiteEditability", () => {
   it("reports NOT_CREATOR rather than NOT_CUSTOM when several conditions fail at once", () => {
     const site = {
       createdBy: "d185b43f-e54a-4dd4-9c60-ba85775a01e7",
-      creationMode: "express" as const,
+      creationMode: "demo" as const,
       hasActiveReconversionProject: true,
     };
 

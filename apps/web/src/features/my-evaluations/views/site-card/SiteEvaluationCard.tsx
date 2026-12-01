@@ -25,7 +25,7 @@ export default function SiteEvaluationCard({
   onProjectArchived,
   onSiteArchived,
 }: Props) {
-  const { siteId, siteName, isExpressSite, isEditable, notEditableReason, reconversionProjects } =
+  const { siteId, siteName, isDemoSite, isEditable, notEditableReason, reconversionProjects } =
     siteEvaluation;
   const projectsHeadingId = useId();
   const archiveSiteDialogId = `archive-site-card-${siteId}`;
@@ -38,7 +38,7 @@ export default function SiteEvaluationCard({
             {siteName}
           </a>
         </h2>
-        {isExpressSite && (
+        {isDemoSite && (
           <Badge small style="blue">
             Site démo
           </Badge>
@@ -98,7 +98,7 @@ export default function SiteEvaluationCard({
                 projectId={project.id}
                 projectName={project.name}
                 projectType={project.projectType}
-                isDemoProject={project.isExpressProject}
+                isDemoProject={project.isDemoProject}
                 from="evaluations"
                 onArchiveSuccess={() => {
                   onProjectArchived(project.id);

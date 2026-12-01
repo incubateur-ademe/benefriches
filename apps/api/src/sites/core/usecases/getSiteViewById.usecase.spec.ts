@@ -21,7 +21,7 @@ describe("GetSiteViewById Use Case", () => {
       id: "4550d9f0-ce28-43ae-a319-94851ae033db",
       nature: "FRICHE",
       name: "My existing site",
-      isExpressSite: false,
+      isDemoSite: false,
       surfaceArea: 140000,
       fricheActivity: "INDUSTRY",
       owner: {
@@ -64,13 +64,13 @@ describe("GetSiteViewById Use Case", () => {
           id: "project-1",
           name: "Solar Farm",
           type: "PHOTOVOLTAIC_POWER_PLANT",
-          express: false,
+          demo: false,
         },
         {
           id: "project-2",
           name: "Urban Center",
           type: "URBAN_PROJECT",
-          express: false,
+          demo: false,
         },
       ],
     };
@@ -116,7 +116,7 @@ describe("GetSiteViewById Use Case", () => {
       id: siteId,
       nature: "FRICHE",
       name: "Site with evaluation",
-      isExpressSite: false,
+      isDemoSite: false,
       surfaceArea: 100000,
       fricheActivity: "INDUSTRY",
       owner: {
@@ -176,7 +176,7 @@ describe("GetSiteViewById Use Case", () => {
       id: "site-without-eval-456",
       nature: "FRICHE",
       name: "Site without evaluation",
-      isExpressSite: false,
+      isDemoSite: false,
       surfaceArea: 50000,
       fricheActivity: "INDUSTRY",
       owner: {
@@ -226,7 +226,7 @@ describe("GetSiteViewById Use Case", () => {
       id: "editable-site-1",
       nature: "FRICHE",
       name: "Editable site",
-      isExpressSite: false,
+      isDemoSite: false,
       surfaceArea: 10000,
       fricheActivity: "INDUSTRY",
       owner: { structureType: "company", name: "Owner Company" },
@@ -270,7 +270,7 @@ describe("GetSiteViewById Use Case", () => {
       id: "other-users-site",
       nature: "FRICHE",
       name: "Someone else's site",
-      isExpressSite: false,
+      isDemoSite: false,
       surfaceArea: 10000,
       fricheActivity: "INDUSTRY",
       owner: { structureType: "company", name: "Owner Company" },
@@ -314,7 +314,7 @@ describe("GetSiteViewById Use Case", () => {
       id: "site-with-active-project",
       nature: "FRICHE",
       name: "Site with active project",
-      isExpressSite: false,
+      isDemoSite: false,
       surfaceArea: 10000,
       fricheActivity: "INDUSTRY",
       owner: { structureType: "company", name: "Owner Company" },
@@ -339,7 +339,7 @@ describe("GetSiteViewById Use Case", () => {
       features: siteFeatures,
       actions: [],
       reconversionProjects: [
-        { id: "project-1", name: "Solar Farm", type: "PHOTOVOLTAIC_POWER_PLANT", express: false },
+        { id: "project-1", name: "Solar Farm", type: "PHOTOVOLTAIC_POWER_PLANT", demo: false },
       ],
     };
 
@@ -360,7 +360,7 @@ describe("GetSiteViewById Use Case", () => {
       id: "no-leak-site",
       nature: "FRICHE",
       name: "No leak site",
-      isExpressSite: false,
+      isDemoSite: false,
       surfaceArea: 10000,
       fricheActivity: "INDUSTRY",
       owner: { structureType: "company", name: "Owner Company" },

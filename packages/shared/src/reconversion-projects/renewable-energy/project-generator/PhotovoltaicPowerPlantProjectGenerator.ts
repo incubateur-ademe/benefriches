@@ -200,7 +200,7 @@ export class PhotovoltaicPowerPlantProjectGenerator extends DefaultProjectGenera
       id: this.reconversionProjectId,
       createdBy: this.userData.id,
       createdAt: this.dateProvider.now(),
-      creationMode: "express",
+      creationMode: "demo",
       status: "active",
       involvesReinstatement: true,
       projectPhase: "setup",

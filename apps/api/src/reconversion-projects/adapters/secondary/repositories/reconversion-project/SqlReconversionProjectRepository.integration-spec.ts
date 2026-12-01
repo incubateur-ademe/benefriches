@@ -398,7 +398,7 @@ describe("SqlReconversionProjectRepository integration", () => {
         reconversionProject = {
           id: uuid(),
           createdBy: uuid(),
-          creationMode: "express",
+          creationMode: "demo",
           status: "active",
           name: "Projet urbain",
           involvesReinstatement: true,
@@ -1202,7 +1202,7 @@ describe("SqlReconversionProjectRepository integration", () => {
           id: uuid(),
           createdBy: uuid(),
           status: "active" as const,
-          creationMode: "express" as const,
+          creationMode: "demo" as const,
           name: "Projet urbain",
           involvesReinstatement: true,
           developmentPlan: {

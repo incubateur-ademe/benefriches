@@ -12,7 +12,7 @@ import { surfaceAreaSchema } from "../../surface-area";
 const baseSiteFeaturesSchema = z.object({
   id: z.string(),
   name: z.string(),
-  isExpressSite: z.boolean(),
+  isDemoSite: z.boolean(),
   owner: z.object({
     name: z.string().optional(),
     structureType: z.string(),

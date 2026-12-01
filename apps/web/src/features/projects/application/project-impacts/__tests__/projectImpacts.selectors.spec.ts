@@ -46,7 +46,7 @@ describe("projectImpacts ViewData selectors", () => {
           ...MOCK_STATES.projectImpacts,
           contextData: {
             ...MOCK_STATES.projectImpacts.contextData,
-            isExpressProject: true,
+            isDemoProject: true,
           },
         },
         appSettings: {

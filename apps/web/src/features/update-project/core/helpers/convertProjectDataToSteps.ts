@@ -26,7 +26,7 @@ export const convertProjectDataToSteps = ({ projectData, siteData }: UpdateProje
 
   if (
     projectData.developmentPlan.type === "PHOTOVOLTAIC_POWER_PLANT" ||
-    projectData.creationMode === "express"
+    projectData.creationMode === "demo"
   ) {
     return steps;
   }
