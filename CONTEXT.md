@@ -34,6 +34,11 @@ _UI wording (FR)_: « Sols » ; types « Bâtiments », « Sols imperméabilisé
 An estimate of how well the site suits each possible project type, ranking them from most to least suitable (`mutability`, `compatibilityScore`).
 _UI wording (FR)_: « évaluation de la mutabilité du site » ; levels « Très favorable », « Favorable », « Correct », « Défavorable »
 
+**Demo site**:
+A site whose characteristics Bénéfriches fills in from defaults, from a few answers (nature, address, surface area) (`creationMode` `demo`, `isDemoSite`).
+_UI wording (FR)_: « Site démo »
+_Avoid_: express
+
 ### Projects
 
 **Reconversion project**:
@@ -47,6 +52,11 @@ _UI wording (FR)_: « Projet urbain » ; categories « Centralité urbaine », �
 **Photovoltaic power plant**:
 A project that produces solar electricity on the site (`PHOTOVOLTAIC_POWER_PLANT`).
 _UI wording (FR)_: « Centrale photovoltaïque »
+
+**Demo project**:
+A reconversion project generated from a template and filled in automatically, as opposed to one described step by step (`creationMode` `demo`, `isDemoProject`). It can't be edited.
+_UI wording (FR)_: « Projet démo »
+_Avoid_: express
 
 **Project phase**:
 The stage the project has reached: setup, planning, design, construction or completed (`projectPhase`).

@@ -52,7 +52,7 @@ The first project reminder is one email **per site**, not batched per user (prod
 without a schema change. It names the site in its subject and its first paragraph, so two
 reminders about two sites can be told apart.
 
-**Impacts summary: which projects.** Custom (wizard) and express (template) projects get it.
+**Impacts summary: which projects.** Custom (wizard) and demo (template) projects get it.
 **Duplicated projects deliberately don't**: the author already has the original's summary. This
 falls out of duplicates publishing a different event; it is a product decision, so don't "fix"
 it by listening to the duplicated event. CSV-imported projects publish nothing and get nothing.
