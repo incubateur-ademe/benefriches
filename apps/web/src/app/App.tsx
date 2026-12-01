@@ -8,7 +8,6 @@ import classNames from "@/shared/views/clsx";
 import LoadingSpinner from "@/shared/views/components/Spinner/LoadingSpinner";
 
 import { ScrollManager } from "./ScrollManager";
-import { devPagesByPath } from "./devPages";
 import { useAppDispatch } from "./hooks/store.hooks";
 import { routesGroups, useRoute } from "./router";
 
@@ -44,10 +43,6 @@ function App() {
       <ScrollManager />
       <Suspense fallback={<LoadingSpinner />}>
         {(() => {
-          const DevPage = devPagesByPath[window.location.pathname];
-          if (DevPage) {
-            return <DevPage />;
-          }
           if (routesGroups.public.has(route) || route.name === false) {
             return <PublicApp route={route} />;
           }
