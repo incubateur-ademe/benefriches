@@ -12,7 +12,7 @@ export const impactsExportDownloaded = (exportType: string): AnalyticsEvent => (
   name: "impacts-export-downloaded-" + exportType,
 });
 
-export const expressSiteDisclaimerHidden = (): AnalyticsEvent => ({
+export const demoSiteDisclaimerHidden = (): AnalyticsEvent => ({
   category: "site-page",
   action: "hide-express-site-disclaimer-clicked",
   name: "site-page/hide-express-site-disclaimer-clicked",
@@ -36,16 +36,20 @@ export const userAccountCreated = (): AnalyticsEvent => ({
   name: "user-account-created",
 });
 
+// Event names predate the "express" → "demo" rename and keep "express" so past analytics stay comparable.
+const creationModeInEventName = <T extends string>(creationMode: T) =>
+  creationMode === "demo" ? "express" : creationMode;
+
 export const siteCreated = (
-  creationMode: "express" | "custom" | "from-compatibility-evaluation",
+  creationMode: "demo" | "custom" | "from-compatibility-evaluation",
 ): AnalyticsEvent => ({
   category: "site-creation",
   action: "created",
-  name: "site-created-" + creationMode,
+  name: "site-created-" + creationModeInEventName(creationMode),
 });
 
-export const projectCreated = (creationMode: "express" | "custom"): AnalyticsEvent => ({
+export const projectCreated = (creationMode: "demo" | "custom"): AnalyticsEvent => ({
   category: "project-creation",
   action: "created",
-  name: "project-created-" + creationMode,
+  name: "project-created-" + creationModeInEventName(creationMode),
 });

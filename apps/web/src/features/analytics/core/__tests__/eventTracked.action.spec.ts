@@ -5,11 +5,13 @@ import { InMemoryAnalytics } from "@/features/analytics/infrastructure/InMemoryA
 import { getTestAppDependencies } from "@/test/testAppDependencies";
 
 import {
-  expressSiteDisclaimerHidden,
+  demoSiteDisclaimerHidden,
   fricheFromCompatibilityEvaluationSaved,
   impactsAccuracyDisclaimerHidden,
   impactsExportDownloaded,
   impactsExportModalOpened,
+  projectCreated,
+  siteCreated,
 } from "../analyticsEvents";
 import { eventTracked } from "../eventTracked.action";
 
@@ -40,10 +42,10 @@ describe("eventTracked", () => {
     ]);
   });
 
-  it("should track expressSiteDisclaimerHidden event", async () => {
+  it("should track demoSiteDisclaimerHidden event", async () => {
     const { store, analyticsService } = setupStore();
 
-    await store.dispatch(eventTracked(expressSiteDisclaimerHidden()));
+    await store.dispatch(eventTracked(demoSiteDisclaimerHidden()));
 
     expect(analyticsService._events).toEqual([
       {
@@ -79,6 +81,26 @@ describe("eventTracked", () => {
         action: "save-friche-clicked",
         name: "save-friche-from-compatibility-evaluation-clicked",
       },
+    ]);
+  });
+
+  it("keeps the express site-created event name for a demo site", async () => {
+    const { store, analyticsService } = setupStore();
+
+    await store.dispatch(eventTracked(siteCreated("demo")));
+
+    expect(analyticsService._events).toEqual([
+      { category: "site-creation", action: "created", name: "site-created-express" },
+    ]);
+  });
+
+  it("keeps the express project-created event name for a demo project", async () => {
+    const { store, analyticsService } = setupStore();
+
+    await store.dispatch(eventTracked(projectCreated("demo")));
+
+    expect(analyticsService._events).toEqual([
+      { category: "project-creation", action: "created", name: "project-created-express" },
     ]);
   });
 });
