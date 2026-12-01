@@ -35,9 +35,10 @@ An estimate of how well the site suits each possible project type, ranking them 
 _UI wording (FR)_: « évaluation de la mutabilité du site » ; levels « Très favorable », « Favorable », « Correct », « Défavorable »
 
 **Demo site**:
-A site whose characteristics Bénéfriches fills in automatically, from values typical of its nature and location, instead of the user entering them.
+A site whose characteristics Bénéfriches fills in from defaults, from a few answers (nature, address, surface area) (`creationMode` `demo`, `isDemoSite`).
 _UI wording (FR)_: « Site démo »
 _Avoid_: Express site
+
 
 ### Projects
 
@@ -54,9 +55,10 @@ A project that produces solar electricity on the site (`PHOTOVOLTAIC_POWER_PLANT
 _UI wording (FR)_: « Centrale photovoltaïque »
 
 **Demo project**:
-A reconversion project whose characteristics Bénéfriches fills in automatically from typical values, instead of the user entering them; it cannot be edited.
+A reconversion project generated from a template and filled in automatically, as opposed to one described step by step (`creationMode` `demo`, `isDemoProject`). It can't be edited.
 _UI wording (FR)_: « Projet démo »
 _Avoid_: Express project
+
 
 **Project phase**:
 The stage the project has reached: setup, planning, design, construction or completed (`projectPhase`).
