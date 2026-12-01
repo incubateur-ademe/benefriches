@@ -245,6 +245,25 @@ describe("MyEvaluationsPage", () => {
       }
     });
 
+    it("shows only the new-project tile, linking to project creation on the site, when the site has no project", async () => {
+      await renderLoadedMyEvaluationsPage([
+        buildSiteEvaluation([ECOQUARTIER], { siteId: "site-1", siteName: "Friche de Coutances" }),
+        buildSiteEvaluation([], { siteId: "site-2", siteName: "Friche de Segré" }),
+      ]);
+
+      const projectsSection = getProjectsSection("Friche de Segré");
+      expect(
+        within(projectsSection)
+          .getAllByRole("listitem")
+          .map((item) => item.textContent),
+      ).toEqual(["Évaluer un nouveau projet sur ce site"]);
+      expect(
+        within(projectsSection).getByRole("link", {
+          name: "Évaluer un nouveau projet sur ce site",
+        }),
+      ).toHaveAttribute("href", "/creer-projet?siteId=site-2");
+    });
+
     it("shows the project-type pictogram of each project", async () => {
       await renderLoadedMyEvaluationsPage([buildSiteEvaluation([ECOQUARTIER, DEMO_SOLAR_PLANT])]);
 
