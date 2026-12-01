@@ -15,8 +15,8 @@ import { v4 as uuid } from "uuid";
 
 import { ACCESS_TOKEN_COOKIE_KEY } from "src/auth/adapters/access-token/accessTokenCookie";
 import { SqlConnection } from "src/shared-kernel/adapters/sql-knex/sqlConnection.module";
-import { InMemoryMutabilityEvaluationQuery } from "src/site-evaluations/adapters/secondary/queries/InMemoryMutabilityEvaluationQuery";
-import { MutafrichesEvaluationQuery } from "src/site-evaluations/adapters/secondary/queries/MutafrichesEvaluationQuery";
+import { InMemoryMutabilityEvaluationQuery } from "src/sites/adapters/secondary/mutability-evaluation-query/InMemoryMutabilityEvaluationQuery";
+import { MutafrichesEvaluationQuery } from "src/sites/adapters/secondary/mutability-evaluation-query/MutafrichesEvaluationQuery";
 import { SqlSiteRepository } from "src/sites/adapters/secondary/site-repository/SqlSiteRepository";
 import { buildFriche } from "src/sites/core/models/site.mock";
 import { SiteEntity } from "src/sites/core/models/siteEntity";

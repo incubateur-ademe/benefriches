@@ -1,6 +1,6 @@
 import { TResult, fail, success } from "src/shared-kernel/result";
 import { UseCase } from "src/shared-kernel/usecase";
-import { MutabilityEvaluationQuery } from "src/site-evaluations/core/gateways/MutabilityEvaluationQuery";
+import { MutabilityEvaluationQuery } from "src/sites/core/gateways/MutabilityEvaluationQuery";
 
 import { SitesQuery } from "../gateways/SitesQuery";
 import { getSiteEditability } from "../models/siteEditability";

@@ -13,10 +13,9 @@ import { NestJsAppLogger } from "src/shared-kernel/adapters/logger/NestJsAppLogg
 import { DateProvider } from "src/shared-kernel/dateProvider";
 import { DomainEventPublisher } from "src/shared-kernel/domainEventPublisher";
 import { UidGenerator } from "src/shared-kernel/uidGenerator";
-import { SiteEvaluationsModule } from "src/site-evaluations/adapters/primary/siteEvaluations.module";
-import { MutafrichesEvaluationQuery } from "src/site-evaluations/adapters/secondary/queries/MutafrichesEvaluationQuery";
-import type { MutabilityEvaluationQuery } from "src/site-evaluations/core/gateways/MutabilityEvaluationQuery";
+import { MutafrichesEvaluationQuery } from "src/sites/adapters/secondary/mutability-evaluation-query/MutafrichesEvaluationQuery";
 import { SqlSiteImpactsQuery } from "src/sites/adapters/secondary/site-impacts/SqlSiteImpactsQuery";
+import type { MutabilityEvaluationQuery } from "src/sites/core/gateways/MutabilityEvaluationQuery";
 import { SitesQuery } from "src/sites/core/gateways/SitesQuery";
 import { SitesRepository } from "src/sites/core/gateways/SitesRepository";
 import { ArchiveSiteUseCase } from "src/sites/core/usecases/archiveSite.usecase";
@@ -37,14 +36,7 @@ import { SqlSiteRepository } from "../secondary/site-repository/SqlSiteRepositor
 import { SitesController } from "./sites.controller";
 
 @Module({
-  imports: [
-    HttpModule,
-    AuthModule,
-    ConfigModule,
-    SiteEvaluationsModule,
-    CarbonStorageModule,
-    TerritoryModule,
-  ],
+  imports: [HttpModule, AuthModule, ConfigModule, CarbonStorageModule, TerritoryModule],
   controllers: [SitesController],
   providers: [
     {

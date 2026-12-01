@@ -1,7 +1,7 @@
 import {
   MutabilityEvaluationQuery,
   MutabilityEvaluationResult,
-} from "src/site-evaluations/core/gateways/MutabilityEvaluationQuery";
+} from "src/sites/core/gateways/MutabilityEvaluationQuery";
 
 const defaultData: MutabilityEvaluationResult = {
   mutafrichesId: "any-id",

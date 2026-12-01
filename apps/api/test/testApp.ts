@@ -15,8 +15,8 @@ import { ConnectCrm } from "src/marketing/adapters/secondary/ConnectCrm";
 import { FakeCrm } from "src/marketing/adapters/secondary/FakeCrm";
 import { FakePhotovoltaicDataProvider } from "src/photovoltaic-performance/adapters/secondary/photovoltaic-data-provider/FakePhotovoltaicDataProvider";
 import { PhotovoltaicGeoInfoSystemApi } from "src/photovoltaic-performance/adapters/secondary/photovoltaic-data-provider/PhotovoltaicGeoInfoSystemApi";
-import { InMemoryMutabilityEvaluationQuery } from "src/site-evaluations/adapters/secondary/queries/InMemoryMutabilityEvaluationQuery";
-import { MutafrichesEvaluationQuery } from "src/site-evaluations/adapters/secondary/queries/MutafrichesEvaluationQuery";
+import { InMemoryMutabilityEvaluationQuery } from "src/sites/adapters/secondary/mutability-evaluation-query/InMemoryMutabilityEvaluationQuery";
+import { MutafrichesEvaluationQuery } from "src/sites/adapters/secondary/mutability-evaluation-query/MutafrichesEvaluationQuery";
 
 const ERROR_HTTP_SERVICE = {
   get: () => {
