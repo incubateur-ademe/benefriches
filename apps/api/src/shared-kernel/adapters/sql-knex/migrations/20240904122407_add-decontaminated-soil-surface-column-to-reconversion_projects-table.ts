@@ -1,5 +1,4 @@
 import type { Knex } from "knex";
-import { ReconversionProjectCreationMode } from "shared";
 
 export async function up(knex: Knex): Promise<void> {
   await knex.transaction(async (trx) => {
@@ -20,7 +19,8 @@ export async function up(knex: Knex): Promise<void> {
       surface_area: number;
       friche_contaminated_soil_surface_area?: number;
       id: string;
-      creation_mode: ReconversionProjectCreationMode;
+      // "express" was the demo creation mode when this migration ran (renamed to "demo" later)
+      creation_mode: string;
     }[];
 
     if (reconversionProjects.length > 0) {

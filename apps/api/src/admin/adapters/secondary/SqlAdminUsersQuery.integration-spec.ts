@@ -294,7 +294,7 @@ describe("SqlAdminUsersQuery integration", () => {
           nature: "FRICHE",
           surface_area: 1000,
           owner_structure_type: "company",
-          creation_mode: "express",
+          creation_mode: "demo",
           created_at: new Date("2026-01-03T10:00:00.000Z"),
         },
       ]);
@@ -306,7 +306,7 @@ describe("SqlAdminUsersQuery integration", () => {
           created_by: userId,
           name: "Centrale PV",
           related_site_id: siteId,
-          creation_mode: "express",
+          creation_mode: "demo",
           status: "archived",
           created_at: new Date("2026-01-05T10:00:00.000Z"),
           updated_at: null,
@@ -316,7 +316,7 @@ describe("SqlAdminUsersQuery integration", () => {
           created_by: otherUserId,
           name: "Projet d'un autre utilisateur",
           related_site_id: otherUserSiteId,
-          creation_mode: "express",
+          creation_mode: "demo",
           created_at: new Date("2026-01-05T10:00:00.000Z"),
         },
       ]);
@@ -372,7 +372,7 @@ describe("SqlAdminUsersQuery integration", () => {
             id: projectId,
             name: "Centrale PV",
             siteId,
-            creationMode: "express",
+            creationMode: "demo",
             status: "archived",
             createdAt: new Date("2026-01-05T10:00:00.000Z"),
             updatedAt: null,
@@ -422,7 +422,7 @@ describe("SqlAdminUsersQuery integration", () => {
         created_by: userId,
         name: "Parking Sud",
         related_site_id: siteId,
-        creation_mode: "express",
+        creation_mode: "demo",
         created_at: new Date("2026-01-03T10:00:00.000Z"),
       });
       await insertLifecycleEmailDelivery(sqlConnection, {
@@ -628,7 +628,7 @@ describe("SqlAdminUsersQuery integration", () => {
           created_by: userId,
           name: "Centrale PV",
           related_site_id: siteId,
-          creation_mode: "express",
+          creation_mode: "demo",
           status: "archived",
           created_at: new Date("2026-01-03T10:00:00.000Z"),
         },

@@ -15,8 +15,8 @@ const CONTEXT_DATA: GetReconversionProjectImpactsResultDto["contextData"] = {
   projectId: "1b521325-ee61-40fb-8462-e01669ac767b",
   relatedSiteId: "68382abb-3a81-45e6-8af4-913767a28141",
   relatedSiteName: "Friche agricole de Blajan",
-  isExpressSite: false,
-  isExpressProject: false,
+  isDemoSite: false,
+  isDemoProject: false,
   siteAddress: {
     label: "Blajan",
     lat: 2.45,

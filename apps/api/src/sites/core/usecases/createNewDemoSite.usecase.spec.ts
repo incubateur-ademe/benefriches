@@ -16,7 +16,7 @@ import { InMemoryCityImpactsQuery } from "src/territory/adapters/secondary/city-
 import { SITE_CREATED } from "../events/siteCreated.event";
 import { buildFriche, buildFricheProps } from "../models/site.mock";
 import { SiteEntity } from "../models/siteEntity";
-import { CreateNewExpressSiteUseCase, ExpressSiteProps } from "./createNewExpressSite.usecase";
+import { CreateNewDemoSiteUseCase, DemoSiteProps } from "./createNewDemoSite.usecase";
 
 const buildAddress = (propsOverride?: Partial<Address>): Address => {
   return {
@@ -33,7 +33,7 @@ const buildAddress = (propsOverride?: Partial<Address>): Address => {
   };
 };
 
-describe("CreateNewExpressSite Use case", () => {
+describe("CreateNewDemoSite Use case", () => {
   let siteRepository: InMemorySitesRepository;
   let dateProvider: DateProvider;
   let cityDataQuery: InMemoryCityImpactsQuery;
@@ -63,7 +63,7 @@ describe("CreateNewExpressSite Use case", () => {
       },
     ]);
 
-    const usecase = new CreateNewExpressSiteUseCase(
+    const usecase = new CreateNewDemoSiteUseCase(
       siteRepository,
       dateProvider,
       cityDataQuery,
@@ -90,7 +90,7 @@ describe("CreateNewExpressSite Use case", () => {
   it("Can create a site when CityDataService fails to get city population", async () => {
     const failingCityDataProvider = new InMemoryCityImpactsQuery();
     failingCityDataProvider.shouldFail();
-    const usecase = new CreateNewExpressSiteUseCase(
+    const usecase = new CreateNewDemoSiteUseCase(
       siteRepository,
       dateProvider,
       failingCityDataProvider,
@@ -124,8 +124,8 @@ describe("CreateNewExpressSite Use case", () => {
   });
 
   describe("Agricultural", () => {
-    it("creates a new express agricultural operation from given props", async () => {
-      const usecase = new CreateNewExpressSiteUseCase(
+    it("creates a new demo agricultural operation from given props", async () => {
+      const usecase = new CreateNewDemoSiteUseCase(
         siteRepository,
         dateProvider,
         cityDataQuery,
@@ -153,7 +153,7 @@ describe("CreateNewExpressSite Use case", () => {
           name: "Exploitation agricole de Montrouge",
           createdAt: fakeNow,
           createdBy: "user-id-123",
-          creationMode: "express",
+          creationMode: "demo",
           status: "active",
           nature: "AGRICULTURAL_OPERATION",
           agriculturalOperationActivity: siteProps.activity,
@@ -214,7 +214,7 @@ describe("CreateNewExpressSite Use case", () => {
 
   describe("Natural area", () => {
     it("creates a new natural area operation from given props", async () => {
-      const usecase = new CreateNewExpressSiteUseCase(
+      const usecase = new CreateNewDemoSiteUseCase(
         siteRepository,
         dateProvider,
         cityDataQuery,
@@ -229,7 +229,7 @@ describe("CreateNewExpressSite Use case", () => {
         address: buildAddress(),
         nature: "NATURAL_AREA",
         type: "FOREST",
-      } as const satisfies ExpressSiteProps;
+      } as const satisfies DemoSiteProps;
       await usecase.execute({ createdBy: "user-id-123", siteProps });
 
       const savedSites = siteRepository._getSites();
@@ -243,7 +243,7 @@ describe("CreateNewExpressSite Use case", () => {
           description: "Forêt",
           createdAt: fakeNow,
           createdBy: "user-id-123",
-          creationMode: "express",
+          creationMode: "demo",
           status: "active",
           nature: "NATURAL_AREA",
           naturalAreaType: siteProps.type,
@@ -289,7 +289,7 @@ describe("CreateNewExpressSite Use case", () => {
           },
         },
       ]);
-      const usecase = new CreateNewExpressSiteUseCase(
+      const usecase = new CreateNewDemoSiteUseCase(
         siteRepository,
         dateProvider,
         cityDataQuery,
@@ -319,8 +319,8 @@ describe("CreateNewExpressSite Use case", () => {
       );
     });
 
-    it("creates a new express friche from given props", async () => {
-      const usecase = new CreateNewExpressSiteUseCase(
+    it("creates a new demo friche from given props", async () => {
+      const usecase = new CreateNewDemoSiteUseCase(
         siteRepository,
         dateProvider,
         cityDataQuery,
@@ -335,7 +335,7 @@ describe("CreateNewExpressSite Use case", () => {
         address: buildAddress(),
         nature: "FRICHE",
         fricheActivity: "OTHER",
-      } as const satisfies ExpressSiteProps;
+      } as const satisfies DemoSiteProps;
       await usecase.execute({ createdBy: "user-id-123", siteProps: fricheProps });
 
       const savedSites = siteRepository._getSites();
@@ -347,7 +347,7 @@ describe("CreateNewExpressSite Use case", () => {
           surfaceArea: fricheProps.surfaceArea,
           createdAt: fakeNow,
           createdBy: "user-id-123",
-          creationMode: "express",
+          creationMode: "demo",
           status: "active",
           nature: "FRICHE",
           name: "Friche de Montrouge",
@@ -389,8 +389,8 @@ describe("CreateNewExpressSite Use case", () => {
       });
     });
 
-    it("creates a new express industrial friche with given built surface area", async () => {
-      const usecase = new CreateNewExpressSiteUseCase(
+    it("creates a new demo industrial friche with given built surface area", async () => {
+      const usecase = new CreateNewDemoSiteUseCase(
         siteRepository,
         dateProvider,
         cityDataQuery,
@@ -406,7 +406,7 @@ describe("CreateNewExpressSite Use case", () => {
         address: buildAddress(),
         nature: "FRICHE",
         fricheActivity: "INDUSTRY",
-      } as const satisfies ExpressSiteProps;
+      } as const satisfies DemoSiteProps;
       await usecase.execute({ createdBy: "user-id-123", siteProps: fricheProps });
 
       const savedSites = siteRepository._getSites();
@@ -418,7 +418,7 @@ describe("CreateNewExpressSite Use case", () => {
           surfaceArea: fricheProps.surfaceArea,
           createdAt: fakeNow,
           createdBy: "user-id-123",
-          creationMode: "express",
+          creationMode: "demo",
           status: "active",
           nature: "FRICHE",
           name: "Friche industrielle de Montrouge",
@@ -458,8 +458,8 @@ describe("CreateNewExpressSite Use case", () => {
       });
     });
 
-    it("creates a new express industrial friche with no contaminated soils", async () => {
-      const usecase = new CreateNewExpressSiteUseCase(
+    it("creates a new demo industrial friche with no contaminated soils", async () => {
+      const usecase = new CreateNewDemoSiteUseCase(
         siteRepository,
         dateProvider,
         cityDataQuery,
@@ -476,7 +476,7 @@ describe("CreateNewExpressSite Use case", () => {
         address: buildAddress(),
         nature: "FRICHE",
         fricheActivity: "INDUSTRY",
-      } as const satisfies ExpressSiteProps;
+      } as const satisfies DemoSiteProps;
       await usecase.execute({ createdBy: "user-id-123", siteProps: fricheProps });
 
       const savedSites = siteRepository._getSites();
@@ -488,7 +488,7 @@ describe("CreateNewExpressSite Use case", () => {
           surfaceArea: fricheProps.surfaceArea,
           createdAt: fakeNow,
           createdBy: "user-id-123",
-          creationMode: "express",
+          creationMode: "demo",
           status: "active",
           nature: "FRICHE",
           name: "Friche industrielle de Montrouge",

@@ -44,7 +44,7 @@ export class SqlLifecycleEmailCohortQuery implements LifecycleEmailCohortQuery {
       .andWhere("created_at", "<=", window.createdAtOrBefore)
       .whereNull("lifecycle_emails_unsubscribed_at")
       // Suppression is generous: ANY site suppresses, whatever its creation_mode (custom,
-      // express, csv-import) and whatever its status (active, archived). So no filter on
+      // demo, csv-import) and whatever its status (active, archived). So no filter on
       // creation_mode or status here, on purpose.
       .whereNotExists(function () {
         void this.select(sqlConnection.raw("1"))
@@ -93,13 +93,13 @@ export class SqlLifecycleEmailCohortQuery implements LifecycleEmailCohortQuery {
       // less than 72 h ago (exclusive) and at least 24 h ago (inclusive).
       .where("sites.created_at", ">", window.createdAfter)
       .andWhere("sites.created_at", "<=", window.createdAtOrBefore)
-      // Triggering is narrow: only custom and express sites earn a reminder. An allowlist,
+      // Triggering is narrow: only custom and demo sites earn a reminder. An allowlist,
       // not "<> 'csv-import'": a future creation mode (or a NULL legacy value) does not
       // start sending emails by default. CSV imports would otherwise send one email per
       // imported site.
       .whereIn("sites.creation_mode", [
         siteCreationModeSchema.enum.custom,
-        siteCreationModeSchema.enum.express,
+        siteCreationModeSchema.enum.demo,
       ])
       // An archived site never triggers. "= active" rather than "<> archived", so a NULL
       // status never triggers either.

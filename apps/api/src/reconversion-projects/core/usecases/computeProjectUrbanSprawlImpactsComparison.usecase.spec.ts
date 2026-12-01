@@ -23,7 +23,7 @@ const projectData: ReconversionProjectImpactsDataView<Schedule> = {
   id: "bf8a7d1d-a9d2-4a66-b2bc-3b8d682f9932",
   name: "Centralité urbaine",
   involvesReinstatement: true,
-  isExpressProject: true,
+  isDemoProject: true,
   decontaminatedSoilSurface: 10000,
   operationsFirstYear: 2027,
   developmentPlan: {
@@ -123,7 +123,7 @@ const friche = {
     long: 0,
     lat: 0,
   },
-  isExpressSite: false,
+  isDemoSite: false,
   yearlyIncomes: [],
   ownerName: "Current owner",
   ownerStructureType: "company",
@@ -182,7 +182,7 @@ describe("ComputeProjectUrbanSprawlImpactsComparisonUseCase", () => {
       projectQuery._setData({
         id: reconversionProjectId,
         involvesReinstatement: true,
-        isExpressProject: false,
+        isDemoProject: false,
         name: "Test reconversion project",
         relatedSiteId: siteId,
         soilsDistribution: [],
@@ -219,7 +219,7 @@ describe("ComputeProjectUrbanSprawlImpactsComparisonUseCase", () => {
       projectQuery._setData({
         id: reconversionProjectId,
         involvesReinstatement: true,
-        isExpressProject: false,
+        isDemoProject: false,
         name: "Test reconversion project",
         developmentPlan: {
           type: "PHOTOVOLTAIC_POWER_PLANT",
@@ -429,7 +429,7 @@ describe("ComputeProjectUrbanSprawlImpactsComparisonUseCase", () => {
       name: "Project with big impacts",
       relatedSiteId: uuid(),
       involvesReinstatement: true,
-      isExpressProject: false,
+      isDemoProject: false,
       soilsDistribution: [
         {
           soilType: "ARTIFICIAL_GRASS_OR_BUSHES_FILLED",
@@ -515,7 +515,7 @@ describe("ComputeProjectUrbanSprawlImpactsComparisonUseCase", () => {
         { amount: 500, bearer: "tenant", purpose: "taxes" },
       ],
       yearlyIncomes: [],
-      isExpressSite: false,
+      isDemoSite: false,
     } as const;
 
     const projectQuery = new InMemoryReconversionProjectImpactsQuery();

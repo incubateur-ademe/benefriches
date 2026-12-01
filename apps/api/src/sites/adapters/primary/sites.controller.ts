@@ -21,8 +21,8 @@ import {
   type CreateCustomSiteDto,
   updateCustomSiteDtoSchema,
   type UpdateCustomSiteDto,
-  createExpressSiteDtoSchema,
-  type CreateExpressSiteDto,
+  createDemoSiteDtoSchema,
+  type CreateDemoSiteDto,
   type GetSiteFeaturesResponseDto,
   type GetSiteRealEstateValuationResponseDto,
   type GetSiteViewResponseDto,
@@ -37,9 +37,9 @@ import { ArchiveSiteUseCase } from "src/sites/core/usecases/archiveSite.usecase"
 import { ComputeFricheInactionCostUseCase } from "src/sites/core/usecases/computeFricheInactionCost.usecase";
 import { ComputeSiteImpactsUseCase } from "src/sites/core/usecases/computeSiteImpacts.usecase";
 import {
-  CreateNewExpressSiteUseCase,
-  type ExpressSiteProps,
-} from "src/sites/core/usecases/createNewExpressSite.usecase";
+  CreateNewDemoSiteUseCase,
+  type DemoSiteProps,
+} from "src/sites/core/usecases/createNewDemoSite.usecase";
 import { CreateNewCustomSiteUseCase } from "src/sites/core/usecases/createNewSite.usecase";
 import { GetSiteByIdUseCase } from "src/sites/core/usecases/getSiteById.usecase";
 import { GetSiteRealEstateValuationUseCase } from "src/sites/core/usecases/getSiteRealEstateValuation.usecase";
@@ -53,7 +53,7 @@ import {
 export class SitesController {
   private readonly createNewSiteUseCase: CreateNewCustomSiteUseCase;
   private readonly updateCustomSiteUseCase: UpdateCustomSiteUseCase;
-  private readonly createNewExpressSiteUseCase: CreateNewExpressSiteUseCase;
+  private readonly createNewDemoSiteUseCase: CreateNewDemoSiteUseCase;
   private readonly getSiteByIdUseCase: GetSiteByIdUseCase;
   private readonly getSiteViewByIdUseCase: GetSiteViewByIdUseCase;
   private readonly getSiteRealEstateValuationUseCase: GetSiteRealEstateValuationUseCase;
@@ -63,7 +63,7 @@ export class SitesController {
   constructor(
     createNewSiteUseCase: CreateNewCustomSiteUseCase,
     updateCustomSiteUseCase: UpdateCustomSiteUseCase,
-    createNewExpressSiteUseCase: CreateNewExpressSiteUseCase,
+    createNewDemoSiteUseCase: CreateNewDemoSiteUseCase,
     getSiteByIdUseCase: GetSiteByIdUseCase,
     getSiteViewByIdUseCase: GetSiteViewByIdUseCase,
     getSiteRealEstateValuationUseCase: GetSiteRealEstateValuationUseCase,
@@ -73,7 +73,7 @@ export class SitesController {
   ) {
     this.createNewSiteUseCase = createNewSiteUseCase;
     this.updateCustomSiteUseCase = updateCustomSiteUseCase;
-    this.createNewExpressSiteUseCase = createNewExpressSiteUseCase;
+    this.createNewDemoSiteUseCase = createNewDemoSiteUseCase;
     this.getSiteByIdUseCase = getSiteByIdUseCase;
     this.getSiteViewByIdUseCase = getSiteViewByIdUseCase;
     this.getSiteRealEstateValuationUseCase = getSiteRealEstateValuationUseCase;
@@ -160,13 +160,13 @@ export class SitesController {
   }
 
   @UseGuards(JwtAuthGuard)
-  @Post("/sites/create-express")
-  async createNewExpressSite(
-    @Body({ schema: createExpressSiteDtoSchema }) createSiteDto: CreateExpressSiteDto,
+  @Post("/sites/create-demo")
+  async createNewDemoSite(
+    @Body({ schema: createDemoSiteDtoSchema }) createSiteDto: CreateDemoSiteDto,
     @Req() req: RequestWithAuthenticatedUser,
   ) {
-    const result = await this.createNewExpressSiteUseCase.execute({
-      siteProps: createSiteDto as ExpressSiteProps,
+    const result = await this.createNewDemoSiteUseCase.execute({
+      siteProps: createSiteDto as DemoSiteProps,
       createdBy: req.accessTokenPayload.userId,
     });
 

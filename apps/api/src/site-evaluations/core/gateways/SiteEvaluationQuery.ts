@@ -3,7 +3,7 @@ import { DevelopmentPlanType, SiteCreationMode, SiteNature } from "shared";
 export type SiteEvaluationDataView = {
   siteId: string;
   siteName: string;
-  isExpressSite: boolean;
+  isDemoSite: boolean;
   siteNature: SiteNature;
   siteCreatedBy: string;
   siteCreationMode: SiteCreationMode;
@@ -12,7 +12,7 @@ export type SiteEvaluationDataView = {
     id: string;
     name: string;
     projectType: DevelopmentPlanType;
-    isExpressProject: boolean;
+    isDemoProject: boolean;
   }[];
 };
 

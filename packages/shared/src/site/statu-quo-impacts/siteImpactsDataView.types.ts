@@ -14,7 +14,7 @@ export type SiteImpactsDataView = {
   description?: string;
   name: string;
   nature: SiteNature;
-  isExpressSite: boolean;
+  isDemoSite: boolean;
   fricheActivity?: FricheActivity;
   agriculturalOperationActivity?: AgriculturalOperationActivity;
   naturalAreaType?: NaturalAreaType;

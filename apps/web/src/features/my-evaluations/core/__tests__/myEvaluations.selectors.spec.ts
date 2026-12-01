@@ -9,7 +9,7 @@ describe("selectMyEvaluationsViewData", () => {
       siteId: "site-1",
       siteName: "My Site",
       siteNature: "FRICHE" as const,
-      isExpressSite: false,
+      isDemoSite: false,
       isEditable: true,
       notEditableReason: null,
       reconversionProjects: [
@@ -17,7 +17,7 @@ describe("selectMyEvaluationsViewData", () => {
           id: "project-1",
           name: "My project",
           projectType: "URBAN_PROJECT" as const,
-          isExpressProject: false,
+          isDemoProject: false,
         },
       ],
     };

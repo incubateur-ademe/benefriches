@@ -27,7 +27,7 @@ describe("GetSiteById Use Case", () => {
       id: "4550d9f0-ce28-43ae-a319-94851ae033db",
       nature: "FRICHE",
       name: "My existing site",
-      isExpressSite: true,
+      isDemoSite: true,
       surfaceArea: 140000,
       fricheActivity: "ADMINISTRATION",
       owner: {
@@ -75,7 +75,7 @@ describe("GetSiteById Use Case", () => {
         id: site.id,
         name: site.name,
         nature: "FRICHE",
-        isExpressSite: site.isExpressSite,
+        isDemoSite: site.isDemoSite,
         description: site.description,
         owner: site.owner,
         tenant: site.tenant,

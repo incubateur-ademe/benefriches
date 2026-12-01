@@ -180,7 +180,7 @@ export type BaseReconversionProjectFeaturesView<T_Schedule = ScheduleString> = {
   id: string;
   name: string;
   description?: string;
-  isExpress: boolean;
+  isDemo: boolean;
   developmentPlan:
     | {
         type: "PHOTOVOLTAIC_POWER_PLANT";

@@ -23,7 +23,7 @@ const site: SiteFeaturesView = {
   id: uuid(),
   name: "Base site",
   nature: "FRICHE",
-  isExpressSite: false,
+  isDemoSite: false,
   surfaceArea: 10000,
   soilsDistribution: {
     ARTIFICIAL_GRASS_OR_BUSHES_FILLED: 5000,
@@ -122,7 +122,7 @@ describe("GenerateAndSaveReconversionProjectFromTemplateUseCase Use Case", () =>
       assert.deepStrictEqual(createdReconversionProject?.id, reconversionProjectId);
       assert.deepStrictEqual(createdReconversionProject?.relatedSiteId, site.id);
       assert.deepStrictEqual(createdReconversionProject?.createdBy, creatorId);
-      assert.deepStrictEqual(createdReconversionProject?.creationMode, "express");
+      assert.deepStrictEqual(createdReconversionProject?.creationMode, "demo");
 
       // success published event
       assert.strictEqual(eventPublisher.events.length, 1);

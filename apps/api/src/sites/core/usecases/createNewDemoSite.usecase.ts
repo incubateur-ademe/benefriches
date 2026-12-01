@@ -16,7 +16,7 @@ import { NaturalAreaGenerator } from "../models/naturalAreaGenerator";
 import type { Site } from "../models/site";
 import { SiteEntity } from "../models/siteEntity";
 
-export type ExpressSiteProps = {
+export type DemoSiteProps = {
   id: string;
   surfaceArea: number;
   address: Address;
@@ -32,14 +32,14 @@ export type ExpressSiteProps = {
 );
 
 type Request = {
-  siteProps: ExpressSiteProps;
+  siteProps: DemoSiteProps;
   createdBy: string;
 };
 
-type CreateNewExpressSiteResult = TResult<void, "SiteAlreadyExists">;
+type CreateNewDemoSiteResult = TResult<void, "SiteAlreadyExists">;
 
 function createSite(
-  props: ExpressSiteProps & { cityPopulation: number; isCityInRuralZone: boolean },
+  props: DemoSiteProps & { cityPopulation: number; isCityInRuralZone: boolean },
 ): Site {
   switch (props.nature) {
     case "FRICHE":
@@ -57,7 +57,7 @@ function createSite(
   }
 }
 
-export class CreateNewExpressSiteUseCase implements UseCase<Request, CreateNewExpressSiteResult> {
+export class CreateNewDemoSiteUseCase implements UseCase<Request, CreateNewDemoSiteResult> {
   private readonly sitesRepository: SitesRepository;
   private readonly dateProvider: DateProvider;
   private readonly cityStatsQuery: CityImpactsDataProvider;
@@ -80,7 +80,7 @@ export class CreateNewExpressSiteUseCase implements UseCase<Request, CreateNewEx
     this.logger = logger;
   }
 
-  async execute({ siteProps, createdBy }: Request): Promise<CreateNewExpressSiteResult> {
+  async execute({ siteProps, createdBy }: Request): Promise<CreateNewDemoSiteResult> {
     let siteCityPopulation = 0;
     let isCityInRuralZone = false;
     try {
@@ -107,7 +107,7 @@ export class CreateNewExpressSiteUseCase implements UseCase<Request, CreateNewEx
       ...site,
       createdAt: this.dateProvider.now(),
       createdBy,
-      creationMode: "express",
+      creationMode: "demo",
       status: "active",
     };
 

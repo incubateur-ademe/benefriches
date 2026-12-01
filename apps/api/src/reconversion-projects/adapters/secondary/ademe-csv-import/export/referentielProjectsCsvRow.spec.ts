@@ -43,7 +43,7 @@ function buildComputedImpactsInput(overrides: Partial<ImpactsInput> = {}): Impac
 const BASE_SITE_FIELDS = {
   id: "site-1",
   name: "Site Test",
-  isExpressSite: false,
+  isDemoSite: false,
   owner: { structureType: "commune" },
   soilsDistribution: {},
   surfaceArea: 12345,
@@ -81,7 +81,7 @@ function buildUrbanProjectFeatures(
   return {
     id: "project-1",
     name: "Projet urbain test",
-    isExpress: false,
+    isDemo: false,
     developmentPlan: {
       type: "URBAN_PROJECT",
       buildingsFloorAreaDistribution,
@@ -97,7 +97,7 @@ function buildPhotovoltaicProjectFeatures(): ReconversionProjectFeaturesView {
   return {
     id: "project-1",
     name: "Centrale PV test",
-    isExpress: false,
+    isDemo: false,
     developmentPlan: {
       type: "PHOTOVOLTAIC_POWER_PLANT",
       electricalPowerKWc: 100,

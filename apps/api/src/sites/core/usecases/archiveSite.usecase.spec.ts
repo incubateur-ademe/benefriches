@@ -31,7 +31,7 @@ describe("ArchiveSite use case", () => {
       {
         ...site,
         createdAt,
-        creationMode: "express",
+        creationMode: "demo",
         createdBy: uuid(),
         status: "active",
       },
@@ -78,7 +78,7 @@ describe("ArchiveSite use case", () => {
       {
         ...site,
         createdAt,
-        creationMode: "express",
+        creationMode: "demo",
         createdBy: userId,
         status: "active",
       },
@@ -97,7 +97,7 @@ describe("ArchiveSite use case", () => {
     assert.deepStrictEqual(sites[0], {
       ...site,
       createdAt,
-      creationMode: "express",
+      creationMode: "demo",
       createdBy: userId,
       status: "archived",
       updatedAt: fakeNow,

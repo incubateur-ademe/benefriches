@@ -8,8 +8,9 @@ import {
 import type { GetSitesByIdGateway } from "../../core/actions/reconversionProjectCreationInitiated.action";
 import type { ProjectSite } from "../../core/project.types";
 
-const mapDtoToProjectSite = (dto: GetSiteFeaturesResponseDto): ProjectSite => ({
+const mapDtoToProjectSite = ({ isDemoSite, ...dto }: GetSiteFeaturesResponseDto): ProjectSite => ({
   ...dto,
+  isExpressSite: isDemoSite,
   owner: {
     structureType: dto.owner.structureType as OwnerStructureType,
     name: dto.owner.name ?? "",

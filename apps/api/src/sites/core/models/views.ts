@@ -25,7 +25,7 @@ export type SiteViewData = {
     id: string;
     name: string;
     type: DevelopmentPlanType;
-    express: boolean;
+    demo: boolean;
   }[];
 };
 

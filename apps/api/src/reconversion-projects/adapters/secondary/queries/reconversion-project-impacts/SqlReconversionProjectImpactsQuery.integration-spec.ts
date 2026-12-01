@@ -42,7 +42,7 @@ describe("SqlReconversionProjectImpactsQuery integration", () => {
         id: reconversionProjectId,
         name: "Big project",
         created_by: "d185b43f-e54a-4dd4-9c60-ba85775a01e7",
-        creation_mode: "express",
+        creation_mode: "demo",
         related_site_id: siteId,
         created_at: new Date(),
         reinstatement_schedule_start_date: new Date("2024-07-01"),
@@ -159,7 +159,7 @@ describe("SqlReconversionProjectImpactsQuery integration", () => {
         id: reconversionProjectId,
         name: "Big project",
         involvesReinstatement: true,
-        isExpressProject: true,
+        isDemoProject: true,
         relatedSiteId: siteId,
         soilsDistribution: [
           {
@@ -287,7 +287,7 @@ describe("SqlReconversionProjectImpactsQuery integration", () => {
         id: reconversionProjectId,
         name: "Big project",
         involvesReinstatement: true,
-        isExpressProject: false,
+        isDemoProject: false,
         relatedSiteId: siteId,
         soilsDistribution: [
           {

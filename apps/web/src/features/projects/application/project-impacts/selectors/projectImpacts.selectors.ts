@@ -83,9 +83,9 @@ export const selectEconomicBalanceProjectImpacts = createSelector(
 export const selectDisplayImpactsAccuracyDisclaimer = createSelector(
   [selectProjectImpactsState, selectAppSettings],
   (state, appSettings): boolean => {
-    const isExpressProject = !!state.contextData?.isExpressProject;
-    const isExpressSite = !!state.contextData?.isExpressSite;
-    return (isExpressProject || isExpressSite) && appSettings.displayImpactsAccuracyDisclaimer;
+    const isDemoProject = !!state.contextData?.isDemoProject;
+    const isDemoSite = !!state.contextData?.isDemoSite;
+    return (isDemoProject || isDemoSite) && appSettings.displayImpactsAccuracyDisclaimer;
   },
 );
 

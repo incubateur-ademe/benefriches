@@ -341,7 +341,7 @@ export class SqlReconversionProjectAndSiteImpactsQuery {
 
       return {
         id: rpId,
-        isExpressProject: core.rp_creation_mode === "express",
+        isDemoProject: core.rp_creation_mode === "demo",
 
         stakeholders: {
           siteOwner: {
@@ -442,7 +442,7 @@ export class SqlReconversionProjectAndSiteImpactsQuery {
             undefined) as AgriculturalOperationActivity,
           naturalAreaType: (core.natural_area_type ?? undefined) as NaturalAreaType,
           isSiteOperated: core.is_operated ?? undefined,
-          isExpressSite: core.s_creation_mode === "express",
+          isDemoSite: core.s_creation_mode === "demo",
           siteCityCode: core.site_city_code ?? undefined,
           surfaceArea: core.surface_area,
           contaminatedSoilSurface: core.friche_contaminated_soil_surface_area ?? undefined,

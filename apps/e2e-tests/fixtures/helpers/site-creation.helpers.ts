@@ -1,4 +1,4 @@
-import type { CreateCustomSiteDto, CreateExpressSiteDto } from "shared";
+import type { CreateCustomSiteDto, CreateDemoSiteDto } from "shared";
 import { generateSiteName } from "shared";
 
 import type { ApiClient } from "./api-client";
@@ -10,7 +10,7 @@ export type TestSite = {
 };
 
 export type FricheCustomSiteDto = Extract<CreateCustomSiteDto, { nature: "FRICHE" }>;
-export type FricheExpressSiteDto = Extract<CreateExpressSiteDto, { nature: "FRICHE" }>;
+export type FricheExpressSiteDto = Extract<CreateDemoSiteDto, { nature: "FRICHE" }>;
 export type UrbanZoneCustomSiteDto = Extract<CreateCustomSiteDto, { nature: "URBAN_ZONE" }>;
 
 export const createExpressSiteViaApi =
@@ -18,7 +18,7 @@ export const createExpressSiteViaApi =
   async (siteData: Omit<FricheExpressSiteDto, "id">): Promise<TestSite> => {
     const siteId = crypto.randomUUID();
 
-    const response = await apiClient.post("/api/sites/create-express", {
+    const response = await apiClient.post("/api/sites/create-demo", {
       ...siteData,
       id: siteId,
     });

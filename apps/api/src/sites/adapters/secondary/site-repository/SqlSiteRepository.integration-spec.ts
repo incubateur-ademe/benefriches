@@ -91,7 +91,7 @@ describe("SqlSiteRepository integration", () => {
   });
 
   describe("save", () => {
-    it("Saves given agricultural operation with minimal data and express mode in sites", async () => {
+    it("Saves given agricultural operation with minimal data and demo mode in sites", async () => {
       const site: SiteEntity = {
         ...buildAgriculturalOrNaturalSiteEntity({
           name: "Integration test site",
@@ -104,7 +104,7 @@ describe("SqlSiteRepository integration", () => {
           },
           isSiteOperated: true,
         }),
-        creationMode: "express",
+        creationMode: "demo",
       };
 
       await siteRepository.save(site);
@@ -115,7 +115,7 @@ describe("SqlSiteRepository integration", () => {
           id: site.id,
           nature: "AGRICULTURAL_OPERATION",
           created_by: site.createdBy,
-          creation_mode: "express",
+          creation_mode: "demo",
           name: "Integration test site",
           created_at: now,
           owner_name: "Le département Doubs",

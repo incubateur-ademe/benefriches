@@ -165,7 +165,7 @@ export class SqlReconversionProjectImpactsQuery implements ReconversionProjectIm
       id: reconversionProject.id,
       name: reconversionProject.name,
       involvesReinstatement: reconversionProject.involves_reinstatement,
-      isExpressProject: reconversionProject.creation_mode === "express",
+      isDemoProject: reconversionProject.creation_mode === "demo",
       relatedSiteId: reconversionProject.related_site_id,
       soilsDistribution: sqlSoilDistributions.map((sd) => ({
         soilType: sd.soil_type,

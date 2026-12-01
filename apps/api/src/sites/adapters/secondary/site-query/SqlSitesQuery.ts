@@ -178,7 +178,7 @@ export class SqlSitesQuery implements SitesQuery {
     const baseSiteFeatures = {
       id: sqlSite.id,
       name: sqlSite.name,
-      isExpressSite: sqlSite.creation_mode === "express",
+      isDemoSite: sqlSite.creation_mode === "demo",
       owner: {
         name: sqlSite.owner_name ?? undefined,
         structureType: sqlSite.owner_structure_type,
@@ -294,7 +294,7 @@ export class SqlSitesQuery implements SitesQuery {
       id: project.id,
       name: project.name,
       type: project.project_type,
-      express: project.creation_mode === "express",
+      demo: project.creation_mode === "demo",
     }));
 
     const actionsResult = await this.sqlConnection("site_actions")

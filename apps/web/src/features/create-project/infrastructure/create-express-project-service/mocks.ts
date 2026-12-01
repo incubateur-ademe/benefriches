@@ -5,7 +5,7 @@ export const mockedGeneratedUrbanProject = {
   id: uuid(),
   name: "Urban project",
   description: "A urban project description",
-  isExpress: false,
+  isDemo: false,
   soilsDistribution: [
     {
       soilType: "BUILDINGS",
@@ -64,7 +64,7 @@ export const mockedGeneratedPhotovoltaicProject = {
   id: "189038dd-3a6a-43af-bc8d-c4999d8d82ca",
   name: "Mocked project name",
   description: "Mocked project description",
-  isExpress: true,
+  isDemo: true,
   developmentPlan: {
     type: "PHOTOVOLTAIC_POWER_PLANT",
     developerName: "ADEME",

@@ -17,7 +17,7 @@ export const formatReconversionProjectInputToFeatures = (
 ): ReconversionProjectFeaturesView => ({
   id: reconversionProject.id,
   name: reconversionProject.name,
-  isExpress: true,
+  isDemo: true,
   description: reconversionProject.description,
   developmentPlan:
     reconversionProject.developmentPlan.type === "PHOTOVOLTAIC_POWER_PLANT"

@@ -26,7 +26,7 @@ export default function ProjectFeaturesView({ projectData }: Props) {
         <h2 className="text-2xl mb-0">Caractéristiques du projet</h2>
         {(projectData.developmentPlan.type === "URBAN_PROJECT" ||
           projectData.developmentPlan.type === "PHOTOVOLTAIC_POWER_PLANT") &&
-          (projectData.isExpress ? (
+          (projectData.isDemo ? (
             <Tooltip kind="hover" title="Les projets démo ne sont pas modifiables">
               <Button
                 disabled
@@ -73,7 +73,7 @@ export default function ProjectFeaturesView({ projectData }: Props) {
             label={<strong>Aménageur du site</strong>}
             value={projectData.developmentPlan.developerName ?? "Non renseigné"}
             valueTooltip={
-              projectData.isExpress
+              projectData.isDemo
                 ? "On considère que l’aménageur est la collectivité, actuel propriétaire du site."
                 : undefined
             }
@@ -94,7 +94,7 @@ export default function ProjectFeaturesView({ projectData }: Props) {
               label={<strong>Maître d'ouvrage des travaux de remise en état de la friche</strong>}
               value={projectData.reinstatementContractOwner}
               valueTooltip={
-                projectData.isExpress
+                projectData.isDemo
                   ? "Bénéfriches considère que le maître d'ouvrage des travaux de remise en état de la friche est l’aménageur."
                   : undefined
               }
@@ -116,7 +116,7 @@ export default function ProjectFeaturesView({ projectData }: Props) {
           buildingsResaleSellingPrice={projectData.buildingsResaleSellingPrice}
           financialAssistanceRevenues={projectData.financialAssistanceRevenues}
           reinstatementCosts={projectData.reinstatementCosts}
-          isExpress={projectData.isExpress}
+          isExpress={projectData.isDemo}
           buildingsFloorArea={
             projectData.developmentPlan.type === "URBAN_PROJECT"
               ? projectData.developmentPlan.buildingsFloorAreaDistribution
@@ -128,7 +128,7 @@ export default function ProjectFeaturesView({ projectData }: Props) {
             <DataLine
               label={<strong>Travaux de remise en état de la friche</strong>}
               valueTooltip={
-                projectData.isExpress
+                projectData.isDemo
                   ? `Bénéfriches considère que les travaux de remise en état de la friche démarrent dans 1 an et durent 1 an.`
                   : undefined
               }
@@ -150,7 +150,7 @@ export default function ProjectFeaturesView({ projectData }: Props) {
                 />
               }
               valueTooltip={
-                projectData.isExpress
+                projectData.isDemo
                   ? "Bénéfriches considère que les travaux d'aménagement  démarrent à l’issue des travaux de remise en état de la friche et durent 1 an."
                   : undefined
               }
@@ -160,7 +160,7 @@ export default function ProjectFeaturesView({ projectData }: Props) {
             label={<strong>Mise en service du site</strong>}
             value={projectData.firstYearOfOperation ?? "Non renseigné"}
             valueTooltip={
-              projectData.isExpress
+              projectData.isDemo
                 ? "Bénéfriches considère que la mise en service du site intervient l’année suivant la fin de l’aménagement."
                 : undefined
             }

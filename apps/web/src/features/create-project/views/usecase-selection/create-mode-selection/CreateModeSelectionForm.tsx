@@ -1,6 +1,5 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import { Controller, useForm } from "react-hook-form";
-import type { ReconversionProjectCreationMode } from "shared";
 
 import BackNextButtonsGroup from "@/shared/views/components/BackNextButtons/BackNextButtons";
 import HorizontalCheckableTile from "@/shared/views/components/CheckableTile/HorizontalCheckableTile";
@@ -13,7 +12,7 @@ type Props = {
 };
 
 export type FormValues = {
-  createMode: Extract<ReconversionProjectCreationMode, "custom" | "express">;
+  createMode: "custom" | "express";
 };
 
 type Option = {

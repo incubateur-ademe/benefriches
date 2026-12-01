@@ -1,5 +1,5 @@
-import type { CreateExpressSiteDto } from "shared";
-import { createExpressSiteDtoSchema } from "shared";
+import type { CreateDemoSiteDto } from "shared";
+import { createDemoSiteDtoSchema } from "shared";
 
 import { createAppAsyncThunk } from "@/app/store/appAsyncThunk";
 import { siteCreated } from "@/features/analytics/core/analyticsEvents";
@@ -50,7 +50,7 @@ export const expressSiteSaved = createAppAsyncThunk(
       throw new Error("Current user is missing");
     }
 
-    const siteToCreate: CreateExpressSiteDto = createExpressSiteDtoSchema.parse({
+    const siteToCreate: CreateDemoSiteDto = createDemoSiteDtoSchema.parse({
       ...siteData,
       activity: siteData.agriculturalOperationActivity,
       type: siteData.naturalAreaType,

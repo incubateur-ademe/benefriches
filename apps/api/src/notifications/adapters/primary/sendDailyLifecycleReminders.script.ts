@@ -15,7 +15,7 @@ import { SendFirstSiteRemindersUseCase } from "src/notifications/core/usecases/s
 // turning the kill switch on. Without the flag, a no-op when LIFECYCLE_EMAILS_ENABLED is off.
 //
 // Two reminder cohorts, in order: the first site reminder (users registered 24–72 h ago with
-// no site) and the first project reminder (one per custom or express active site created
+// no site) and the first project reminder (one per custom or demo active site created
 // 24–72 h ago with no project). A user is never in both on the same run: the first requires
 // no site at all, the second a site. Each cohort runs in its own try/catch, so one failing
 // does not stop the next; a failure sets a non-zero exit code so the scheduler shows the

@@ -36,7 +36,7 @@ describe("SqlSiteActionsRepository integration", () => {
       surface_area: 1000,
       owner_structure_type: "municipality",
       created_at: now,
-      creation_mode: "express",
+      creation_mode: "demo",
       nature: "FRICHE",
     });
     return siteId;

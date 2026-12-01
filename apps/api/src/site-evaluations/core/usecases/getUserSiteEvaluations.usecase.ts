@@ -6,7 +6,7 @@ import { SiteEvaluationDataView, SiteEvaluationQuery } from "../gateways/SiteEva
 
 export type UserSiteEvaluation = Pick<
   SiteEvaluationDataView,
-  "reconversionProjects" | "isExpressSite" | "siteId" | "siteName" | "siteNature"
+  "reconversionProjects" | "isDemoSite" | "siteId" | "siteName" | "siteNature"
 > &
   SiteEditability;
 
@@ -52,7 +52,7 @@ export class GetUserSiteEvaluationsUseCase implements UseCase<Request, UserSiteE
     return {
       siteId: evaluation.siteId,
       siteName: evaluation.siteName,
-      isExpressSite: evaluation.isExpressSite,
+      isDemoSite: evaluation.isDemoSite,
       siteNature: evaluation.siteNature,
       reconversionProjects: evaluation.reconversionProjects,
       ...editability,

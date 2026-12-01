@@ -59,7 +59,7 @@ describe("UpdateCustomSite use case", () => {
   });
 
   describe("SiteNotEditable", () => {
-    it("fails with SiteNotEditable (reason: NOT_CUSTOM) when the site's creation mode is express", async () => {
+    it("fails with SiteNotEditable (reason: NOT_CUSTOM) when the site's creation mode is demo", async () => {
       const dateProvider: DateProvider = new DeterministicDateProvider(fakeNow);
       const siteRepository = new InMemorySitesRepository();
       const siteId = uuid();
@@ -67,7 +67,7 @@ describe("UpdateCustomSite use case", () => {
       const site = buildFriche({ id: siteId });
 
       siteRepository._setSites([
-        { ...site, createdAt, creationMode: "express", createdBy: userId, status: "active" },
+        { ...site, createdAt, creationMode: "demo", createdBy: userId, status: "active" },
       ]);
 
       const usecase = new UpdateCustomSiteUseCase(siteRepository, dateProvider);
@@ -83,7 +83,7 @@ describe("UpdateCustomSite use case", () => {
       assert.strictEqual(failure.getError(), "SiteNotEditable");
       assert.deepStrictEqual(failure.getIssues(), {
         reason: "NOT_CUSTOM",
-        creationMode: "express",
+        creationMode: "demo",
       });
     });
 

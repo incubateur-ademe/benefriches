@@ -2,7 +2,7 @@ import type { ReconversionProjectCreationMode } from "shared";
 
 export const getProjectCreationModeLabel = (mode: ReconversionProjectCreationMode): string => {
   switch (mode) {
-    case "express":
+    case "demo":
       return "Démo";
     case "custom":
       return "Personnalisé";

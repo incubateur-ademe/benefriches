@@ -45,7 +45,7 @@ export const selectProjectSummaryDataView = createSelector(
       siteName: state.contextData.relatedSiteName,
       siteAddress: state.contextData.siteAddress,
       projectContext: {
-        isDemo: state.contextData?.isExpressProject ?? false,
+        isDemo: state.contextData?.isDemoProject ?? false,
         isUrban: state.contextData?.projectDevelopmentPlan.type === "URBAN_PROJECT",
       },
     };

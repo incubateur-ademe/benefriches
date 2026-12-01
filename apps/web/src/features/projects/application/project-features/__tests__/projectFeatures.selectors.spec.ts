@@ -10,7 +10,7 @@ describe("selectProjectFeaturesViewData", () => {
       data: {
         id: "project-1",
         name: "My Project",
-        isExpress: false,
+        isDemo: false,
         developmentPlan: {
           type: "PHOTOVOLTAIC_POWER_PLANT" as const,
           electricalPowerKWc: 100,

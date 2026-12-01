@@ -140,8 +140,8 @@ export class QuickComputeUrbanProjectImpactsOnFricheUseCase implements UseCase<
       projectName: reconversionProject.name,
       relatedSiteId: reconversionProject.relatedSiteId,
       relatedSiteName: site.name,
-      isExpressSite: true,
-      isExpressProject: true,
+      isDemoSite: true,
+      isDemoProject: true,
       projectDevelopmentPlan:
         reconversionProject.developmentPlan.type === "PHOTOVOLTAIC_POWER_PLANT"
           ? {
@@ -170,7 +170,7 @@ export class QuickComputeUrbanProjectImpactsOnFricheUseCase implements UseCase<
       reconversionProject: {
         ...reconversionProject,
         involvesReinstatement: reconversionProject.involvesReinstatement,
-        isExpressProject: true,
+        isDemoProject: true,
         conversionSchedule: reconversionProject.developmentPlan.installationSchedule,
         futureOperatorStructureType: reconversionProject.futureOperator?.structureType,
         futureOperatorName: reconversionProject.futureOperator?.name,
@@ -210,7 +210,7 @@ export class QuickComputeUrbanProjectImpactsOnFricheUseCase implements UseCase<
       relatedSite: {
         ...site,
         soilsDistribution: site.soilsDistribution.toJSON(),
-        isExpressSite: true,
+        isDemoSite: true,
         ownerStructureType: site.owner.structureType,
         ownerName: site.owner.name,
         tenantStructureType: site.tenant?.structureType,

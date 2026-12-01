@@ -22,7 +22,7 @@ import { SitesRepository } from "src/sites/core/gateways/SitesRepository";
 import { ArchiveSiteUseCase } from "src/sites/core/usecases/archiveSite.usecase";
 import { ComputeFricheInactionCostUseCase } from "src/sites/core/usecases/computeFricheInactionCost.usecase";
 import { ComputeSiteImpactsUseCase } from "src/sites/core/usecases/computeSiteImpacts.usecase";
-import { CreateNewExpressSiteUseCase } from "src/sites/core/usecases/createNewExpressSite.usecase";
+import { CreateNewDemoSiteUseCase } from "src/sites/core/usecases/createNewDemoSite.usecase";
 import { CreateNewCustomSiteUseCase } from "src/sites/core/usecases/createNewSite.usecase";
 import { GetSiteByIdUseCase } from "src/sites/core/usecases/getSiteById.usecase";
 import { GetSiteRealEstateValuationUseCase } from "src/sites/core/usecases/getSiteRealEstateValuation.usecase";
@@ -59,7 +59,7 @@ import { SitesController } from "./sites.controller";
       inject: [SqlSiteRepository, RealDateProvider, RandomUuidGenerator, RealEventPublisher],
     },
     {
-      provide: CreateNewExpressSiteUseCase,
+      provide: CreateNewDemoSiteUseCase,
       useFactory: (
         siteRepository: SitesRepository,
         dateProvider: DateProvider,
@@ -67,13 +67,13 @@ import { SitesController } from "./sites.controller";
         uuidGenerator: UidGenerator,
         eventPublisher: DomainEventPublisher,
       ) =>
-        new CreateNewExpressSiteUseCase(
+        new CreateNewDemoSiteUseCase(
           siteRepository,
           dateProvider,
           cityDataQuery,
           uuidGenerator,
           eventPublisher,
-          new NestJsAppLogger(CreateNewExpressSiteUseCase.name),
+          new NestJsAppLogger(CreateNewDemoSiteUseCase.name),
         ),
       inject: [
         SqlSiteRepository,

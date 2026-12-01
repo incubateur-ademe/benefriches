@@ -141,7 +141,7 @@ describe("SendFirstProjectReminders integration test", () => {
       createdBy: userId,
       name: "Exploitation des Quatre Chemins",
       nature: "AGRICULTURAL_OPERATION",
-      creationMode: "express",
+      creationMode: "demo",
       createdAt: subHours(fakeNow, 36),
     });
 

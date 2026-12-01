@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const reconversionProjectCreationModeSchema = z.enum([
-  "express",
+  "demo",
   "custom",
   "duplicated",
   "csv-import",

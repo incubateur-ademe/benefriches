@@ -1,4 +1,4 @@
-import type { ReconversionProjectCreationMode, SiteNature } from "shared";
+import type { SiteNature } from "shared";
 
 import { createSiteCreationAction, createStepCompletedAction } from "../../actions/actionsUtils";
 
@@ -9,7 +9,7 @@ export const siteCreationInitiated = createSiteCreationAction<
 export const introductionStepCompleted = createStepCompletedAction("INTRODUCTION");
 
 export const createModeSelectionCompleted = createStepCompletedAction<{
-  createMode: Extract<ReconversionProjectCreationMode, "custom" | "express">;
+  createMode: "custom" | "express";
 }>("CREATE_MODE_SELECTION");
 
 export const isFricheCompleted = createStepCompletedAction<{ isFriche: boolean }>("IS_FRICHE");

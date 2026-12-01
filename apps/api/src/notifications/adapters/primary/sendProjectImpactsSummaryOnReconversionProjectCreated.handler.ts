@@ -18,7 +18,7 @@ export class SendProjectImpactsSummaryOnReconversionProjectCreatedHandler {
     this.sendProjectImpactsSummaryEmailUseCase = sendProjectImpactsSummaryEmailUseCase;
   }
 
-  // Custom (wizard) and express (template) projects both publish RECONVERSION_PROJECT_CREATED
+  // Custom (wizard) and demo (template) projects both publish RECONVERSION_PROJECT_CREATED
   // and get this email. Duplicated projects publish "reconversion-project.duplicated" instead
   // and deliberately get none: their author already received the summary of the original, and
   // a duplicate is usually a variant being tried (BEN-12, DESIGN.md "Eligibility rules"). The
@@ -30,7 +30,7 @@ export class SendProjectImpactsSummaryOnReconversionProjectCreatedHandler {
     // creation request (POST /api/reconversion-projects or /create-from-template), impacts
     // computation included (accepted for v1). Every error stops here, logged: a failed or slow
     // email must never fail a project creation. This try/catch also covers ledger/DB failures.
-    // Escape hatch if express creation gets slow: write a pending ledger row (attempts = 0) and
+    // Escape hatch if demo creation gets slow: write a pending ledger row (attempts = 0) and
     // return, letting the hourly sweeper send it (up to ~75 minutes later, see
     // STALE_PENDING_THRESHOLD_MINUTES); no schema change needed.
     try {

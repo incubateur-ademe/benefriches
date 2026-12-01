@@ -32,7 +32,7 @@ export type ReconversionProjectImpactsDataView<TSchedule> = {
   relatedSiteId: string;
   involvesReinstatement: boolean;
   soilsDistribution: ReconversionProjectSoilsDistribution;
-  isExpressProject: boolean;
+  isDemoProject: boolean;
   conversionSchedule?: TSchedule;
   reinstatementSchedule?: TSchedule;
   futureOperatorStructureType?: string;

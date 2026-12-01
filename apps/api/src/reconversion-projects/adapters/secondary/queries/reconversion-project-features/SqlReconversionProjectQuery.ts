@@ -247,7 +247,7 @@ export class SqlReconversionProjectQuery implements ReconversionProjectQueryGate
       id: sqlResult.id,
       name: sqlResult.name,
       description: sqlResult.description ?? undefined,
-      isExpress: sqlResult.creation_mode === "express",
+      isDemo: sqlResult.creation_mode === "demo",
       decontaminatedSoilSurface: sqlResult.friche_decontaminated_soil_surface_area ?? undefined,
       firstYearOfOperation: sqlResult.operations_first_year ?? undefined,
       futureOwner: sqlResult.future_site_owner_name ?? undefined,

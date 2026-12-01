@@ -127,7 +127,7 @@ export class SqlSiteImpactsQuery implements SiteImpactsQuery {
       tenantName: sqlSite.tenant_name ?? undefined,
       yearlyExpenses: sqlYearlyExpenses as SiteYearlyExpense[],
       yearlyIncomes: sqlYearlyIncomes as SiteYearlyIncome[],
-      isExpressSite: sqlSite.creation_mode === "express",
+      isDemoSite: sqlSite.creation_mode === "demo",
     };
   }
 }

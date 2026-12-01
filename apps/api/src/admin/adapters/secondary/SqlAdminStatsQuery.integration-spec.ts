@@ -35,7 +35,7 @@ const insertSite = async (
     nature: "FRICHE",
     surface_area: 1000,
     owner_structure_type: "company",
-    creation_mode: "express",
+    creation_mode: "demo",
     created_at: createdAt,
   });
   return id;
@@ -52,7 +52,7 @@ const insertProject = async (
     created_by: createdBy,
     name: "Projet",
     related_site_id: siteId,
-    creation_mode: "express",
+    creation_mode: "demo",
     created_at: createdAt,
   });
 };

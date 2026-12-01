@@ -84,7 +84,7 @@ describe("ReconversionProjectsListQuery integration", () => {
           siteName: siteInDb.name,
           siteId: siteInDb.id,
           siteNature: siteInDb.nature,
-          isExpressSite: false,
+          isDemoSite: false,
           fricheActivity: "BUILDING",
           reconversionProjects: [],
         },
@@ -118,7 +118,7 @@ describe("ReconversionProjectsListQuery integration", () => {
         tenant_structure_type: "company",
         created_at: new Date("2024-02-20"),
         nature: "NATURAL_AREA",
-        creation_mode: "express",
+        creation_mode: "demo",
       } as const;
       const projectInDb1 = {
         id: uuid(),
@@ -181,27 +181,27 @@ describe("ReconversionProjectsListQuery integration", () => {
           siteName: siteInDb2.name,
           siteId: siteInDb2.id,
           siteNature: siteInDb2.nature,
-          isExpressSite: true,
+          isDemoSite: true,
           fricheActivity: undefined,
           reconversionProjects: [
             {
               id: projectInDb2.id,
               name: projectInDb2.name,
               type: "PHOTOVOLTAIC_POWER_PLANT",
-              isExpressProject: false,
+              isDemoProject: false,
             },
             {
               id: projectInDb3.id,
               name: projectInDb3.name,
               type: "PHOTOVOLTAIC_POWER_PLANT",
-              isExpressProject: false,
+              isDemoProject: false,
             },
           ],
         },
         {
           siteName: siteInDb1.name,
           siteId: siteInDb1.id,
-          isExpressSite: false,
+          isDemoSite: false,
           fricheActivity: undefined,
           siteNature: siteInDb1.nature,
           reconversionProjects: [
@@ -209,7 +209,7 @@ describe("ReconversionProjectsListQuery integration", () => {
               id: projectInDb1.id,
               name: projectInDb1.name,
               type: "PHOTOVOLTAIC_POWER_PLANT",
-              isExpressProject: false,
+              isDemoProject: false,
             },
           ],
         },

@@ -106,7 +106,7 @@ describe("SqlSiteImpactsQuery integration", () => {
         tenantStructureType: "company",
         yearlyExpenses: [{ amount: 100, bearer: "tenant", purpose: "rent" }],
         yearlyIncomes: [],
-        isExpressSite: false,
+        isDemoSite: false,
       } satisfies Required<
         Omit<
           SiteImpactsDataView,
@@ -170,7 +170,7 @@ describe("SqlSiteImpactsQuery integration", () => {
           long: 0,
           lat: 0,
         },
-        isExpressSite: false,
+        isDemoSite: false,
         surfaceArea: 14000,
         soilsDistribution: {
           FOREST_MIXED: 1200,
@@ -255,7 +255,7 @@ describe("SqlSiteImpactsQuery integration", () => {
           long: 0,
           lat: 0,
         },
-        isExpressSite: false,
+        isDemoSite: false,
         surfaceArea: 10000,
         soilsDistribution: {
           BUILDINGS: 3000,

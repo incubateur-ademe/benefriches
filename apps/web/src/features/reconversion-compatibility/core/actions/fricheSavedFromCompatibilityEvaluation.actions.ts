@@ -1,4 +1,4 @@
-import type { ReconversionProjectTemplate, CreateExpressSiteDto } from "shared";
+import type { ReconversionProjectTemplate, CreateDemoSiteDto } from "shared";
 import type { MutabilityUsage } from "shared";
 import { v4 as uuid } from "uuid";
 
@@ -47,7 +47,7 @@ export const fricheSavedFromCompatibilityEvaluation = createAppAsyncThunk(
     if (!currentEvaluationId) throw new Error("NO_CURRENT_EVALUATION_ID");
 
     const siteId = uuid();
-    const siteToCreate: CreateExpressSiteDto = {
+    const siteToCreate: CreateDemoSiteDto = {
       id: siteId,
       nature: "FRICHE",
       fricheActivity: "INDUSTRY",

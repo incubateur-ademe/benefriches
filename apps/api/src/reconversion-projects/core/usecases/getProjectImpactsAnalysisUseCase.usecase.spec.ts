@@ -53,7 +53,7 @@ describe("GetProjectImpactAnalysisUseCase", () => {
       projectQuery._setData({
         id: reconversionProjectId,
         involvesReinstatement: true,
-        isExpressProject: false,
+        isDemoProject: false,
         name: "No dev plan",
         relatedSiteId: uuid(),
         soilsDistribution: [],
@@ -89,7 +89,7 @@ describe("GetProjectImpactAnalysisUseCase", () => {
       projectQuery._setData({
         id: reconversionProjectId,
         involvesReinstatement: true,
-        isExpressProject: false,
+        isDemoProject: false,
         name: "Missing site",
         relatedSiteId: uuid(),
         soilsDistribution: [],
@@ -131,7 +131,7 @@ describe("GetProjectImpactAnalysisUseCase", () => {
     name: "Project with big impacts",
     relatedSiteId: uuid(),
     involvesReinstatement: true,
-    isExpressProject: false,
+    isDemoProject: false,
     soilsDistribution: [
       { soilType: "ARTIFICIAL_GRASS_OR_BUSHES_FILLED", surfaceArea: 10000 },
       { soilType: "PRAIRIE_TREES", surfaceArea: 20000 },
@@ -211,7 +211,7 @@ describe("GetProjectImpactAnalysisUseCase", () => {
       long: 0,
       lat: 0,
     },
-    isExpressSite: false,
+    isDemoSite: false,
     yearlyIncomes: [],
     ownerName: "Current owner",
     ownerStructureType: "company",
@@ -363,8 +363,8 @@ describe("GetProjectImpactAnalysisUseCase", () => {
         projectName: fricheProjectData.name,
         relatedSiteId: fricheSite.id,
         relatedSiteName: fricheSite.name,
-        isExpressSite: fricheSite.isExpressSite,
-        isExpressProject: fricheProjectData.isExpressProject,
+        isDemoSite: fricheSite.isDemoSite,
+        isDemoProject: fricheProjectData.isDemoProject,
         projectDevelopmentPlan: {
           type: fricheProjectData.developmentPlan.type,
           installationElectricalPowerKWc:
