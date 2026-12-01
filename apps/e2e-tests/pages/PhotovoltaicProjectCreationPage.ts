@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 
-export type CreateMode = "express" | "custom";
+export type CreateMode = "demo" | "custom";
 
 export type SoilTransformationSoilType =
   | "BUILDINGS"
@@ -60,7 +60,7 @@ export class PhotovoltaicProjectCreationPage {
 
   async selectCreateMode(mode: CreateMode): Promise<void> {
     const labels: Record<CreateMode, RegExp> = {
-      express: /J.ai pas ou peu de données/,
+      demo: /J.ai pas ou peu de données/,
       custom: /J.ai des données précises/,
     };
 

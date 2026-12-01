@@ -26,9 +26,9 @@ function response(method: string, path: string, status: number, pageUrl = PAGE_U
 
 describe("classifyResponse", () => {
   it("reports a 5xx of the target origin as a server error", () => {
-    assert.deepStrictEqual(response("POST", "/api/sites/create-express?x=1", 500), {
+    assert.deepStrictEqual(response("POST", "/api/sites/create-demo?x=1", 500), {
       type: "server-error",
-      message: "500 POST /api/sites/create-express",
+      message: "500 POST /api/sites/create-demo",
     });
   });
 
@@ -57,7 +57,7 @@ describe("classifyResponse", () => {
   });
 
   it("ignores the rate limit", () => {
-    assert.equal(response("POST", "/api/sites/create-express", 429), null);
+    assert.equal(response("POST", "/api/sites/create-demo", 429), null);
   });
 
   it("ignores a 404 on a resource named by the page URL", () => {

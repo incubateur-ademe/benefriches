@@ -5,7 +5,7 @@ import {
 } from "../../fixtures/helpers/reconversion-project-creation.helpers";
 import {
   createCustomSiteViaApi,
-  createExpressSiteViaApi,
+  createDemoSiteViaApi,
   type FricheCustomSiteDto,
   type TestSite,
 } from "../../fixtures/helpers/site-creation.helpers";
@@ -44,11 +44,11 @@ export const test = authTest.extend<MyEvaluationsFixtures>({
   },
 });
 
-// Extended fixture with two test sites (one express, one custom)
+// Extended fixture with two test sites (one demo, one custom)
 export const testWithSites = test.extend<{ testSites: TestSite[] }>({
   testSites: async ({ authenticatedApiClient }, use) => {
-    const [expressSite, customSite] = await Promise.all([
-      createExpressSiteViaApi(authenticatedApiClient)({
+    const [demoSite, customSite] = await Promise.all([
+      createDemoSiteViaApi(authenticatedApiClient)({
         nature: "FRICHE",
         fricheActivity: "RAILWAY",
         surfaceArea: 15000,
@@ -68,7 +68,7 @@ export const testWithSites = test.extend<{ testSites: TestSite[] }>({
       }),
     ]);
 
-    const testSites = [expressSite, customSite];
+    const testSites = [demoSite, customSite];
     await use(testSites);
   },
 });

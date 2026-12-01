@@ -1,6 +1,6 @@
 import { test as authTest } from "../../../fixtures/auth.fixtures";
 import {
-  createExpressSiteViaApi,
+  createDemoSiteViaApi,
   type TestSite,
 } from "../../../fixtures/helpers/site-creation.helpers";
 import { UrbanProjectCreationPage } from "../../../pages/UrbanProjectCreationPage";
@@ -12,7 +12,7 @@ type UrbanProjectCreationFixtures = {
 
 export const test = authTest.extend<UrbanProjectCreationFixtures>({
   testSite: async ({ authenticatedApiClient }, use) => {
-    const site = await createExpressSiteViaApi(authenticatedApiClient)({
+    const site = await createDemoSiteViaApi(authenticatedApiClient)({
       nature: "FRICHE",
       fricheActivity: "INDUSTRY",
       surfaceArea: 12000,

@@ -2,10 +2,10 @@ import { expect, type Page } from "@playwright/test";
 
 import {
   getLabelForUrbanProjectCategory,
-  type ExpressUrbanProjectTemplate,
+  type DemoUrbanProjectTemplate,
 } from "./urbanProjectCategoryLabels";
 
-export type CreateMode = "express" | "custom";
+export type CreateMode = "demo" | "custom";
 
 export class UrbanProjectCreationPage {
   readonly page: Page;
@@ -42,7 +42,7 @@ export class UrbanProjectCreationPage {
 
   async selectCreateMode(mode: CreateMode): Promise<void> {
     const labels: Record<CreateMode, RegExp> = {
-      express: /J.ai pas ou peu de données/,
+      demo: /J.ai pas ou peu de données/,
       custom: /J.ai des données précises/,
     };
 
@@ -216,14 +216,14 @@ export class UrbanProjectCreationPage {
     await this.submit();
   }
 
-  async selectUrbanProjectTemplate(template: ExpressUrbanProjectTemplate): Promise<void> {
+  async selectUrbanProjectTemplate(template: DemoUrbanProjectTemplate): Promise<void> {
     const label = getLabelForUrbanProjectCategory(template);
     await this.page.getByText(label).click();
     await this.submit();
   }
 
   async expectDemoProjectOptionWithCompatibilityBadge(
-    template: ExpressUrbanProjectTemplate,
+    template: DemoUrbanProjectTemplate,
     badgeText: string,
   ): Promise<void> {
     const tile = this.page.getByRole("radio").filter({

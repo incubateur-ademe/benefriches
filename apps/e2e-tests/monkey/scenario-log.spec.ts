@@ -39,14 +39,14 @@ function hardError(second: number, overrides: Partial<HardError> = {}): HardErro
     hardError: {
       type: "server-error",
       severity: "major",
-      message: "500 POST /api/sites/create-express",
+      message: "500 POST /api/sites/create-demo",
       url: "https://staging.example.org/creer-site-foncier/demo",
       route: "/creer-site-foncier/demo",
       fingerprint: `fp-${second}`,
       timestamp: at(second),
       screenshot: `hard-error-${second}-server-error.png`,
       consoleExcerpt: ["[log] loaded"],
-      networkExcerpt: ["POST https://staging.example.org/api/sites/create-express => 500"],
+      networkExcerpt: ["POST https://staging.example.org/api/sites/create-demo => 500"],
       ...overrides,
     },
   };
@@ -136,9 +136,9 @@ describe("buildScenarios", () => {
   it("splits the agent events at each scenario line", () => {
     const result = scenarios([
       toolCall(1, "browser_navigate", { url: "https://staging.example.org/mes-evaluations" }),
-      text(2, "## Scenario: Create an express friche\nI start."),
+      text(2, "## Scenario: Create a demo friche\nI start."),
       toolCall(3, "browser_type", { element: "Nom du site", ref: "e1", text: "Friche 1" }),
-      text(4, "Outcome: created.\nDeviation: express instead of custom"),
+      text(4, "Outcome: created.\nDeviation: demo instead of custom"),
       text(5, "## Scenario: Double submit"),
       toolCall(6, "browser_click", { element: "Valider", ref: "e2" }),
     ]);
@@ -162,7 +162,7 @@ describe("buildScenarios", () => {
           id: "run-s1",
           seed: 42,
           persona: PLAN.persona,
-          goal: "Create an express friche",
+          goal: "Create a demo friche",
           steps: [
             {
               timestamp: at(1),
@@ -174,7 +174,7 @@ describe("buildScenarios", () => {
           inputs: [{ timestamp: at(3), field: "Nom du site", value: "Friche 1" }],
           outcome: "ok",
           agentOutcome: "created.",
-          deviations: ["express instead of custom"],
+          deviations: ["demo instead of custom"],
         },
         {
           id: "run-s2",
@@ -245,7 +245,7 @@ describe("buildScenarios", () => {
         kind: "hard_error",
         type: "server-error",
         severity: "major",
-        evidence: "500 POST /api/sites/create-express",
+        evidence: "500 POST /api/sites/create-demo",
         url: "https://staging.example.org/creer-site-foncier/demo",
         route: "/creer-site-foncier/demo",
         fingerprint: "fp-2",
@@ -253,7 +253,7 @@ describe("buildScenarios", () => {
         occurrences: 2,
         screenshotPath: "hard-errors/hard-error-2-server-error.png",
         consoleExcerpt: ["[log] loaded"],
-        networkExcerpt: ["POST https://staging.example.org/api/sites/create-express => 500"],
+        networkExcerpt: ["POST https://staging.example.org/api/sites/create-demo => 500"],
       },
     ]);
   });

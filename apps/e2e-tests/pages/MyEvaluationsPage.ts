@@ -41,7 +41,7 @@ export class MyEvaluationsPage {
     await expect(this.page.getByRole("link", { name: "Évaluer mon site" })).toBeVisible();
   }
 
-  async expectEvaluateFirstExpressSiteVisible(): Promise<void> {
+  async expectEvaluateFirstDemoSiteVisible(): Promise<void> {
     await expect(this.evaluateFirstDemoLink).toBeVisible();
   }
 
@@ -49,7 +49,7 @@ export class MyEvaluationsPage {
     await this.evaluateFirstCustomLink.click();
   }
 
-  async clickEvaluateFirstExpressSiteLink(): Promise<void> {
+  async clickEvaluateFirstDemoSiteLink(): Promise<void> {
     await this.evaluateFirstDemoLink.click();
   }
 

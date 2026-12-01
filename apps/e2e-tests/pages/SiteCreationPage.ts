@@ -8,7 +8,7 @@ import type {
 } from "shared";
 import { getLabelForAgriculturalOperationActivity, getLabelForNaturalAreaType } from "shared";
 
-export type CreateMode = "express" | "custom";
+export type CreateMode = "demo" | "custom";
 
 // geo.api.gouv.fr is a live third-party service: leave it far more than the default 5 s.
 const MUNICIPALITY_LOOKUP_TIMEOUT_MS = 20_000;
@@ -111,7 +111,7 @@ export class SiteCreationPage {
 
   async selectCreateMode(mode: CreateMode): Promise<void> {
     const labels: Record<CreateMode, string> = {
-      express: "Évaluer un site et un projet demo",
+      demo: "Évaluer un site et un projet demo",
       custom: "Évaluer mon site",
     };
     await this.page.getByLabel(labels[mode]).check({ force: true });
@@ -196,7 +196,7 @@ export class SiteCreationPage {
     }
   }
 
-  async expectExpressCreationDisclaimer(): Promise<void> {
+  async expectDemoCreationDisclaimer(): Promise<void> {
     await expect(
       this.page.getByRole("heading", { name: "Comment ont été affectées les" }),
     ).toBeVisible();
@@ -205,7 +205,7 @@ export class SiteCreationPage {
     ).toBeVisible();
   }
 
-  async hideExpressCreationDisclaimer(): Promise<void> {
+  async hideDemoCreationDisclaimer(): Promise<void> {
     await this.page.getByRole("checkbox", { name: "J'ai compris" }).check({ force: true });
     await this.page.getByRole("button", { name: "Masquer ce message" }).click();
     await expect(

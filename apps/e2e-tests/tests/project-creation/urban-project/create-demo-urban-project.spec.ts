@@ -1,14 +1,14 @@
 import { test } from "./fixtures";
 
-test.describe("urban project creation - Express mode", () => {
-  test("allows authenticated user to create an urban project via express mode", async ({
+test.describe("urban project creation - Demo mode", () => {
+  test("allows authenticated user to create an urban project via demo mode", async ({
     urbanProjectCreationPage,
     testSite,
   }) => {
     // Navigate to project creation with the test site
     await urbanProjectCreationPage.goto(testSite.id);
 
-    // Express sites auto-skip to demo flow (no project phase or creation mode steps)
+    // Demo sites auto-skip to demo flow (no project phase or creation mode steps)
 
     // Urban project template selection step
     await urbanProjectCreationPage.selectUrbanProjectTemplate("PUBLIC_FACILITIES");

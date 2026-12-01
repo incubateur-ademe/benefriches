@@ -38,7 +38,7 @@ describe("buildRunSummary", () => {
     const summary = buildRunSummary(
       log({
         agentEvents: [
-          text(1, "## Scenario: Create an express friche"),
+          text(1, "## Scenario: Create a demo friche"),
           text(10, "## Scenario: Reload | mid-wizard\nSuspicion: [major] [0.7] Surface lost"),
           text(20, "## Scenario: Submit twice"),
         ],
@@ -48,14 +48,14 @@ describe("buildRunSummary", () => {
             hardError: {
               type: "server-error",
               severity: "major",
-              message: "500 POST /api/sites/create-express",
+              message: "500 POST /api/sites/create-demo",
               url: "https://staging.example.org/creer-site-foncier/demo",
               route: "/creer-site-foncier/demo",
               fingerprint: "abc123def456",
               timestamp: at(21),
               screenshot: "hard-error-1-server-error.png",
               consoleExcerpt: ["[log] loaded"],
-              networkExcerpt: ["POST https://staging.example.org/api/sites/create-express => 500"],
+              networkExcerpt: ["POST https://staging.example.org/api/sites/create-demo => 500"],
             },
           },
           { kind: "repeat", fingerprint: "abc123def456", timestamp: at(22) },
@@ -77,7 +77,7 @@ Target https://staging.example.org, seed \`42\` (replay with \`MONKEY_SEED=42\`)
 
 | # | Goal | Outcome | Findings |
 | --- | --- | --- | --- |
-| 1 | Create an express friche | ok | 0 |
+| 1 | Create a demo friche | ok | 0 |
 | 2 | Reload \\| mid-wizard | suspicion | 1 |
 | 3 | Submit twice | **hard error** | 1 |
 
@@ -89,14 +89,14 @@ Target https://staging.example.org, seed \`42\` (replay with \`MONKEY_SEED=42\`)
 
 #### 3. Submit twice
 
-- **Hard error** [major] server-error (×2): \`500 POST /api/sites/create-express\` on \`/creer-site-foncier/demo\`, screenshot \`hard-errors/hard-error-1-server-error.png\`, fingerprint \`abc123def456\`
+- **Hard error** [major] server-error (×2): \`500 POST /api/sites/create-demo\` on \`/creer-site-foncier/demo\`, screenshot \`hard-errors/hard-error-1-server-error.png\`, fingerprint \`abc123def456\`
 
   <details><summary>Console and network</summary>
 
   \`\`\`text
   [log] loaded
   ---
-  POST https://staging.example.org/api/sites/create-express => 500
+  POST https://staging.example.org/api/sites/create-demo => 500
   \`\`\`
 
   </details>
