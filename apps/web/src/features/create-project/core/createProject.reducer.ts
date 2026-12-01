@@ -90,10 +90,10 @@ const projectCreationReducer = createReducer(getInitialState(), (builder) => {
       state.siteData = action.payload;
 
       // TODO : supprimer !state.useCaseSelection.projectSuggestions quand on pourra créer des sites custom post mutafriches
-      if (action.payload.isExpressSite && !state.useCaseSelection.projectSuggestions) {
+      if (action.payload.isDemoSite && !state.useCaseSelection.projectSuggestions) {
         state.useCaseSelection.stepsSequence = [];
         state.currentProjectFlow = "DEMO";
-        state.useCaseSelection.creationMode = "express";
+        state.useCaseSelection.creationMode = "demo";
       }
 
       state.siteDataLoadingState = "success";

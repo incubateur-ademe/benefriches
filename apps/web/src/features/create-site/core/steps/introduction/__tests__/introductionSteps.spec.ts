@@ -32,11 +32,11 @@ describe("Site creation: introduction steps (intro, nature, creation mode)", () 
       expect(store.getState().siteCreation.stepsHistory).toEqual(["INTRODUCTION"]);
     });
 
-    it("starts with demo steps when asked to use express mode", () => {
+    it("starts with demo steps when asked to use demo mode", () => {
       const store = new StoreBuilder().build();
 
-      store.dispatch(siteCreationInitiated({ createMode: "express" }));
-      expect(store.getState().siteCreation.createMode).toEqual("express");
+      store.dispatch(siteCreationInitiated({ createMode: "demo" }));
+      expect(store.getState().siteCreation.createMode).toEqual("demo");
       expect(store.getState().siteCreation.stepsHistory).toEqual([]);
     });
 
@@ -58,13 +58,13 @@ describe("Site creation: introduction steps (intro, nature, creation mode)", () 
       expectCurrentStep(store, "INTRODUCTION");
     });
 
-    it("goes to DEMO_INTRODUCTION step when express mode is selected", () => {
+    it("goes to DEMO_INTRODUCTION step when demo mode is selected", () => {
       const store = new StoreBuilder().withStepsHistory(["CREATE_MODE_SELECTION"]).build();
 
-      store.dispatch(createModeSelectionCompleted({ createMode: "express" }));
+      store.dispatch(createModeSelectionCompleted({ createMode: "demo" }));
 
       const newState = store.getState();
-      expect(newState.siteCreation.createMode).toEqual("express");
+      expect(newState.siteCreation.createMode).toEqual("demo");
       expect(newState.siteCreation.demo.currentStep).toEqual("DEMO_INTRODUCTION");
     });
   });

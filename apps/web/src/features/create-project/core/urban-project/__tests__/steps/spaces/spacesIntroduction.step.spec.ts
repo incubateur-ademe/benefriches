@@ -42,7 +42,7 @@ describe("Urban project creation - Steps - Spaces introduction", () => {
           long: 2.3,
           lat: 48.8,
         },
-        isExpressSite: false,
+        isDemoSite: false,
         surfaceArea: 10000,
         nature: "FRICHE",
         hasContaminatedSoils: false,

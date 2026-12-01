@@ -37,7 +37,7 @@ describe("projectImpacts ViewData selectors", () => {
       });
     });
 
-    it("returns displayImpactsAccuracyDisclaimer true for express project when setting is enabled", () => {
+    it("returns displayImpactsAccuracyDisclaimer true for demo project when setting is enabled", () => {
       const store = createStore(getTestAppDependencies(), {
         ...MOCK_STATES,
         projectImpacts: {

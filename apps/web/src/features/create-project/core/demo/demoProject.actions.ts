@@ -16,41 +16,41 @@ const makeDemoProjectCreationActionType = (actionName: string) => {
   return makeProjectCreationActionType(`demo/${actionName}`);
 };
 
-export const saveExpressProjectSchema = z.object({
+export const saveDemoProjectSchema = z.object({
   reconversionProjectId: z.string(),
   siteId: z.string(),
   template: reconversionProjectTemplateSchema,
 });
 
-type ExpressReconversionProjectPayload = z.infer<typeof saveExpressProjectSchema>;
-export type ExpressReconversionProjectResult = BaseReconversionProjectFeaturesView;
+type DemoReconversionProjectPayload = z.infer<typeof saveDemoProjectSchema>;
+export type DemoReconversionProjectResult = BaseReconversionProjectFeaturesView;
 
-export interface CreateExpressReconversionProjectGateway {
+export interface CreateDemoReconversionProjectGateway {
   get(params: {
     siteId: string;
     template: ReconversionProjectTemplate;
-  }): Promise<ExpressReconversionProjectResult>;
-  save(payload: ExpressReconversionProjectPayload): Promise<void>;
+  }): Promise<DemoReconversionProjectResult>;
+  save(payload: DemoReconversionProjectPayload): Promise<void>;
 }
 
 export const demoProjectSaved = createAppAsyncThunk(
   makeDemoProjectCreationActionType("projectSaved"),
   async (_, { getState, extra, dispatch }) => {
     const { projectCreation } = getState();
-    const expressProjectPayload = await saveExpressProjectSchema.parseAsync({
+    const demoProjectPayload = await saveDemoProjectSchema.parseAsync({
       reconversionProjectId: projectCreation.projectId,
       siteId: projectCreation.siteData?.id,
       template:
         projectCreation.demoProject.steps.DEMO_PROJECT_TEMPLATE_SELECTION?.payload?.projectTemplate,
     });
 
-    await extra.createExpressReconversionProjectService.save(expressProjectPayload);
-    void dispatch(eventTracked(projectCreated("express")));
+    await extra.createDemoReconversionProjectService.save(demoProjectPayload);
+    void dispatch(eventTracked(projectCreated("demo")));
   },
 );
 
 export const demoProjectCreated = createAppAsyncThunk<
-  ExpressReconversionProjectResult,
+  DemoReconversionProjectResult,
   UrbanProjectTemplate | RenewableEnergyTemplate
 >(
   makeDemoProjectCreationActionType("projectCreated"),
@@ -64,13 +64,13 @@ export const demoProjectCreated = createAppAsyncThunk<
       }),
     );
 
-    const expressProjectPayload = await saveExpressProjectSchema.parseAsync({
+    const demoProjectPayload = await saveDemoProjectSchema.parseAsync({
       reconversionProjectId: projectCreation.projectId,
       siteId: projectCreation.siteData?.id,
       template: projectTemplate,
     });
 
-    return extra.createExpressReconversionProjectService.get(expressProjectPayload);
+    return extra.createDemoReconversionProjectService.get(demoProjectPayload);
   },
 );
 

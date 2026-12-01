@@ -12,7 +12,7 @@ type Props = {
 };
 
 export type FormValues = {
-  createMode: "custom" | "express";
+  createMode: "custom" | "demo";
 };
 
 type Option = {
@@ -30,7 +30,7 @@ const options: Option[] = [
     imgSrc: "/img/pictograms/creation-mode/custom-creation.svg",
   },
   {
-    value: "express" as const,
+    value: "demo" as const,
     title: "J'ai pas ou peu de données ou ne sais pas encore ce que je veux faire.",
     description: "Bénéfriches réalisera une évaluation d’un projet d’aménagement “démo”.",
     imgSrc: "/img/icons/demo.svg",

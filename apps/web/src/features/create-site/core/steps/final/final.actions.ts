@@ -33,8 +33,8 @@ export const customSiteSaved = createAppAsyncThunk(
   },
 );
 
-export const expressSiteSaved = createAppAsyncThunk(
-  "siteCreation/expressSiteSaved",
+export const legacyDemoSiteSaved = createAppAsyncThunk(
+  "siteCreation/legacyDemoSiteSaved",
   async (_, { getState, extra, dispatch }) => {
     const { siteCreation, currentUser } = getState();
     const siteData = deriveSiteDataFromCustomSteps(
@@ -56,7 +56,7 @@ export const expressSiteSaved = createAppAsyncThunk(
       type: siteData.naturalAreaType,
     });
 
-    await extra.createSiteService.saveExpress(siteToCreate);
-    void dispatch(eventTracked(siteCreated("express")));
+    await extra.createSiteService.saveDemo(siteToCreate);
+    void dispatch(eventTracked(siteCreated("demo")));
   },
 );

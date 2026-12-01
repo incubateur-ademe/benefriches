@@ -13,7 +13,7 @@ const makeUseCaseSelectionProjectCreationActionType = (actionName: string) => {
 const createUseCaseSelectionAction = <TPayload = void>(actionName: string) =>
   createAction<TPayload>(makeUseCaseSelectionProjectCreationActionType(actionName));
 
-export const createModeCompleted = createUseCaseSelectionAction<"express" | "custom">(
+export const createModeCompleted = createUseCaseSelectionAction<"demo" | "custom">(
   "createModeCompleted",
 );
 

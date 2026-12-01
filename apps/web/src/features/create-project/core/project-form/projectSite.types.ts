@@ -38,7 +38,7 @@ export type ProjectSiteView = {
   id: string;
   name: string;
   nature: SiteNature;
-  isExpressSite: boolean;
+  isDemoSite: boolean;
   owner: Owner;
   tenant?: Tenant;
   hasContaminatedSoils?: boolean;

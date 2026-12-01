@@ -8,7 +8,7 @@ export const mockSiteData: Exclude<ProjectCreationState["siteData"], undefined> 
   id: uuid(),
   name: "Friche de blajan",
   address: relatedSiteData.address,
-  isExpressSite: false,
+  isDemoSite: false,
   surfaceArea: 10000,
   nature: "FRICHE" as const,
   hasContaminatedSoils: true,

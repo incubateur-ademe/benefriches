@@ -1,15 +1,15 @@
 import type {
-  ExpressReconversionProjectResult,
-  CreateExpressReconversionProjectGateway,
+  DemoReconversionProjectResult,
+  CreateDemoReconversionProjectGateway,
 } from "../../core/demo/demoProject.actions";
-import type { SaveExpressReconversionProjectPayload } from "./HttpCreateExpressReconversionProjectService";
+import type { SaveDemoReconversionProjectPayload } from "./HttpCreateDemoReconversionProjectService";
 
-export class InMemoryCreateExpressReconversionProjectService implements CreateExpressReconversionProjectGateway {
+export class InMemoryCreateDemoReconversionProjectService implements CreateDemoReconversionProjectGateway {
   private _shouldFail = false;
-  generatedProjects: ExpressReconversionProjectResult[] = [];
-  savedProjects: SaveExpressReconversionProjectPayload[] = [];
+  generatedProjects: DemoReconversionProjectResult[] = [];
+  savedProjects: SaveDemoReconversionProjectPayload[] = [];
 
-  constructor(generatedProjects: ExpressReconversionProjectResult[] = []) {
+  constructor(generatedProjects: DemoReconversionProjectResult[] = []) {
     this.generatedProjects = generatedProjects;
   }
 
@@ -26,7 +26,7 @@ export class InMemoryCreateExpressReconversionProjectService implements CreateEx
     return result;
   }
 
-  async save(newProject: SaveExpressReconversionProjectPayload) {
+  async save(newProject: SaveDemoReconversionProjectPayload) {
     if (this._shouldFail) throw new Error("Intended error");
 
     this.savedProjects.push(newProject);

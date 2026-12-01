@@ -14,7 +14,7 @@ type Props = {
   existingBuildingsUsesFloorSurfaceArea?: UrbanProjectFeatures["existingBuildingsUsesFloorSurfaceArea"];
   newBuildingsUsesFloorSurfaceArea?: UrbanProjectFeatures["newBuildingsUsesFloorSurfaceArea"];
   developerWillBeBuildingsConstructor?: UrbanProjectFeatures["developerWillBeBuildingsConstructor"];
-  isExpress: boolean;
+  isDemo: boolean;
   projectBuildingsFootprint: number;
   totalSurfaceArea: number;
   urbanProjectCategoryLabel: string;
@@ -26,7 +26,7 @@ const UrbanProjectBuildingsSection = ({
   existingBuildingsUsesFloorSurfaceArea,
   newBuildingsUsesFloorSurfaceArea,
   developerWillBeBuildingsConstructor,
-  isExpress,
+  isDemo,
   projectBuildingsFootprint,
   totalSurfaceArea,
   urbanProjectCategoryLabel,
@@ -50,7 +50,7 @@ const UrbanProjectBuildingsSection = ({
     <Section
       title="🏢 Bâtiments"
       tooltip={
-        isExpress
+        isDemo
           ? "Répartition représentative de l’aménagement des espaces pour ce type de projet urbain. L’occupation des sols conditionne la capacité d’infiltration des eaux, la capacité de stockage de carbone dans les sols, etc."
           : undefined
       }
@@ -62,7 +62,7 @@ const UrbanProjectBuildingsSection = ({
             label={<strong>Surface de plancher des bâtiments</strong>}
             value={formatSurfaceArea(totalBuildingsSurfaceArea)}
             valueTooltip={
-              isExpress
+              isDemo
                 ? `On considère que la surface de plancher des bâtiments est de ${formatPercentage(computePercentage(totalBuildingsSurfaceArea, totalSurfaceArea))} de la surface du site des lieux d’habitation et d’activité ; fonction du type de projet « ${urbanProjectCategoryLabel} ». Cette valeur est issue du retour d’expérience ADEME.`
                 : undefined
             }
@@ -79,7 +79,7 @@ const UrbanProjectBuildingsSection = ({
                 value={formatSurfaceArea(value)}
                 isDetails
                 valueTooltip={
-                  isExpress
+                  isDemo
                     ? `On considère que ${(() => {
                         switch (use) {
                           case "RESIDENTIAL":

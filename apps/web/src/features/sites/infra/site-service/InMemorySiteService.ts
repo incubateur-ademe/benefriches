@@ -7,7 +7,7 @@ export class InMemorySiteService implements SiteGateway {
     name: "Mocked site name",
     address: "155 bis Av. Pierre Brossolette, 92120 Montrouge",
     nature: "FRICHE",
-    isExpressSite: false,
+    isDemoSite: false,
     accidents: {
       accidentsDeaths: 0,
       minorInjuries: 0,

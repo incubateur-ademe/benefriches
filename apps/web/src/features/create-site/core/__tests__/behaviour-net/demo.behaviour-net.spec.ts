@@ -8,12 +8,12 @@ import {
 import { nextStepRequested, stepCompletionRequested } from "../../demo/demoFactory";
 import { demoSiteSaved } from "../../demo/demoSiteSaved.action";
 import { siteCreationInitiated } from "../../steps/introduction/introduction.actions";
-import { buildBehaviourNetStore, expressSiteId } from "./testHelpers";
+import { buildBehaviourNetStore, demoSiteId } from "./testHelpers";
 
-// "Express" creation is, in the running app, exclusively the demo/DEMO_* engine: the site-creation
-// wizard routes createMode "express" straight to the demo step content and stepper
-// (SiteCreationWizard.tsx), regardless of route param ("express" or "demo"). The legacy
-// createModeSelectionCompleted + expressSiteSaved pair (covered separately by
+// Demo creation is, in the running app, exclusively the demo/DEMO_* engine: the site-creation
+// wizard routes createMode "demo" straight to the demo step content and stepper
+// (SiteCreationWizard.tsx). The legacy
+// createModeSelectionCompleted + legacyDemoSiteSaved pair (covered separately by
 // core/steps/final/__tests__/saveSite.spec.ts) is exercised by unit tests but is not reachable
 // through the wizard's own UI, so this behaviour net covers the demo engine — the path a user
 // actually walks.
@@ -28,12 +28,12 @@ const ADDRESS: Address = {
   lat: 43.260859,
 };
 
-describe("Site creation behaviour net — express (demo)", () => {
+describe("Site creation behaviour net — demo", () => {
   it("walks a fully-answered demo wizard for a friche, asserting the current step and the exact submitted payload", async () => {
     const createSiteService = new InMemoryCreateSiteService();
     const { store } = buildBehaviourNetStore(createSiteService);
 
-    store.dispatch(siteCreationInitiated({ createMode: "express" }));
+    store.dispatch(siteCreationInitiated({ createMode: "demo" }));
 
     store.dispatch(nextStepRequested());
     expect(selectDemoCurrentStep(store.getState())).toEqual("DEMO_SITE_NATURE_SELECTION");
@@ -70,9 +70,9 @@ describe("Site creation behaviour net — express (demo)", () => {
     await store.dispatch(demoSiteSaved());
 
     expect(selectDemoUseCaseContentWizardViewData(store.getState()).saveState).toEqual("success");
-    expect(createSiteService._expressSites).toEqual([
+    expect(createSiteService._demoSites).toEqual([
       {
-        id: expressSiteId(store),
+        id: demoSiteId(store),
         nature: "FRICHE",
         address: ADDRESS,
         surfaceArea: 15000,

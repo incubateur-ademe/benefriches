@@ -8,13 +8,13 @@ import { InMemoryCreateSiteService } from "../../../../infrastructure/create-sit
 import { StoreBuilder, expectCurrentStep } from "../../../__tests__/creation-steps/testUtils";
 import { customFormActions } from "../../../custom/custom.actions";
 import {
-  expressFricheCreationData,
+  demoFricheCreationData,
   fricheWithExhaustiveData,
   fricheWithMinimalData,
   siteWithMinimalData,
 } from "../../../siteData.mock";
-import type { SiteCreationData, SiteExpressCreationData } from "../../../siteFoncier.types";
-import { customSiteSaved, expressSiteSaved } from "../final.actions";
+import type { SiteCreationData, SiteDemoCreationData } from "../../../siteFoncier.types";
+import { customSiteSaved, legacyDemoSiteSaved } from "../final.actions";
 import { selectSiteCreationResultViewData } from "../final.selectors";
 
 const BLAJAN_ADDRESS: Address = {
@@ -156,14 +156,14 @@ describe("Save created site", () => {
     });
   });
 
-  describe("express creation", () => {
+  describe("demo creation", () => {
     it("should be in error state when site data in store is not valid (missing site nature)", async () => {
       const store = new StoreBuilder()
-        .withCreationData({ ...expressFricheCreationData, nature: undefined })
+        .withCreationData({ ...demoFricheCreationData, nature: undefined })
         .withCurrentUser(buildUser())
         .build();
 
-      await store.dispatch(expressSiteSaved());
+      await store.dispatch(legacyDemoSiteSaved());
 
       expect(store.getState().siteCreation.saveLoadingState).toEqual("error");
       expectCurrentStep(store, "CREATION_RESULT");
@@ -171,10 +171,10 @@ describe("Save created site", () => {
 
     it("should be in error state when no user id in store", async () => {
       const store = new StoreBuilder()
-        .withCreationData({ ...expressFricheCreationData, surfaceArea: undefined })
+        .withCreationData({ ...demoFricheCreationData, surfaceArea: undefined })
         .build();
 
-      await store.dispatch(expressSiteSaved());
+      await store.dispatch(legacyDemoSiteSaved());
 
       expect(store.getState().siteCreation.saveLoadingState).toEqual("error");
       expectCurrentStep(store, "CREATION_RESULT");
@@ -185,12 +185,12 @@ describe("Save created site", () => {
       failingCreateService.shouldFailOnCall();
 
       const store = new StoreBuilder()
-        .withCreationData(expressFricheCreationData)
+        .withCreationData(demoFricheCreationData)
         .withCurrentUser(buildUser())
         .withAppDependencies({ createSiteService: failingCreateService })
         .build();
 
-      await store.dispatch(expressSiteSaved());
+      await store.dispatch(legacyDemoSiteSaved());
 
       expect(store.getState().siteCreation.saveLoadingState).toEqual("error");
       expectCurrentStep(store, "CREATION_RESULT");
@@ -230,7 +230,7 @@ describe("Save created site", () => {
           naturalAreaType: "FOREST",
         },
       },
-    ] satisfies { siteData: SiteExpressCreationData; dataType: string }[])(
+    ] satisfies { siteData: SiteDemoCreationData; dataType: string }[])(
       "should be in success state after saving $dataType",
       async ({ siteData }) => {
         const createSiteService = new InMemoryCreateSiteService();
@@ -240,11 +240,11 @@ describe("Save created site", () => {
           .withAppDependencies({ createSiteService })
           .build();
 
-        await store.dispatch(expressSiteSaved());
+        await store.dispatch(legacyDemoSiteSaved());
 
         expectCurrentStep(store, "CREATION_RESULT");
         expect(store.getState().siteCreation.saveLoadingState).toEqual("success");
-        expect(createSiteService._expressSites).toEqual([
+        expect(createSiteService._demoSites).toEqual([
           {
             id: siteData.id,
             nature: siteData.nature,

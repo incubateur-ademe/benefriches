@@ -22,8 +22,8 @@ import CreateModeSelectionForm from "./create-mode-selection";
 import CustomSiteCascadingUpdateDialog from "./custom/CustomSiteCascadingUpdateDialog";
 import SiteCreationCustomStepContent from "./custom/StepContent";
 import SiteCreationCustomStepper from "./custom/Stepper";
-import SiteCreationExpressStepContent from "./demo";
-import SiteCreationExpressStepper from "./demo/Stepper";
+import SiteCreationDemoStepContent from "./demo";
+import SiteCreationDemoStepper from "./demo/Stepper";
 import UseMutabilityForm from "./friche/use-mutability";
 import SiteImpactsIntroduction from "./impacts-introduction";
 import SiteCreationIntroduction from "./introduction";
@@ -70,17 +70,17 @@ export function useSiteCreationWizardLayout({
   isFriche,
 }: UseSiteCreationWizardLayoutProps) {
   return useMemo(() => {
-    if (createMode === "express") {
+    if (createMode === "demo") {
       return {
         htmlTitle: HTML_MAIN_TITLE,
         sidebarChildren: (
           <DemoSiteFormProvider mode="create">
-            <SiteCreationExpressStepper />
+            <SiteCreationDemoStepper />
           </DemoSiteFormProvider>
         ),
         mainChildren: (
           <DemoSiteFormProvider mode="create">
-            <SiteCreationExpressStepContent />
+            <SiteCreationDemoStepContent />
           </DemoSiteFormProvider>
         ),
       };
@@ -178,7 +178,7 @@ function SiteCreationWizard() {
   useEffect(() => {
     void dispatch(
       siteCreationInitiated({
-        createMode: route.params.creationMode === "demo" ? "express" : route.params.creationMode,
+        createMode: route.params.creationMode,
         evaluationMode: route.params.evaluationMode,
       }),
     );
@@ -194,7 +194,7 @@ function SiteCreationWizard() {
     <>
       <HtmlTitle>{htmlTitle}</HtmlTitle>
       <SidebarLayout
-        title={createMode === "express" ? "Évaluation démo" : "Renseignement du site"}
+        title={createMode === "demo" ? "Évaluation démo" : "Renseignement du site"}
         currentUserEmail={currentUserEmail}
         mainChildren={mainChildren}
         sidebarChildren={sidebarChildren}

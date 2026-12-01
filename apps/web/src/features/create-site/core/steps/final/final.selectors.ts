@@ -11,8 +11,8 @@ type SiteCreationResultViewData = {
   loadingState: "idle" | "loading" | "success" | "error";
 };
 
-// Express Result ViewData
-type ExpressResultViewData = {
+// Demo Result ViewData
+type DemoResultViewData = {
   siteId: string;
   saveLoadingState: "idle" | "loading" | "success" | "error";
 };
@@ -21,7 +21,7 @@ type ExpressResultViewData = {
  * Only `selectSiteCreationResultViewData` is exposed through the flow-agnostic factory: it's the
  * only leaf here consumed by the shared `customStepToComponent` map (CREATION_RESULT). Its
  * `selectSelf` now goes through `lens` instead of reading `state.siteCreation` directly.
- * `selectExpressResultViewData` stays creation-only (the express flow has no update-flow
+ * `selectDemoResultViewData` stays creation-only (the demo flow has no update-flow
  * equivalent) and is kept as a plain export off the creation lens.
  */
 export const createFinalSelectors = (
@@ -47,9 +47,9 @@ export const { selectSiteCreationResultViewData } = createFinalSelectors(
   siteCreationRootSelectors,
 );
 
-export const selectExpressResultViewData = createSelector(
+export const selectDemoResultViewData = createSelector(
   siteCreationLens.selectSiteForm,
-  (siteCreation): ExpressResultViewData => ({
+  (siteCreation): DemoResultViewData => ({
     siteId: siteCreation.initialSiteData.id,
     saveLoadingState: siteCreation.saveLoadingState,
   }),

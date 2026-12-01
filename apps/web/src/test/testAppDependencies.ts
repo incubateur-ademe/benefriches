@@ -2,7 +2,7 @@ import type { AppDependencies } from "@/app/store/store";
 import { InMemoryAdminService } from "@/features/admin/infrastructure/admin-service/InMemoryAdminService";
 import { InMemoryAnalytics } from "@/features/analytics/infrastructure/InMemoryAnalytics";
 import { InMemoryAppSettings } from "@/features/app-settings/infrastructure/InMemoryAppSettings";
-import { InMemoryCreateExpressReconversionProjectService } from "@/features/create-project/infrastructure/create-express-project-service/InMemoryCreateExpressReconversionProjectService";
+import { InMemoryCreateDemoReconversionProjectService } from "@/features/create-project/infrastructure/create-demo-project-service/InMemoryCreateDemoReconversionProjectService";
 import {
   ExpectedPhotovoltaicPerformanceMock,
   MOCK_RESULT,
@@ -76,7 +76,7 @@ export const getTestAppDependencies = (
     createUserService: new InMemoryCreateUserService(),
     createUserFeatureAlertService: new InMemoryCreateFeatureAlertService(),
     siteService: new InMemorySiteService(),
-    createExpressReconversionProjectService: new InMemoryCreateExpressReconversionProjectService(),
+    createDemoReconversionProjectService: new InMemoryCreateDemoReconversionProjectService(),
     projectFeaturesService: new MockProjectFeaturesService(),
     quickUrbanProjectImpactsService: new MockQuickUrbanProjectImpactsService(),
     urbanSprawlImpactsComparisonService: new MockUrbanSprawlImpactsComparisonService(),

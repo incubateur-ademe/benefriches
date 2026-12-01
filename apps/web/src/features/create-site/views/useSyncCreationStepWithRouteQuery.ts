@@ -26,7 +26,7 @@ export const useSyncCreationStepWithRouteQuery = () => {
       .createSite({
         ...currentRouteParamsRef.current,
         etape:
-          createMode === "express"
+          createMode === "demo"
             ? getRouteFromDemoCreationStep(currentDemoStep)
             : getRouteFromCreationStep(currentStep),
       })

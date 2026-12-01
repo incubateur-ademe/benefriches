@@ -47,7 +47,7 @@ describe("UrbanProjectReinstatementExpensesHandler", () => {
           BUILDINGS: 2000,
           IMPERMEABLE_SOILS: 1000,
         },
-        isExpressSite: false,
+        isDemoSite: false,
         owner: { name: "Test Owner", structureType: "company" },
         address: {
           city: "Test City",
@@ -88,7 +88,7 @@ describe("UrbanProjectReinstatementExpensesHandler", () => {
             nature: "FRICHE",
             surfaceArea: 10000,
             soilsDistribution: {},
-            isExpressSite: false,
+            isDemoSite: false,
             owner: { name: "Test Owner", structureType: "company" },
             address: {
               city: "Test City",

@@ -12,7 +12,7 @@ import type { AnswersByStep, DemoAnswerStepId, DemoSiteCreationStep } from "./de
 import type { DemoStepHandlerContext } from "./stepHandlerRegistry";
 import { answerStepHandlers, demoStepHandlerRegistry } from "./stepHandlerRegistry";
 
-// Demo has exactly one consumer (create — express sites are never edited), so this is typed
+// Demo has exactly one consumer (create — demo sites are never edited), so this is typed
 // directly against the concrete SiteCreationState rather than generic over a host-state param,
 // unlike renewableEnergyForm.reducer.ts which serves both creation and update.
 type DemoWizardFormDefinition = Pick<

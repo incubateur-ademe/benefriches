@@ -59,7 +59,7 @@ const DevelopmentPlanFeatures = ({
               />
             ) : null}
             <SoilsDistribution
-              isExpressProject={isDemo}
+              isDemoProject={isDemo}
               projectType="PHOTOVOLTAIC_POWER_PLANT"
               soilsDistribution={soilsDistribution}
             />
@@ -307,7 +307,7 @@ const DevelopmentPlanFeatures = ({
 
             <div className="mt-4">
               <SoilsDistribution
-                isExpressProject={isDemo}
+                isDemoProject={isDemo}
                 projectType="URBAN_PROJECT"
                 soilsDistribution={soilsDistribution}
               />
@@ -320,7 +320,7 @@ const DevelopmentPlanFeatures = ({
               existingBuildingsUsesFloorSurfaceArea={existingBuildingsUsesFloorSurfaceArea}
               newBuildingsUsesFloorSurfaceArea={newBuildingsUsesFloorSurfaceArea}
               developerWillBeBuildingsConstructor={developerWillBeBuildingsConstructor}
-              isExpress={isDemo}
+              isDemo={isDemo}
               projectBuildingsFootprint={projectBuildingsFootprint}
               totalSurfaceArea={totalSurfaceArea}
               buildingsFloorAreaDistribution={buildingsFloorAreaDistribution}

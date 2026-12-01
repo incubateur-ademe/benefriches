@@ -19,7 +19,7 @@ const makeSiteData = (
   name: "Test Site",
   surfaceArea: 10000,
   nature: (overrides.nature ?? "FRICHE") as "FRICHE",
-  isExpressSite: false as const,
+  isDemoSite: false as const,
   owner: { name: "Owner", structureType: "company" as const },
   soilsDistribution: overrides.soilsDistribution ?? { BUILDINGS: 2000, IMPERMEABLE_SOILS: 8000 },
   hasContaminatedSoils: overrides.hasContaminatedSoils ?? false,

@@ -6,7 +6,7 @@ import ArchiveProjectDialog from "@/features/archive-project/views/ArchiveProjec
 import classNames from "@/shared/views/clsx";
 import useDuplicateProject from "@/shared/views/project/useDuplicateProject";
 
-import ExpressProjectTooltipBadge from "../project-badge/ExpressProjectBadge";
+import DemoProjectTooltipBadge from "../project-badge/DemoProjectBadge";
 import ProjectTileMenu from "./ProjectTileMenu";
 import { getProjectTypePictogram } from "./projectTypePictogram";
 import { TILE_SHELL_CLASSES } from "./tileShell";
@@ -58,7 +58,7 @@ function ProjectTile({
           className="w-20 h-20"
         />
         <h4 className="m-0 text-base font-bold line-clamp-2 break-words">{projectName}</h4>
-        {isDemoProject && <ExpressProjectTooltipBadge className="shrink-1" />}
+        {isDemoProject && <DemoProjectTooltipBadge className="shrink-1" />}
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 whitespace-nowrap">
         <Button

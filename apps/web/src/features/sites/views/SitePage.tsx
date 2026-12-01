@@ -76,7 +76,7 @@ function SitePage({
             siteId={siteView.features.id}
             siteName={siteView.features.name}
             siteNature={siteView.features.nature}
-            isExpressSite={siteView.features.isExpressSite}
+            isDemoSite={siteView.features.isDemoSite}
             isEditable={siteView.isEditable}
             notEditableReason={siteView.notEditableReason}
             onSuccessArchiveSite={onSuccessArchiveSite}

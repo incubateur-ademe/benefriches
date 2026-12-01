@@ -23,7 +23,7 @@ export type UseCaseSelectionStep =
 export type UseCaseSelectionState = {
   stepsSequence: UseCaseSelectionStep[];
   currentStep: UseCaseSelectionStep;
-  creationMode?: "express" | "custom";
+  creationMode?: "demo" | "custom";
   projectDevelopmentPlan?: {
     category: DevelopmentPlanCategory;
     type?: DevelopmentPlanType;
@@ -109,7 +109,7 @@ export const useCaseSelectionProjectCreationReducer = createReducer(
     builder.addCase(createModeCompleted, (state, action) => {
       state.useCaseSelection.creationMode = action.payload;
 
-      if (state.useCaseSelection.creationMode === "express") {
+      if (state.useCaseSelection.creationMode === "demo") {
         state.currentProjectFlow = "DEMO";
       }
 

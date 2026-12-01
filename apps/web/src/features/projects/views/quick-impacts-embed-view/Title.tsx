@@ -1,7 +1,7 @@
 import classNames from "@/shared/views/clsx";
 import { getScenarioPictoUrl } from "@/shared/views/components/ProjectTile/scenarioType";
 
-import ExpressProjectTooltipBadge from "../shared/project-badge/ExpressProjectBadge";
+import DemoProjectTooltipBadge from "../shared/project-badge/DemoProjectBadge";
 
 type Props = {
   siteCity: string;
@@ -35,7 +35,7 @@ export default function QuickImpactsEmbedViewTitle({ siteCity }: Props) {
       />
       <div className="col-start-2 sm:inline-flex items-center">
         <h2 className="my-0 text-2xl">Projet de centralité urbaine</h2>
-        <ExpressProjectTooltipBadge />
+        <DemoProjectTooltipBadge />
       </div>
       <div className="row-start-2 col-start-1 sm:col-start-2 col-span-3 sm:col-span-1">
         <span className="fr-icon-map-pin-2-line fr-icon--sm fr-mr-1w" aria-hidden="true"></span>

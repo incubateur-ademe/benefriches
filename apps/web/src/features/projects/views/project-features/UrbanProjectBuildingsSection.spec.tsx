@@ -11,7 +11,7 @@ describe("UrbanProjectBuildingsSection", () => {
           OFFICES: 500,
         }}
         projectBuildingsFootprint={2000}
-        isExpress={false}
+        isDemo={false}
         totalSurfaceArea={5000}
         urbanProjectCategoryLabel="Recyclage"
         buildingsFootprintToReuse={1200}
@@ -44,7 +44,7 @@ describe("UrbanProjectBuildingsSection", () => {
       <UrbanProjectBuildingsSection
         buildingsFloorAreaDistribution={{}}
         projectBuildingsFootprint={0}
-        isExpress={false}
+        isDemo={false}
         totalSurfaceArea={5000}
         urbanProjectCategoryLabel="Recyclage"
         buildingsFootprintToReuse={800}

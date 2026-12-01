@@ -35,7 +35,7 @@ const BASE_SITE_DATA: UpdateProjectView["siteData"] = {
   id: "site-1",
   name: "Friche test",
   nature: "FRICHE",
-  isExpressSite: false,
+  isDemoSite: false,
   owner: { structureType: "company", name: "Owner" },
   hasContaminatedSoils: false,
   soilsDistribution: { IMPERMEABLE_SOILS: 5000 },

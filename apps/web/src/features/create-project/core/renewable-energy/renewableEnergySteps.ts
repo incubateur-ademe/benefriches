@@ -98,31 +98,31 @@ const renewableEnergyCreationSteps = z.enum([
   ...ANSWER_STEPS,
 ]);
 
-// Express steps stay separate (not part of step handler flow)
-const renewableEnergyExpressCreationStep = z.enum(["RENEWABLE_ENERGY_EXPRESS_FINAL_SUMMARY"]);
+// Demo steps stay separate (not part of step handler flow)
+const renewableEnergyDemoCreationStep = z.enum(["RENEWABLE_ENERGY_DEMO_FINAL_SUMMARY"]);
 
-type RenewableEnergyExpressCreationStep = z.infer<typeof renewableEnergyExpressCreationStep>;
+type RenewableEnergyDemoCreationStep = z.infer<typeof renewableEnergyDemoCreationStep>;
 
-const isRenewableEnergyExpressCreationStep = (
+const isRenewableEnergyDemoCreationStep = (
   step: string,
-): step is RenewableEnergyExpressCreationStep => {
-  return renewableEnergyExpressCreationStep.safeParse(step).success;
+): step is RenewableEnergyDemoCreationStep => {
+  return renewableEnergyDemoCreationStep.safeParse(step).success;
 };
 
 // Pre-custom steps (handled by parent createProject.reducer)
 export type PreCustomStep =
   | "RENEWABLE_ENERGY_CREATE_MODE_SELECTION"
   | "RENEWABLE_ENERGY_TYPES"
-  | RenewableEnergyExpressCreationStep;
+  | RenewableEnergyDemoCreationStep;
 
 export type AllRenewableEnergyStep = PreCustomStep | RenewableEnergyCreationStep;
 
-// Checks if a step belongs to the renewable energy flow (including pre-custom and express steps)
+// Checks if a step belongs to the renewable energy flow (including pre-custom and demo steps)
 export const isRenewableEnergyCreationStep = (step: string): step is AllRenewableEnergyStep => {
   return (
     step === "RENEWABLE_ENERGY_CREATE_MODE_SELECTION" ||
     step === "RENEWABLE_ENERGY_TYPES" ||
     renewableEnergyCreationSteps.safeParse(step).success ||
-    isRenewableEnergyExpressCreationStep(step)
+    isRenewableEnergyDemoCreationStep(step)
   );
 };

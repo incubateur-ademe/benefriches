@@ -10,7 +10,7 @@ import { selectSiteNatureViewData } from "./steps/site-nature/siteNature.selecto
 import { selectSiteSurfaceAreaFormViewData } from "./steps/surface-area/surfaceArea.selectors";
 
 /**
- * The demo (express) flow's selector bundle. See `core/custom/customForm.selectors.ts` for the
+ * The demo flow's selector bundle. See `core/custom/customForm.selectors.ts` for the
  * same deviation note on leaf ViewData selectors staying singleton-bound for now.
  */
 export const createDemoFormSelectors = (lens: SiteFormLens) => {

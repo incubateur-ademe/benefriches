@@ -35,11 +35,7 @@ import {
 
 export type UrbanProjectUpdateStep = Exclude<
   UrbanProjectCreationStep,
-  | "URBAN_PROJECT_CREATION_RESULT"
-  | "URBAN_PROJECT_EXPRESS_CREATION_RESULT"
-  | "URBAN_PROJECT_EXPRESS_SUMMARY"
-  | "URBAN_PROJECT_CREATE_MODE_SELECTION"
-  | "URBAN_PROJECT_EXPRESS_TEMPLATE_SELECTION"
+  "URBAN_PROJECT_CREATION_RESULT" | "URBAN_PROJECT_CREATE_MODE_SELECTION"
 >;
 
 type ProjectUpdateState = {
@@ -53,7 +49,7 @@ type ProjectUpdateState = {
     loadingState: "idle" | "success" | "error" | "loading";
     updatedAt?: string;
     projectName?: string;
-    isExpress?: boolean;
+    isDemo?: boolean;
     projectType?: DevelopmentPlanType;
     projectPhase?: ProjectPhase;
   };
@@ -127,7 +123,7 @@ const projectUpdateReducer = createReducer(getInitialState(), (builder) => {
         loadingState: "success",
         updatedAt: action.payload.projectData.updatedAt,
         projectName: action.payload.projectData.name,
-        isExpress: action.payload.projectData.creationMode === "demo",
+        isDemo: action.payload.projectData.creationMode === "demo",
         projectType: action.payload.projectData.developmentPlan.type,
         projectPhase: action.payload.projectData.projectPhase as ProjectPhase,
       };

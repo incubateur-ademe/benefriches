@@ -24,7 +24,7 @@ export default function EvaluatedProjectsList({
               projectId={project.id}
               projectName={project.name}
               projectType={project.type}
-              isDemoProject={project.express}
+              isDemoProject={project.isDemo}
               from="site"
               onArchiveSuccess={() => {
                 onRemoveProjectFromList(project.id);

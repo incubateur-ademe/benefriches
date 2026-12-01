@@ -28,14 +28,14 @@ const ECOQUARTIER = {
   id: "project-1",
   name: "Écoquartier",
   type: "URBAN_PROJECT",
-  express: false,
+  isDemo: false,
 } as const;
 
 const DEMO_SOLAR_PLANT = {
   id: "project-2",
   name: "Centrale photovoltaïque",
   type: "PHOTOVOLTAIC_POWER_PLANT",
-  express: true,
+  isDemo: true,
 } as const;
 
 describe("Site page, evaluated projects", () => {

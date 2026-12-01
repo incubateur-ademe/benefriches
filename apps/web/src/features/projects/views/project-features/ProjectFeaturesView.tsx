@@ -116,7 +116,7 @@ export default function ProjectFeaturesView({ projectData }: Props) {
           buildingsResaleSellingPrice={projectData.buildingsResaleSellingPrice}
           financialAssistanceRevenues={projectData.financialAssistanceRevenues}
           reinstatementCosts={projectData.reinstatementCosts}
-          isExpress={projectData.isDemo}
+          isDemo={projectData.isDemo}
           buildingsFloorArea={
             projectData.developmentPlan.type === "URBAN_PROJECT"
               ? projectData.developmentPlan.buildingsFloorAreaDistribution

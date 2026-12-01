@@ -3,7 +3,7 @@ import { HttpAdminService } from "@/features/admin/infrastructure/admin-service/
 import { MatomoAnalytics } from "@/features/analytics/infrastructure/MatomoAnalytics";
 import { NoopAnalytics } from "@/features/analytics/infrastructure/NoopAnalytics";
 import { LocalStorageAppSettings } from "@/features/app-settings/infrastructure/LocalStorageAppSettings";
-import HttpCreateExpressReconversionProjectService from "@/features/create-project/infrastructure/create-express-project-service/HttpCreateExpressReconversionProjectService";
+import HttpCreateDemoReconversionProjectService from "@/features/create-project/infrastructure/create-demo-project-service/HttpCreateDemoReconversionProjectService";
 import { ExpectedPhotovoltaicPerformanceApi } from "@/features/create-project/infrastructure/photovoltaic-performance-service/photovoltaicPerformanceApi";
 import { HttpSaveReconversionProjectService } from "@/features/create-project/infrastructure/save-project-service/HttpSaveReconversionProjectService";
 import { HttpSitesService } from "@/features/create-project/infrastructure/sites-service/HttpSiteService";
@@ -38,7 +38,7 @@ export const appDependencies: AppDependencies = {
   getSiteByIdService: new HttpSitesService(),
   siteEvaluationService: new HttpSiteEvaluationApi(),
   saveReconversionProjectService: new HttpSaveReconversionProjectService(),
-  createExpressReconversionProjectService: new HttpCreateExpressReconversionProjectService(),
+  createDemoReconversionProjectService: new HttpCreateDemoReconversionProjectService(),
   reconversionProjectImpacts: new HttpReconversionProjectImpactsApi(),
   photovoltaicPerformanceService: new ExpectedPhotovoltaicPerformanceApi(),
   municipalityDataService: new MunicipalityDataService(),

@@ -8,7 +8,7 @@ import type { StepHandlerParams } from "../stepHandler.type";
 // Declared as a method (not a property holding an arrow type) so its parameters stay bivariant
 // under `strictFunctionTypes`, exactly like `AnswerStepHandler.getNextStepId`: each handler
 // narrows the second parameter to its own answers type, which a registry-wide union cannot
-// express contravariantly.
+// represent contravariantly.
 type SequenceStepHandler<StepId, TContext, TAnswers> = {
   getNextStepId?(
     params: StepHandlerParams<TContext, TAnswers>,

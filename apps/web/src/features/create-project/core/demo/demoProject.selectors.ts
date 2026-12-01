@@ -5,7 +5,7 @@ import { selectShouldGoThroughOnboarding } from "@/features/projects/application
 
 import type { ProjectCreationState } from "../createProject.reducer";
 import { selectSiteData } from "../createProject.selectors";
-import type { ExpressReconversionProjectResult } from "./demoProject.actions";
+import type { DemoReconversionProjectResult } from "./demoProject.actions";
 import { DEMO_INITIAL_STATE } from "./demoProject.reducer";
 import {
   DEMO_STEP_GROUP_IDS,
@@ -18,7 +18,7 @@ const selectSelf = (state: RootState) => state.projectCreation;
 
 type DemoProjectSummaryViewData = {
   loadingState: "idle" | "loading" | "success" | "error";
-  data: ExpressReconversionProjectResult | undefined;
+  data: DemoReconversionProjectResult | undefined;
   siteName: string;
 };
 

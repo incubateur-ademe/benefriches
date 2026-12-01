@@ -14,7 +14,7 @@ const createMockSiteView = (overrides: Partial<SiteView> = {}): SiteView => ({
     name: "Test Site",
     address: "1 rue de Test, 75001 Paris",
     nature: "FRICHE",
-    isExpressSite: false,
+    isDemoSite: false,
     accidents: {},
     expenses: [],
     incomes: [],

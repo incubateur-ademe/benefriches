@@ -6,7 +6,7 @@ import type { AnalyticsGateway } from "@/features/analytics/core/gateways/Analyt
 import type { AppSettingsGateway } from "@/features/app-settings/core/AppSettingsGateway";
 import type { GetSitesByIdGateway } from "@/features/create-project/core/actions/reconversionProjectCreationInitiated.action";
 import type { SaveReconversionProjectGateway } from "@/features/create-project/core/actions/saveReconversionProject.action";
-import type { CreateExpressReconversionProjectGateway } from "@/features/create-project/core/demo/demoProject.actions";
+import type { CreateDemoReconversionProjectGateway } from "@/features/create-project/core/demo/demoProject.actions";
 import type { PhotovoltaicPerformanceGateway } from "@/features/create-project/core/renewable-energy/renewableEnergy.actions";
 import type { CreateSiteGateway } from "@/features/create-site/core/createSiteGateway";
 import type { LifecycleEmailsGateway } from "@/features/lifecycle-emails/core/LifecycleEmailsGateway";
@@ -37,7 +37,7 @@ export type AppDependencies = {
   soilsCarbonStorageService: SoilsCarbonStorageGateway;
   createSiteService: CreateSiteGateway;
   saveReconversionProjectService: SaveReconversionProjectGateway;
-  createExpressReconversionProjectService: CreateExpressReconversionProjectGateway;
+  createDemoReconversionProjectService: CreateDemoReconversionProjectGateway;
   siteEvaluationService: SiteEvaluationGateway;
   getSiteByIdService: GetSitesByIdGateway;
   photovoltaicPerformanceService: PhotovoltaicPerformanceGateway;

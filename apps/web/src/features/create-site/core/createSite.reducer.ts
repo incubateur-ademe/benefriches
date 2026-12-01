@@ -113,7 +113,7 @@ export type SiteCreationState = {
   initialSiteData: SiteCreationData;
   isFriche?: boolean;
   nature?: SiteNature;
-  createMode?: "express" | "custom";
+  createMode?: "demo" | "custom";
   useMutability?: boolean;
   skipUseMutability: boolean;
   saveLoadingState: "idle" | "loading" | "success" | "error";
@@ -134,7 +134,7 @@ export const getInitialState = (props?: {
   const initialStep: SiteCreationStep =
     props?.createMode === "custom" ? "INTRODUCTION" : "CREATE_MODE_SELECTION";
   return {
-    stepsHistory: props?.createMode === "express" ? [] : [initialStep],
+    stepsHistory: props?.createMode === "demo" ? [] : [initialStep],
     saveLoadingState: "idle",
     createMode: props?.createMode,
     skipUseMutability: props?.skipUseMutability ? props?.skipUseMutability : false,

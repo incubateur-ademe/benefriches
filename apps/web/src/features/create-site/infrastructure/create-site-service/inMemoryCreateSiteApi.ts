@@ -4,7 +4,7 @@ import type { CreateSiteGateway, CustomSitePayload } from "../../core/createSite
 
 export class InMemoryCreateSiteService implements CreateSiteGateway {
   _customSites: CustomSitePayload[] = [];
-  _expressSites: CreateDemoSiteDto[] = [];
+  _demoSites: CreateDemoSiteDto[] = [];
   private shouldFail = false;
 
   shouldFailOnCall() {
@@ -16,8 +16,8 @@ export class InMemoryCreateSiteService implements CreateSiteGateway {
     await Promise.resolve(this._customSites.push(newSite));
   }
 
-  async saveExpress(newSite: CreateDemoSiteDto) {
+  async saveDemo(newSite: CreateDemoSiteDto) {
     if (this.shouldFail) throw new Error("InMemoryCreateSiteService intended test failure");
-    await Promise.resolve(this._expressSites.push(newSite));
+    await Promise.resolve(this._demoSites.push(newSite));
   }
 }

@@ -14,7 +14,7 @@ function ProjectCreationStepper() {
     <FormStepperWrapper>
       <UseCaseSelectionStepperSteps />
 
-      {creationMode === "express" && <DemoProjectCreationStepperSteps />}
+      {creationMode === "demo" && <DemoProjectCreationStepperSteps />}
       {creationMode === "custom" && developmentPlanType === "URBAN_PROJECT" && (
         <UrbanProjectCreationStepperSteps />
       )}

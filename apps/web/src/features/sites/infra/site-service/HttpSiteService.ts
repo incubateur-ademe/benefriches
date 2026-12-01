@@ -19,7 +19,7 @@ const mapApiSiteFeaturesResponseToFeaturesView = (
 ): SiteFeatures => {
   const baseSiteFeatures = {
     id: apiResponse.id,
-    isExpressSite: apiResponse.isDemoSite,
+    isDemoSite: apiResponse.isDemoSite,
     address: apiResponse.address.value,
     ownerName: apiResponse.owner.name || "",
     tenantName: apiResponse.tenant?.name || "",
@@ -129,7 +129,7 @@ export class HttpSiteService implements SiteGateway {
       reconversionProjects: siteViewParsingResult.data.reconversionProjects.map(
         ({ demo, ...project }) => ({
           ...project,
-          express: demo,
+          isDemo: demo,
         }),
       ),
       compatibilityEvaluation: siteViewParsingResult.data.compatibilityEvaluation,

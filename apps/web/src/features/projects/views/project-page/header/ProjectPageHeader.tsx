@@ -13,7 +13,7 @@ import { MENU_ITEMS_CLASSES } from "@/shared/views/components/Menu/classes";
 import { getScenarioPictoUrl } from "@/shared/views/components/ProjectTile/scenarioType";
 import { useIsSmallScreen } from "@/shared/views/hooks/useIsSmallScreen";
 
-import ExpressProjectTooltipBadge from "../../shared/project-badge/ExpressProjectBadge";
+import DemoProjectTooltipBadge from "../../shared/project-badge/DemoProjectBadge";
 import ExportImpactsModal from "../export-impacts-modal/ExportModal";
 import { exportImpactsModal } from "../export-impacts-modal/createExportModal";
 
@@ -22,7 +22,7 @@ export type HeaderProps = {
   siteFeaturesHref: string;
   siteName: string;
   projectType?: ProjectDevelopmentPlanType;
-  isExpressProject: boolean;
+  isDemoProject: boolean;
   size?: "small" | "medium";
   className?: ClassValue;
   onDuplicateProject: () => void;
@@ -41,7 +41,7 @@ const ProjectPageHeader = ({
   siteName,
   siteFeaturesHref,
   projectType,
-  isExpressProject,
+  isDemoProject,
   size: propsSize,
   className,
   updateProjectLinkProps,
@@ -59,7 +59,7 @@ const ProjectPageHeader = ({
   const isSmallSize = size === "small";
 
   const hasUpdateFeature =
-    !isExpressProject &&
+    !isDemoProject &&
     (projectType === "URBAN_PROJECT" || projectType === "PHOTOVOLTAIC_POWER_PLANT");
 
   return (
@@ -91,7 +91,7 @@ const ProjectPageHeader = ({
 
       <div className="col-start-2 sm:inline-flex items-center">
         <h2 className={classNames("my-0", isSmallSize && "text-2xl")}>{projectName}</h2>
-        {isExpressProject && !isSmallScreen && <ExpressProjectTooltipBadge />}
+        {isDemoProject && !isSmallScreen && <DemoProjectTooltipBadge />}
       </div>
       <div
         className={classNames(

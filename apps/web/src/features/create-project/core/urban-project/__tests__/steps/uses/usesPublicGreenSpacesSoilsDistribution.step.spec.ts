@@ -100,7 +100,7 @@ describe("Urban project creation - Steps - public green spaces soils distributio
           long: 2.3,
           lat: 48.8,
         },
-        isExpressSite: false,
+        isDemoSite: false,
         surfaceArea: 10000,
         nature: "FRICHE",
         hasContaminatedSoils: false,
