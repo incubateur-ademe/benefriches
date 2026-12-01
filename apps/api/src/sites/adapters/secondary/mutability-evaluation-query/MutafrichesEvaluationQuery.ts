@@ -8,7 +8,7 @@ import { MutabilityUsage } from "shared";
 import {
   MutabilityEvaluationQuery,
   MutabilityEvaluationResult,
-} from "src/site-evaluations/core/gateways/MutabilityEvaluationQuery";
+} from "src/sites/core/gateways/MutabilityEvaluationQuery";
 
 type MutafrichesEvaluationResultResponse = {
   id: string;
