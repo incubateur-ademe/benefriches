@@ -34,7 +34,7 @@ function ProjectTile({
   from,
   onArchiveSuccess,
 }: Props) {
-  const { onDuplicateProject } = useDuplicateProject(projectId, from);
+  const { onDuplicateProject, duplicationState } = useDuplicateProject(projectId, from);
   const pictogram = getProjectTypePictogram(projectType);
   const archiveDialogId = `archive-project-tile-${projectId}`;
   const canEvaluateVariant = !isDemoProject && VARIANT_ENABLED_PROJECT_TYPES.has(projectType);
@@ -86,6 +86,11 @@ function ProjectTile({
           onEvaluateVariant={canEvaluateVariant ? onDuplicateProject : undefined}
         />
       </div>
+      {duplicationState === "error" && (
+        <p role="alert" className="fr-error-text justify-center mt-2 mb-0 text-center">
+          La variante du projet n'a pas pu être créée. Veuillez réessayer.
+        </p>
+      )}
       <ArchiveProjectDialog
         dialogId={archiveDialogId}
         projectId={projectId}

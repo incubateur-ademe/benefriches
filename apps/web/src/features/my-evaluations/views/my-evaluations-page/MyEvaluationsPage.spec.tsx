@@ -2,7 +2,8 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { Provider } from "react-redux";
 
 import { RouteProvider } from "@/app/router";
-import { createStore, type RootState } from "@/app/store/store";
+import { createStore, type AppDependencies, type RootState } from "@/app/store/store";
+import { InMemoryDuplicateProjectService } from "@/shared/infrastructure/duplicate-project-service/InMemoryDuplicateProjectService";
 import { getTestAppDependencies } from "@/test/testAppDependencies";
 
 import type { UserSiteEvaluation } from "../../core/types";
@@ -53,10 +54,14 @@ function buildSiteEvaluation(
   };
 }
 
-function renderMyEvaluationsPage(siteEvaluations: UserSiteEvaluation[]) {
+function renderMyEvaluationsPage(
+  siteEvaluations: UserSiteEvaluation[],
+  depsOverride: Partial<AppDependencies> = {},
+) {
   const store = createStore(
     getTestAppDependencies({
       siteEvaluationService: new InMemorySiteEvaluationService(siteEvaluations),
+      ...depsOverride,
     }),
     { currentUser },
   );
@@ -69,8 +74,11 @@ function renderMyEvaluationsPage(siteEvaluations: UserSiteEvaluation[]) {
   );
 }
 
-async function renderLoadedMyEvaluationsPage(siteEvaluations: UserSiteEvaluation[]) {
-  renderMyEvaluationsPage(siteEvaluations);
+async function renderLoadedMyEvaluationsPage(
+  siteEvaluations: UserSiteEvaluation[],
+  depsOverride: Partial<AppDependencies> = {},
+) {
+  renderMyEvaluationsPage(siteEvaluations, depsOverride);
   await waitFor(() => {
     expect(screen.getAllByRole("heading", { level: 2 }).length).toBeGreaterThan(1);
   });
@@ -355,6 +363,67 @@ describe("MyEvaluationsPage", () => {
       expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
         "Supprimer le projet Centrale photovoltaïque",
       ]);
+    });
+
+    it("duplicates the project from « Évaluer une variante » and opens the variant's update flow", async () => {
+      window.history.replaceState(null, "", "/mes-evaluations");
+      const duplicateProjectService = new InMemoryDuplicateProjectService();
+      await renderLoadedMyEvaluationsPage([buildSiteEvaluation([ECOQUARTIER])], {
+        duplicateProjectService,
+      });
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Plus d'actions sur le projet Écoquartier" }),
+      );
+      fireEvent.click(
+        screen.getByRole("menuitem", { name: "Évaluer une variante du projet Écoquartier" }),
+      );
+
+      await waitFor(() => {
+        expect(duplicateProjectService._duplications).toHaveLength(1);
+      });
+      const [duplication] = duplicateProjectService._duplications;
+      expect(duplication).toEqual({
+        reconversionProjectId: "project-1",
+        newProjectId: expect.any(String),
+      });
+      await waitFor(() => {
+        expect(window.location.pathname).toEqual(
+          `/mes-projets/${duplication!.newProjectId}/modifier`,
+        );
+      });
+    });
+
+    it("shows an error message in the project tile when « Évaluer une variante » fails", async () => {
+      await renderLoadedMyEvaluationsPage(
+        [
+          buildSiteEvaluation([
+            ECOQUARTIER,
+            {
+              id: "project-3",
+              name: "Parc solaire",
+              projectType: "PHOTOVOLTAIC_POWER_PLANT",
+              isDemoProject: false,
+            },
+          ]),
+        ],
+        { duplicateProjectService: new InMemoryDuplicateProjectService(true) },
+      );
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Plus d'actions sur le projet Écoquartier" }),
+      );
+      fireEvent.click(
+        screen.getByRole("menuitem", { name: "Évaluer une variante du projet Écoquartier" }),
+      );
+
+      const [ecoquartierTile, solarParkTile] = within(
+        getProjectsSection("Friche de Coutances"),
+      ).getAllByRole("listitem");
+      expect(await within(ecoquartierTile!).findByRole("alert")).toHaveTextContent(
+        "La variante du projet n'a pas pu être créée. Veuillez réessayer.",
+      );
+      expect(within(solarParkTile!).queryByRole("alert")).not.toBeInTheDocument();
     });
 
     it("opens the archive-project dialog of the project from « Supprimer »", async () => {
