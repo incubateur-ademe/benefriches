@@ -573,7 +573,7 @@ test.describe("photovoltaic project creation - custom mode driven by surface", (
 });
 
 test.describe("photovoltaic project creation - demo mode", () => {
-  test("allows authenticated user to create a photovoltaic power station via express mode", async ({
+  test("allows authenticated user to create a photovoltaic power station via demo mode", async ({
     pvProjectCreationPage,
     agriculturalSite,
   }) => {
@@ -586,7 +586,7 @@ test.describe("photovoltaic project creation - demo mode", () => {
 
     // Create mode selection step
     await pvProjectCreationPage.expectStepTitle("Que savez vous de votre projet ?");
-    await pvProjectCreationPage.selectCreateMode("express");
+    await pvProjectCreationPage.selectCreateMode("demo");
 
     // Urban project template selection step
     await pvProjectCreationPage.selectProjectTemplate();

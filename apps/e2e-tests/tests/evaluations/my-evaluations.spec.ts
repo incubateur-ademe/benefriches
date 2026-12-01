@@ -16,7 +16,7 @@ test.describe("my Evaluations - Site List", () => {
     await myEvaluationsPage.expectEmptyList();
 
     await myEvaluationsPage.expectEvaluateFirstCustomSiteVisible();
-    await myEvaluationsPage.expectEvaluateFirstExpressSiteVisible();
+    await myEvaluationsPage.expectEvaluateFirstDemoSiteVisible();
   });
 
   test("clicks on first custom site link leads to create custom site from", async ({
@@ -49,7 +49,7 @@ test.describe("my Evaluations - Site List", () => {
     await myEvaluationsPage.expectCurrentPage();
     await myEvaluationsPage.expectPageTitle();
 
-    await myEvaluationsPage.clickEvaluateFirstExpressSiteLink();
+    await myEvaluationsPage.clickEvaluateFirstDemoSiteLink();
 
     await expect(myEvaluationsPage.page).toHaveURL(
       (url) => url.pathname === "/creer-site-foncier/demo",
@@ -66,7 +66,7 @@ test.describe("my Evaluations - Site List", () => {
   });
 
   testWithSites(
-    "displays created sites for user with express and custom sites",
+    "displays created sites for user with demo and custom sites",
     async ({ myEvaluationsPage, testSites }) => {
       // testSites fixture creates the sites via API before the test runs
       void testSites;

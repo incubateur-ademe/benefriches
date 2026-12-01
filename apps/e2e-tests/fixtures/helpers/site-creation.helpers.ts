@@ -6,16 +6,16 @@ import type { ApiClient } from "./api-client";
 export type TestSite = {
   id: string;
   name: string;
-  creationMode: "express" | "custom";
+  creationMode: "demo" | "custom";
 };
 
 export type FricheCustomSiteDto = Extract<CreateCustomSiteDto, { nature: "FRICHE" }>;
-export type FricheExpressSiteDto = Extract<CreateDemoSiteDto, { nature: "FRICHE" }>;
+export type FricheDemoSiteDto = Extract<CreateDemoSiteDto, { nature: "FRICHE" }>;
 export type UrbanZoneCustomSiteDto = Extract<CreateCustomSiteDto, { nature: "URBAN_ZONE" }>;
 
-export const createExpressSiteViaApi =
+export const createDemoSiteViaApi =
   (apiClient: ApiClient) =>
-  async (siteData: Omit<FricheExpressSiteDto, "id">): Promise<TestSite> => {
+  async (siteData: Omit<FricheDemoSiteDto, "id">): Promise<TestSite> => {
     const siteId = crypto.randomUUID();
 
     const response = await apiClient.post("/api/sites/create-demo", {
@@ -24,9 +24,7 @@ export const createExpressSiteViaApi =
     });
 
     if (!response.ok()) {
-      throw new Error(
-        `Failed to create express site: ${response.status()} ${await response.text()}`,
-      );
+      throw new Error(`Failed to create demo site: ${response.status()} ${await response.text()}`);
     }
 
     const siteName = generateSiteName({
@@ -38,7 +36,7 @@ export const createExpressSiteViaApi =
     return {
       id: siteId,
       name: siteName,
-      creationMode: "express",
+      creationMode: "demo",
     };
   };
 

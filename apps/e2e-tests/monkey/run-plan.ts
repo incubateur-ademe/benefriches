@@ -17,7 +17,7 @@ export const PERSONAS = [
   "mobile",
 ] as const;
 export const PROJECT_TYPES = ["URBAN_PROJECT", "PHOTOVOLTAIC_POWER_PLANT"] as const;
-export const CREATION_MODES = ["express", "custom"] as const;
+export const CREATION_MODES = ["demo", "custom"] as const;
 export const QUIRKS = [
   "extreme-values",
   "double-submit",
@@ -126,7 +126,7 @@ const PROJECT_TYPE_LABELS: Record<ProjectType, string> = {
 };
 
 const CREATION_MODE_LABELS: Record<CreationMode, string> = {
-  express: 'express: few or no data ("J\'ai pas ou peu de données"), Bénéfriches fills in the rest',
+  demo: 'demo: few or no data ("J\'ai pas ou peu de données"), Bénéfriches fills in the rest',
   custom: 'custom: precise data ("J\'ai des données précises"), every step of the wizard',
 };
 

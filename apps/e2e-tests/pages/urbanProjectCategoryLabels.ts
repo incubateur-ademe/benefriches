@@ -1,8 +1,8 @@
-// Express urban project templates (subset of all UrbanProjectTemplate values)
-export type ExpressUrbanProjectTemplate =
+// Demo urban project templates (subset of all UrbanProjectTemplate values)
+export type DemoUrbanProjectTemplate =
   "NEW_URBAN_CENTER" | "PUBLIC_FACILITIES" | "RESIDENTIAL_NORMAL_AREA" | "RESIDENTIAL_TENSE_AREA";
 
-export const getLabelForUrbanProjectCategory = (category: ExpressUrbanProjectTemplate): string => {
+export const getLabelForUrbanProjectCategory = (category: DemoUrbanProjectTemplate): string => {
   switch (category) {
     case "NEW_URBAN_CENTER":
       return "Centralité urbaine";

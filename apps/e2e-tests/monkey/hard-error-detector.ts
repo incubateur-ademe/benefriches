@@ -43,7 +43,7 @@ export const HARD_ERROR_SEVERITIES: Record<HardErrorType, Severity> = {
 export type HardError = {
   type: HardErrorType;
   severity: Severity;
-  /** What happened, e.g. `500 POST /api/sites/create-express`. */
+  /** What happened, e.g. `500 POST /api/sites/create-demo`. */
   message: string;
   /** URL of the page when it happened. */
   url: string;

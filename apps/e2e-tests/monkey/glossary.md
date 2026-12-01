@@ -11,12 +11,12 @@ Bénéfriches is in French. A **site** is a piece of land; a **projet** (reconve
 
 ## Project types
 
-- `URBAN_PROJECT` — **Autre projet d'aménagement** (urban project, "projet urbain"): housing, offices, shops, public facilities, green spaces… An express urban project starts from a template such as "Centralité urbaine", "Équipement public", "Résidentiel secteur tendu" or "Résidentiel secteur détendu".
+- `URBAN_PROJECT` — **Autre projet d'aménagement** (urban project, "projet urbain"): housing, offices, shops, public facilities, green spaces… A demo urban project starts from a template such as "Centralité urbaine", "Équipement public", "Résidentiel secteur tendu" or "Résidentiel secteur détendu".
 - `PHOTOVOLTAIC_POWER_PLANT` — **Centrale photovoltaïque**, under "Centrale d'énergie renouvelable": solar panels, sized by surface, electrical power (kWc) or yearly production (MWh).
 
 ## Creation modes
 
-- **Express**: few inputs, Bénéfriches computes the rest. For a project: "J'ai pas ou peu de données". For a site: "Évaluer un site et un projet demo" creates a demo site ("site démo") and demo projects ("projet démo"), which can't be edited.
+- **Demo**: few inputs, Bénéfriches computes the rest. For a project: "J'ai pas ou peu de données". For a site: "Évaluer un site et un projet demo" creates a demo site ("site démo") and demo projects ("projet démo"), which can't be edited.
 - **Custom** ("personnalisé"): every step of the wizard. For a project: "J'ai des données précises". For a site: "Évaluer mon site".
 - **Duplicated**: a copy of an existing project, through "Évaluer une variante du projet" in the project page menu.
 

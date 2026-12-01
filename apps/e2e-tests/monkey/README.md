@@ -45,7 +45,7 @@ The [Monkey agent on staging workflow](../../../.github/workflows/monkey-agent-s
 
 ## Run plan
 
-Each run draws a plan from its seed ([run-plan.ts](run-plan.ts)): a persona (novice, who also opens and checks every informational modal; expert; saboteur, who is also a mad clicker on "Retour", "Suivant", radio buttons and loading pages; returning user; keyboard-only; mobile), a site nature, a project type, a creation mode (express or custom) and 2 or 3 of twelve quirks (extreme values, double submit, project duplication, edit after creation, change an earlier answer through "Retour", figures that must match across pages, URL tampering, impacts page exploration, input formats, invalid dates, address search edge cases, delete cascades). Browser back, forward and reload are not quirks: the prompt lists the wizard answers they lose as not a bug, a known limitation. The same seed always draws the same plan. The plan is a nudge: the agent may deviate and writes a `Deviation:` line when it does.
+Each run draws a plan from its seed ([run-plan.ts](run-plan.ts)): a persona (novice, who also opens and checks every informational modal; expert; saboteur, who is also a mad clicker on "Retour", "Suivant", radio buttons and loading pages; returning user; keyboard-only; mobile), a site nature, a project type, a creation mode (demo or custom) and 2 or 3 of twelve quirks (extreme values, double submit, project duplication, edit after creation, change an earlier answer through "Retour", figures that must match across pages, URL tampering, impacts page exploration, input formats, invalid dates, address search edge cases, delete cascades). Browser back, forward and reload are not quirks: the prompt lists the wizard answers they lose as not a bug, a known limitation. The same seed always draws the same plan. The plan is a nudge: the agent may deviate and writes a `Deviation:` line when it does.
 
 The prompt is [prompt.md](prompt.md): role and goal, the plan, guardrails (no external links, no ProConnect, no contact, feedback or newsletter form, fake data only, never type "NaN" or "undefined", an admin page seen is a critical finding), the automatic checks, bug severities, reporting protocol (`## Scenario:`, `Outcome:`, `Suspicion: [severity] [confidence] …`, `Deviation:` lines) and stop conditions. [glossary.md](glossary.md) gives the agent the domain vocabulary and is appended to it. The browser viewport is 1440×900, except 390×844 for the mobile persona.
 
@@ -114,19 +114,19 @@ Each run writes `monkey-runs/<timestamp>/` (git-ignored):
       "id": "2026-10-29T10-00-00.000Z-s1", // <runId>-s<n>
       "seed": 42,
       "persona": "saboteur",
-      "goal": "Create an express friche", // the agent's `## Scenario:` line
+      "goal": "Create a demo friche", // the agent's `## Scenario:` line
       "startedAt": "…",
       "steps": [{ "timestamp": "…", "tool": "browser_click", "target": "Valider" }], // browser tool calls
       "inputs": [{ "timestamp": "…", "field": "Nom du site", "value": "Friche 1" }], // typed, filled in or selected
       "outcome": "hard_error", // "ok" | "suspicion" | "hard_error": the worst of its findings
       "agentOutcome": "The site was not created.", // the agent's `Outcome:` line, or null
-      "deviations": ["express instead of custom: …"], // the agent's `Deviation:` lines
+      "deviations": ["demo instead of custom: …"], // the agent's `Deviation:` lines
       "findings": [
         {
           "kind": "hard_error",
           "type": "server-error", // see Hard errors
           "severity": "major", // "critical" | "major" | "minor"
-          "evidence": "500 POST /api/sites/create-express",
+          "evidence": "500 POST /api/sites/create-demo",
           "url": "https://staging.example.org/creer-site-foncier/demo?etape=demo-superficie",
           "route": "/creer-site-foncier/demo?etape=demo-superficie",
           "fingerprint": "3f9a0c1b2d4e",
@@ -134,7 +134,7 @@ Each run writes `monkey-runs/<timestamp>/` (git-ignored):
           "occurrences": 2,
           "screenshotPath": "hard-errors/hard-error-1-server-error.png", // relative to the run folder, or null
           "consoleExcerpt": ["[log] …"],
-          "networkExcerpt": ["POST https://…/api/sites/create-express => 500"],
+          "networkExcerpt": ["POST https://…/api/sites/create-demo => 500"],
         },
         {
           "kind": "suspicion", // the agent's `Suspicion:` line

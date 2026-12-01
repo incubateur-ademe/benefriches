@@ -13,7 +13,7 @@ test.describe("urban project creation - with mutability results in url", () => {
     await urbanProjectCreationPage.selectProjectPhase("Montage / Développement");
 
     await urbanProjectCreationPage.expectStepTitle("Que savez vous de votre projet ?");
-    await urbanProjectCreationPage.selectCreateMode("express");
+    await urbanProjectCreationPage.selectCreateMode("demo");
 
     // Urban project template selection step
     await urbanProjectCreationPage.expectDemoProjectOptionWithCompatibilityBadge(

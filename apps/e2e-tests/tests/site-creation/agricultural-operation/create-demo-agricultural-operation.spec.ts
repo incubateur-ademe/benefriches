@@ -1,15 +1,15 @@
 import { asSquareMeters } from "../../../fixtures/helpers/format.helpers";
 import { test } from "../fixtures";
 
-test.describe("site creation - agricultural operation - express mode", () => {
-  test("allows authenticated user to create an agricultural site via express mode", async ({
+test.describe("site creation - agricultural operation - demo mode", () => {
+  test("allows authenticated user to create an agricultural site via demo mode", async ({
     myEvaluationsPage,
     siteCreationPage,
     siteFeaturesPage,
   }) => {
     await siteCreationPage.goto();
 
-    await siteCreationPage.selectCreateMode("express");
+    await siteCreationPage.selectCreateMode("demo");
 
     await siteCreationPage.expectDemoIntroductionStep();
     await siteCreationPage.expectStepperCurrentStep("Introduction");
@@ -20,21 +20,21 @@ test.describe("site creation - agricultural operation - express mode", () => {
     await siteCreationPage.expectStepTitle("De quel type d'exploitation agricole s'agit-il");
     await siteCreationPage.expectStepperCurrentStep("Type de site");
     await siteCreationPage.expectWizardAriaSnapshot(
-      "agricultural-operation-express-activity-step.aria.yml",
+      "agricultural-operation-demo-activity-step.aria.yml",
     );
     await siteCreationPage.selectAgriculturalActivity("POLYCULTURE_AND_LIVESTOCK");
 
     await siteCreationPage.expectStepTitle("Où est située l'exploitation agricole ?");
     await siteCreationPage.expectStepperCurrentStep("Adresse");
     await siteCreationPage.expectWizardAriaSnapshot(
-      "agricultural-operation-express-address-step.aria.yml",
+      "agricultural-operation-demo-address-step.aria.yml",
     );
     await siteCreationPage.fillAddress("Lyon");
 
     await siteCreationPage.expectStepTitle("Quelle est la superficie totale de l'exploitation ?");
     await siteCreationPage.expectStepperCurrentStep("Superficie");
     await siteCreationPage.expectWizardAriaSnapshot(
-      "agricultural-operation-express-surface-area-step.aria.yml",
+      "agricultural-operation-demo-surface-area-step.aria.yml",
     );
     await siteCreationPage.fillSurfaceArea(50000);
 
@@ -44,10 +44,10 @@ test.describe("site creation - agricultural operation - express mode", () => {
       ["Adresse", "Lyon"],
     ]);
     await siteCreationPage.expectWizardAriaSnapshot(
-      "agricultural-operation-express-creation-result-step.aria.yml",
+      "agricultural-operation-demo-creation-result-step.aria.yml",
     );
-    await siteCreationPage.expectExpressCreationDisclaimer();
-    await siteCreationPage.hideExpressCreationDisclaimer();
+    await siteCreationPage.expectDemoCreationDisclaimer();
+    await siteCreationPage.hideDemoCreationDisclaimer();
     await siteCreationPage.expectCreateDemoProjectLink();
 
     await myEvaluationsPage.goto();
