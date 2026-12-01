@@ -9,3 +9,12 @@ export const TILE_SHELL_CLASSES: ClassValue[] = [
   "flex",
   "flex-col",
 ];
+
+// Dashed call-to-action tile: the new-project tile and the « Mes évaluations » empty state.
+export const DASHED_ACTION_TILE_CLASSES: ClassValue[] = [
+  ...TILE_SHELL_CLASSES,
+  "items-center justify-center gap-3 text-center",
+  "border border-dashed border-(--border-action-high-blue-france)",
+  "text-(--text-action-high-blue-france) font-bold",
+  "bg-none hover:bg-(--background-default-grey-hover)",
+];
