@@ -99,7 +99,6 @@ function SitePage({
                   return (
                     <ProjectsList
                       siteId={siteView.features.id}
-                      siteName={siteView.features.name}
                       projects={siteView.reconversionProjects}
                       onRemoveProjectFromList={onRemoveProjectFromList}
                     />
