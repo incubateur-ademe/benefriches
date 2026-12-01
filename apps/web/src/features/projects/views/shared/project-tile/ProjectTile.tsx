@@ -45,9 +45,8 @@ function ProjectTile({
         TILE_SHELL_CLASSES,
         "border border-solid border-(--border-default-grey)",
         "bg-(--background-default-grey)",
-        "transition-shadow",
-        "hover:shadow-[0_6px_18px_0_rgba(0,0,18,0.16)]",
-        "focus-within:shadow-[0_6px_18px_0_rgba(0,0,18,0.16)]",
+        "hover:bg-(--background-default-grey-hover)",
+        "focus-within:bg-(--background-default-grey-hover)",
       )}
     >
       <div className="grow flex flex-col items-center justify-center gap-2 text-center">
@@ -58,7 +57,7 @@ function ProjectTile({
           height={80}
           className="w-20 h-20"
         />
-        <p className="m-0 font-bold line-clamp-2 break-words">{projectName}</p>
+        <h4 className="m-0 text-base font-bold line-clamp-2 break-words">{projectName}</h4>
         {isDemoProject && <ExpressProjectTooltipBadge className="shrink-1" />}
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 whitespace-nowrap">

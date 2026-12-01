@@ -33,7 +33,11 @@ export default function SiteEvaluationCard({
   return (
     <article className="rounded-lg overflow-hidden bg-(--background-default-grey) border border-solid border-(--border-default-grey)">
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2 px-6 py-4 bg-(--background-alt-grey)">
-        <h2 className="m-0 text-xl">{siteName}</h2>
+        <h2 className="m-0 text-xl">
+          <a {...routes.siteActionsList({ siteId }).link} className="bg-none">
+            {siteName}
+          </a>
+        </h2>
         {isExpressSite && (
           <Badge small style="blue">
             Site démo
@@ -83,7 +87,7 @@ export default function SiteEvaluationCard({
           onSuccess={onSiteArchived}
         />
       </header>
-      <section aria-labelledby={projectsHeadingId} className="px-6 pt-4 pb-6">
+      <section aria-labelledby={projectsHeadingId} className="px-10 pt-4 pb-6">
         <h3 id={projectsHeadingId} className="mb-4 text-base">
           Projets évalués
         </h3>

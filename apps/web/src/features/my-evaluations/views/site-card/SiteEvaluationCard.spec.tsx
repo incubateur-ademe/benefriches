@@ -56,12 +56,13 @@ const DEMO_SOLAR_PLANT = {
 
 describe("SiteEvaluationCard", () => {
   describe("header", () => {
-    it("shows the site name and links to all the site data", () => {
+    it("shows the site name as a heading linking to the site page, and links to all the site data", () => {
       renderSiteCard(buildSiteEvaluation([]));
 
+      const siteHeading = screen.getByRole("heading", { level: 2, name: "Friche de Coutances" });
       expect(
-        screen.getByRole("heading", { level: 2, name: "Friche de Coutances" }),
-      ).toBeInTheDocument();
+        within(siteHeading).getByRole("link", { name: "Friche de Coutances" }),
+      ).toHaveAttribute("href", "/sites/site-1/suivi-du-site");
       expect(screen.getByRole("link", { name: /Voir toutes les données du site/ })).toHaveAttribute(
         "href",
         "/sites/site-1/caracteristiques",
@@ -140,10 +141,12 @@ describe("SiteEvaluationCard", () => {
   });
 
   describe("project tile", () => {
-    it("shows the project-type pictogram and the project name", () => {
+    it("shows the project-type pictogram and the project name as a heading", () => {
       renderSiteCard(buildSiteEvaluation([ECOQUARTIER, DEMO_SOLAR_PLANT]));
 
-      expect(screen.getByText("Écoquartier")).toBeInTheDocument();
+      expect(
+        screen.getAllByRole("heading", { level: 4 }).map((heading) => heading.textContent),
+      ).toEqual(["Écoquartier", "Centrale photovoltaïque"]);
       expect(
         screen.getAllByRole("img").map((img) => ({
           alt: img.getAttribute("alt"),
