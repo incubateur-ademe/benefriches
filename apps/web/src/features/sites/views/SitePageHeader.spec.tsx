@@ -25,7 +25,7 @@ describe("SitePageHeader", () => {
         siteId="site-1"
         siteName="Mon site"
         siteNature="FRICHE"
-        isExpressSite={false}
+        isDemoSite={false}
         isEditable
         notEditableReason={null}
         onSuccessArchiveSite={() => {}}

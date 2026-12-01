@@ -64,7 +64,7 @@ export const fricheSavedFromCompatibilityEvaluation = createAppAsyncThunk(
       },
     };
 
-    await extra.createSiteService.saveExpress(siteToCreate);
+    await extra.createSiteService.saveDemo(siteToCreate);
     void dispatch(eventTracked(siteCreated("from-compatibility-evaluation")));
 
     await extra.reconversionCompatibilityEvaluationService.addRelatedSite({

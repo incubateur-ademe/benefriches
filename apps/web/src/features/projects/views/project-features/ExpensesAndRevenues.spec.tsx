@@ -15,7 +15,7 @@ const defaultProps: SectionProps = {
   financialAssistanceRevenues: undefined,
   reinstatementCosts: undefined,
   buildingsConstructionAndRehabilitationExpenses: undefined,
-  isExpress: false,
+  isDemo: false,
   buildingsFloorArea: undefined,
 };
 
@@ -146,9 +146,9 @@ describe("ExpensesAndRevenuesSection", () => {
       ).toBeVisible();
     });
 
-    it("shows €/m²SDP tooltip on the site resale price when isExpress and buildingsFloorArea is provided", () => {
+    it("shows €/m²SDP tooltip on the site resale price when isDemo and buildingsFloorArea is provided", () => {
       const { container } = renderSection({
-        isExpress: true,
+        isDemo: true,
         siteResaleSellingPrice: 200000,
         buildingsFloorArea: { RESIDENTIAL: 1000 },
       });
@@ -158,15 +158,15 @@ describe("ExpensesAndRevenuesSection", () => {
     });
 
     it("does not show €/m²SDP tooltip when prerequisites are not met", () => {
-      const { container: notExpressContainer } = renderSection({
-        isExpress: false,
+      const { container: notDemoContainer } = renderSection({
+        isDemo: false,
         siteResaleSellingPrice: 200000,
         buildingsFloorArea: { RESIDENTIAL: 1000 },
       });
-      expect(notExpressContainer.textContent ?? "").not.toContain("€/m²SDP");
+      expect(notDemoContainer.textContent ?? "").not.toContain("€/m²SDP");
 
       const { container: noFloorAreaContainer } = renderSection({
-        isExpress: true,
+        isDemo: true,
         siteResaleSellingPrice: 200000,
         buildingsFloorArea: undefined,
       });
@@ -208,10 +208,10 @@ describe("ExpensesAndRevenuesSection", () => {
       ).not.toBeInTheDocument();
     });
 
-    it("does not show the €/m²SDP tooltip on site resale price even when isExpress is true", () => {
+    it("does not show the €/m²SDP tooltip on site resale price even when isDemo is true", () => {
       const { container } = renderSection({
         ...photovoltaicDefaults,
-        isExpress: true,
+        isDemo: true,
         siteResaleSellingPrice: 200000,
         buildingsFloorArea: { RESIDENTIAL: 1000 },
       });

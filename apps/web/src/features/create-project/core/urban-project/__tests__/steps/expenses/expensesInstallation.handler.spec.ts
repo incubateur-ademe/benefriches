@@ -131,7 +131,7 @@ describe("UrbanProjectInstallationExpensesHandler", () => {
             nature: "FRICHE",
             surfaceArea: 10000,
             soilsDistribution: {},
-            isExpressSite: false,
+            isDemoSite: false,
             owner: { name: "Test Owner", structureType: "company" },
             address: {
               city: "Test City",
@@ -159,7 +159,7 @@ describe("UrbanProjectInstallationExpensesHandler", () => {
             nature: "AGRICULTURAL_OPERATION",
             surfaceArea: 10000,
             soilsDistribution: {},
-            isExpressSite: false,
+            isDemoSite: false,
             owner: { name: "Test Owner", structureType: "company" },
             address: {
               city: "Test City",
@@ -198,7 +198,7 @@ describe("UrbanProjectInstallationExpensesHandler", () => {
             nature: "FRICHE",
             surfaceArea: 10000,
             soilsDistribution: {},
-            isExpressSite: false,
+            isDemoSite: false,
             owner: { name: "Test Owner", structureType: "company" },
             address: {
               city: "Test City",

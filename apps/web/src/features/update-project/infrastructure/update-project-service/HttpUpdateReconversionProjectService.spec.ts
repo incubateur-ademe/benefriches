@@ -78,7 +78,7 @@ describe("HttpUpdateReconversionProjectService", () => {
         id: "site-1",
         name: "Friche test",
         nature: "FRICHE",
-        isExpressSite: true,
+        isDemoSite: true,
         owner: { structureType: "company", name: "Owner" },
         hasContaminatedSoils: false,
         soilsDistribution: { IMPERMEABLE_SOILS: 5000 },

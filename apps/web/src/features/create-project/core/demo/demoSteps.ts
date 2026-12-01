@@ -1,7 +1,7 @@
 import { renewableEnergyTemplateSchema, urbanProjectTemplateSchema } from "shared";
 import z from "zod";
 
-import type { ExpressReconversionProjectResult } from "./demoProject.actions";
+import type { DemoReconversionProjectResult } from "./demoProject.actions";
 
 const SUMMARY_STEPS = ["DEMO_PROJECT_SUMMARY", "DEMO_PROJECT_CREATION_RESULT"] as const;
 
@@ -39,6 +39,6 @@ export type DemoProjectStepsState = Partial<
       defaultValues?: AnswersByStep[K];
     };
   } & {
-    DEMO_PROJECT_SUMMARY?: SummaryStepState<ExpressReconversionProjectResult>;
+    DEMO_PROJECT_SUMMARY?: SummaryStepState<DemoReconversionProjectResult>;
   }
 >;

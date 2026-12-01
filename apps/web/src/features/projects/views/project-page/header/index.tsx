@@ -20,7 +20,7 @@ const ProjectPageHeaderContainer = ({
     projectType: contextData?.projectDevelopmentPlan.type ?? "URBAN_PROJECT",
     projectName: contextData?.projectName ?? "",
     siteName: contextData?.relatedSiteName ?? "",
-    isExpressProject: contextData?.isDemoProject ?? false,
+    isDemoProject: contextData?.isDemoProject ?? false,
     siteFeaturesHref: routes.siteFeatures({ siteId: contextData?.relatedSiteId ?? "" }).href,
     onDuplicateProject,
     onSuccessArchiveProject: () => {

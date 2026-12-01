@@ -143,7 +143,7 @@ export class StoreBuilder {
     return this;
   }
 
-  withCreateMode(createMode: "custom" | "express") {
+  withCreateMode(createMode: "custom" | "demo") {
     this.preloadedRootState.siteCreation = {
       ...this.preloadedRootState.siteCreation,
       createMode,

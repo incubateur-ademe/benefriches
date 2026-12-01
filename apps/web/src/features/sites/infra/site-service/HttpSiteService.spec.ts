@@ -53,7 +53,7 @@ describe("HttpSiteService", () => {
 
     expect(siteFeatures).toEqual({
       id: "site-1",
-      isExpressSite: false,
+      isDemoSite: false,
       address: "Chartres",
       ownerName: "Mairie de Chartres",
       tenantName: "",

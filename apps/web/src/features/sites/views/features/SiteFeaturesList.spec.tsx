@@ -7,7 +7,7 @@ import SiteFeaturesList from "./SiteFeaturesList";
 
 const siteFeatures: SiteFeatures = {
   id: "site-1",
-  isExpressSite: false,
+  isDemoSite: false,
   address: "1 rue de la Paix",
   ownerName: "Owner",
   expenses: [],
@@ -58,7 +58,7 @@ describe("SiteFeaturesList", () => {
   describe("urban zone site", () => {
     const urbanZoneSiteFeatures: SiteFeatures = {
       id: "site-2",
-      isExpressSite: false,
+      isDemoSite: false,
       address: "Chartres",
       ownerName: "Owner",
       expenses: [],

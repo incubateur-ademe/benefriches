@@ -16,7 +16,7 @@ import type {
 
 type BaseSiteFeatures = {
   id: string;
-  isExpressSite: boolean;
+  isDemoSite: boolean;
   address: string;
   ownerName: string;
   tenantName?: string;
@@ -79,7 +79,7 @@ export type SiteView = {
     id: string;
     name: string;
     type: DevelopmentPlanType;
-    express: boolean;
+    isDemo: boolean;
   }[];
   compatibilityEvaluation: {
     results: { usage: MutabilityUsage; score: number }[];

@@ -20,7 +20,7 @@ const formatSiteDataAsFeatures = (siteData: SiteImpactsDataView): SiteFeatures =
   const base = {
     id: siteData.id,
     name: siteData.name,
-    isExpressSite: siteData.isDemoSite,
+    isDemoSite: siteData.isDemoSite,
     address: siteData.address.value,
     ownerName: siteData.ownerName,
     tenantName: siteData.tenantName,
@@ -252,7 +252,7 @@ export default function IntroModalFirstStepContent({ contextData, comparisonSite
         })()}
       >
         <SiteFeaturesList
-          withExpressDisclaimer={false}
+          withDemoDisclaimer={false}
           siteFeatures={formatSiteDataAsFeatures(comparisonSiteData)}
         />
       </IntroModalAccordion>

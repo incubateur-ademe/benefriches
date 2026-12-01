@@ -1,7 +1,7 @@
 /** Date string in "YYYY-MM-DD" format, e.g. "2027-01-01" */
 type DateString = string & { readonly __brand: "DateString" };
 
-/** Regular expression to match month/year display format "MM/YYYY" */
+/** Regex matching month/year display format "MM/YYYY" */
 const MONTH_YEAR_DISPLAY_REGEX = /^(\d{2})\/(\d{4})$/;
 
 export function monthYearDisplayToDateString(displayValue: string): DateString | undefined {

@@ -41,7 +41,7 @@ export const demoSiteSaved = createAppAsyncThunk(
         siteActivity.siteNature === "FRICHE" ? siteActivity.fricheActivity : undefined,
     });
 
-    await extra.createSiteService.saveExpress(siteToCreate);
-    void dispatch(eventTracked(siteCreated("express")));
+    await extra.createSiteService.saveDemo(siteToCreate);
+    void dispatch(eventTracked(siteCreated("demo")));
   },
 );

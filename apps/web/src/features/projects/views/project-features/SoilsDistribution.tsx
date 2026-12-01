@@ -13,14 +13,14 @@ import SoilTypeLabelWithColorSquare from "@/shared/views/components/FeaturesList
 
 type Props = {
   soilsDistribution: ProjectFeatures["soilsDistribution"];
-  isExpressProject: boolean;
+  isDemoProject: boolean;
   projectType: ProjectDevelopmentPlanType;
 };
 
 export default function SoilsDistribution({
   projectType,
   soilsDistribution,
-  isExpressProject,
+  isDemoProject,
 }: Props) {
   return (
     <>
@@ -74,7 +74,7 @@ export default function SoilsDistribution({
                   key={soilType}
                   className="md:grid-cols-[5fr_4fr]"
                   valueTooltip={
-                    isExpressProject && projectType === "URBAN_PROJECT"
+                    isDemoProject && projectType === "URBAN_PROJECT"
                       ? "Répartition représentative de l’aménagement des espaces pour ce type de projet urbain. L’occupation des sols conditionne la capacité d’infiltration des eaux, la capacité de stockage de carbone dans les sols, etc."
                       : undefined
                   }

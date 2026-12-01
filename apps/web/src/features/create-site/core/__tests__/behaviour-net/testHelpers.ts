@@ -16,7 +16,7 @@ import { getTestAppDependencies } from "@/test/testAppDependencies";
 import type { SiteCreationStep } from "../../createSite.reducer";
 import { getInitialState, selectCurrentStep } from "../../createSite.reducer";
 import {
-  selectExpressResultViewData,
+  selectDemoResultViewData,
   selectSiteCreationResultViewData,
 } from "../../steps/final/final.selectors";
 
@@ -71,7 +71,7 @@ export const currentStep = (store: { getState: () => RootState }): SiteCreationS
 /**
  * The save/loading state after submission, read through the same public selector the
  * creation-result view itself relies on (it mirrors the top-level `saveLoadingState`,
- * which every submission path — custom, urban zone, express — writes to).
+ * which every submission path — custom, urban zone, demo — writes to).
  */
 export const saveLoadingState = (store: {
   getState: () => RootState;
@@ -85,6 +85,6 @@ export const saveLoadingState = (store: {
 export const siteId = (store: { getState: () => RootState }): string =>
   selectSiteCreationResultViewData(store.getState()).siteId;
 
-/** Same as `siteId`, but for the express (demo) creation result view. */
-export const expressSiteId = (store: { getState: () => RootState }): string =>
-  selectExpressResultViewData(store.getState()).siteId;
+/** Same as `siteId`, but for the demo creation result view. */
+export const demoSiteId = (store: { getState: () => RootState }): string =>
+  selectDemoResultViewData(store.getState()).siteId;

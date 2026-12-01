@@ -47,7 +47,7 @@ export type SiteCreationData = {
   urbanZoneType?: UrbanZoneType;
 };
 
-export type SiteExpressCreationData = {
+export type SiteDemoCreationData = {
   id: string;
   isFriche: boolean;
   nature: SiteNature;

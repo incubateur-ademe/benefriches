@@ -16,7 +16,7 @@ describe("siteFeatures ViewData selectors", () => {
             id: "site-123",
             name: "Mon Site",
             nature: "FRICHE",
-            isExpressSite: false,
+            isDemoSite: false,
             fricheActivity: "INDUSTRY",
             surfaceArea: 15000,
             soilsDistribution: {
@@ -40,7 +40,7 @@ describe("siteFeatures ViewData selectors", () => {
           id: "site-123",
           name: "Mon Site",
           nature: "FRICHE",
-          isExpressSite: false,
+          isDemoSite: false,
           fricheActivity: "INDUSTRY",
           surfaceArea: 15000,
           soilsDistribution: {

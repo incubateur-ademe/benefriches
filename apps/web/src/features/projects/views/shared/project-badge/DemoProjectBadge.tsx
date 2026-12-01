@@ -7,7 +7,7 @@ type Props = {
   className?: ClassValue;
 };
 
-const ExpressProjectTooltipBadge = ({ className = "my-2 shrink-1 sm:ml-3" }: Props) => {
+const DemoProjectTooltipBadge = ({ className = "my-2 shrink-1 sm:ml-3" }: Props) => {
   return (
     <Badge small className={classNames(className, "py-0.5")} style="blue">
       <span className="mr-1 whitespace-nowrap">Projet démo</span>
@@ -21,4 +21,4 @@ const ExpressProjectTooltipBadge = ({ className = "my-2 shrink-1 sm:ml-3" }: Pro
   );
 };
 
-export default ExpressProjectTooltipBadge;
+export default DemoProjectTooltipBadge;

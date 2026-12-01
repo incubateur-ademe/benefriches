@@ -21,7 +21,7 @@ import type { RenewableEnergyStepsState } from "./step-handlers/stepHandler.type
 import { answerStepHandlers } from "./step-handlers/stepHandlerRegistry";
 
 export type RenewableEnergyProjectState = {
-  createMode: "express" | "custom" | undefined;
+  createMode: "demo" | "custom" | undefined;
   saveState: "idle" | "dirty" | "loading" | "success" | "error";
   currentStep: RenewableEnergyCreationStep;
   stepsSequence: RenewableEnergyCreationStep[];

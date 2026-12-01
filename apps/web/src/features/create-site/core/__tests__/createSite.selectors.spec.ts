@@ -4,13 +4,13 @@ import { buildUser } from "@/features/onboarding/core/user.mock";
 import { getTestAppDependencies } from "@/test/testAppDependencies";
 
 import {
-  selectExpressAddressFormViewData,
+  selectDemoAddressFormViewData,
   selectSiteSoilsDistribution,
 } from "../selectors/createSite.selectors";
 import { selectSiteCreationWizardViewData } from "../selectors/siteCreationWizardViewData.selectors";
 import { selectAddressFormViewData } from "../steps/address/address.selectors";
 import { selectSoilContaminationFormViewData } from "../steps/contamination-and-accidents/contaminationAndAccidents.selectors";
-import { selectExpressResultViewData } from "../steps/final/final.selectors";
+import { selectDemoResultViewData } from "../steps/final/final.selectors";
 import {
   selectIsSiteOperatedFormViewData,
   selectSiteOperatorFormViewData,
@@ -288,13 +288,13 @@ describe("createSite ViewData selectors", () => {
     });
   });
 
-  describe("selectExpressResultViewData", () => {
+  describe("selectDemoResultViewData", () => {
     it("returns site id and save loading state", () => {
       const store = new StoreBuilder().withCreationData({}).build();
       const state = store.getState();
       const siteId = state.siteCreation.initialSiteData.id;
 
-      const viewData = selectExpressResultViewData(state);
+      const viewData = selectDemoResultViewData(state);
 
       expect(viewData).toEqual({
         siteId,
@@ -303,7 +303,7 @@ describe("createSite ViewData selectors", () => {
     });
   });
 
-  describe("selectExpressAddressFormViewData", () => {
+  describe("selectDemoAddressFormViewData", () => {
     it("returns address and siteNature from state", () => {
       const state = new StoreBuilder()
         .withCreationData({
@@ -313,7 +313,7 @@ describe("createSite ViewData selectors", () => {
         .build()
         .getState();
 
-      const viewData = selectExpressAddressFormViewData(state);
+      const viewData = selectDemoAddressFormViewData(state);
 
       expect(viewData).toEqual({
         address: GRENOBLE_ADDRESS,
@@ -324,7 +324,7 @@ describe("createSite ViewData selectors", () => {
     it("returns undefined address and siteNature when not yet set", () => {
       const state = createStore(getTestAppDependencies()).getState();
 
-      const viewData = selectExpressAddressFormViewData(state);
+      const viewData = selectDemoAddressFormViewData(state);
 
       expect(viewData).toEqual({
         address: undefined,

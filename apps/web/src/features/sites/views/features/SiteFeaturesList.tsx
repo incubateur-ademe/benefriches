@@ -23,11 +23,11 @@ import Section from "@/shared/views/components/FeaturesList/FeaturesListSection"
 import SoilTypeLabelWithColorSquare from "@/shared/views/components/FeaturesList/FeaturesListSoilTypeLabel";
 
 import type { SiteFeatures } from "../../core/site.types";
-import ExpressSiteDisclaimer from "./ExpressSiteDisclaimer";
+import DemoSiteDisclaimer from "./DemoSiteDisclaimer";
 import SiteFeaturesManagementSection from "./SiteFeaturesManagementSection";
 
 // One id per `<Section>` rendered below (plus SiteFeaturesManagementSection's, which always
-// renders exactly one). Read-only call sites (SitePage, the express-site result screen, the
+// renders exactly one). Read-only call sites (SitePage, the demo-site result screen, the
 // avoided-costs intro modal) never pass `sectionProps`, so they render byte-for-byte as before —
 // only the create/update-site summaries pass it to get "Modifier" buttons + warnings.
 export type SiteFeaturesSectionId =
@@ -35,21 +35,21 @@ export type SiteFeaturesSectionId =
 
 type Props = {
   siteFeatures: SiteFeatures;
-  withExpressDisclaimer?: boolean;
+  withDemoDisclaimer?: boolean;
   sectionProps?: Partial<
     Record<SiteFeaturesSectionId, { warning?: string; buttonProps?: ButtonProps }>
   >;
 };
 
 export default function SiteFeaturesList({
-  withExpressDisclaimer = true,
+  withDemoDisclaimer = true,
   siteFeatures,
   sectionProps,
 }: Props) {
   return (
     <>
-      {withExpressDisclaimer && siteFeatures.isExpressSite && (
-        <ExpressSiteDisclaimer siteNature={siteFeatures.nature} />
+      {withDemoDisclaimer && siteFeatures.isDemoSite && (
+        <DemoSiteDisclaimer siteNature={siteFeatures.nature} />
       )}
       <Section title="📍 Localisation" {...sectionProps?.LOCATION}>
         <DataLine label={<strong>Adresse du site</strong>} value={siteFeatures.address} />
@@ -116,7 +116,7 @@ export default function SiteFeaturesList({
           >
             {typedObjectEntries(siteFeatures.soilsDistribution).map(([soilType, surfaceArea]) => {
               const valueTooltip = (() => {
-                if (!siteFeatures.isExpressSite) {
+                if (!siteFeatures.isDemoSite) {
                   return undefined;
                 }
                 switch (siteFeatures.nature) {
@@ -191,7 +191,7 @@ La pollution à l'amiante des bâtiments n'est pas considérée ici.`
             }
             valueTooltip={
               siteFeatures.nature === "FRICHE" &&
-              siteFeatures.isExpressSite &&
+              siteFeatures.isDemoSite &&
               siteFeatures.fricheActivity
                 ? `On considère ici que ${formatPercentage(getContaminatedPercentageFromFricheActivity(siteFeatures.fricheActivity) * 100)} de la surface de la friche est polluée. Il s'agit d'une valeur couramment rencontrée sur les friches de type « ${getFricheActivityLabel(siteFeatures.fricheActivity)} ». Cela n'implique pas systématiquement que toute cette surface sera à dépolluer.`
                 : undefined
@@ -212,7 +212,7 @@ La pollution à l'amiante des bâtiments n'est pas considérée ici.`
               labelTooltip="Les friches, en tant que lieux laissés à l'abandon, font fréquemment l'objet d'intrusion. La présence de zones dangereuses et l'état potentiellement délabrées (ex : toitures, passerelles) deviennent sources d'accident."
               value={<strong>{sumObjectValues(siteFeatures.accidents) || "Aucun"}</strong>}
               valueTooltip={
-                siteFeatures.isExpressSite
+                siteFeatures.isDemoSite
                   ? "En l'absence de moyennes chiffrées, on considère ici que la friche n'a pas été concernée par des accidents."
                   : undefined
               }

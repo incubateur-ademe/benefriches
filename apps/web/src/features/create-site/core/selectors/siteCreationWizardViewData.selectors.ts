@@ -15,7 +15,7 @@ import { siteCreationLens } from "../siteForm.lens";
 type SiteCreationWizardViewData = {
   currentStep: SiteCreationStep;
   isFriche: boolean | undefined;
-  createMode: "express" | "custom" | undefined;
+  createMode: "demo" | "custom" | undefined;
 };
 
 export const selectSiteCreationWizardViewData = createSelector(

@@ -31,7 +31,7 @@ type Props = {
   buildingsFloorArea?: BuildingsUseDistribution;
   installationCosts: ProjectFeatures["developmentPlan"]["installationCosts"];
   developmentPlanType: DevelopmentPlanType;
-  isExpress: boolean;
+  isDemo: boolean;
   buildingsConstructionAndRehabilitationExpenses?: UrbanProjectFeatures["buildingsConstructionAndRehabilitationExpenses"];
 } & Pick<
   ProjectFeatures,
@@ -45,7 +45,7 @@ type Props = {
 >;
 
 export default function ExpensesAndRevenuesSection({
-  isExpress,
+  isDemo,
   developmentPlanType,
   buildingsFloorArea,
   yearlyProjectedExpenses,
@@ -160,7 +160,7 @@ export default function ExpensesAndRevenuesSection({
 
       {siteResaleSellingPrice
         ? (() => {
-            if (isExpress && developmentPlanType === "URBAN_PROJECT") {
+            if (isDemo && developmentPlanType === "URBAN_PROJECT") {
               const buildingsTotalSurfaceArea = sumObjectValues(buildingsFloorArea ?? {});
 
               return (

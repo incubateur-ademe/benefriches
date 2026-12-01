@@ -74,15 +74,15 @@ describe("useCaseSelection reducer", () => {
   });
 
   describe("createModeCompleted", () => {
-    it("sets flow to DEMO when express mode selected", () => {
+    it("sets flow to DEMO when demo mode selected", () => {
       const store = createTestStore();
       store.dispatch(projectPhaseCompleted("setup"));
-      store.dispatch(createModeCompleted("express"));
+      store.dispatch(createModeCompleted("demo"));
       expect(getCurrentFlow(store)).toBe("DEMO");
       expect(getUseCaseSelection(store)).toEqual({
         stepsSequence: ["USE_CASE_SELECTION_PROJECT_PHASE", "USE_CASE_SELECTION_CREATION_MODE"],
         currentStep: "USE_CASE_SELECTION_CREATION_MODE",
-        creationMode: "express",
+        creationMode: "demo",
         projectPhase: "setup",
         projectDevelopmentPlan: undefined,
         projectSuggestions: undefined,

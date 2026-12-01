@@ -8,7 +8,7 @@ export type CustomSitePayload = z.infer<typeof customSiteSchema>;
 
 export interface CreateSiteGateway {
   saveCustom(siteData: CustomSitePayload): Promise<void>;
-  saveExpress(siteData: CreateDemoSiteDto): Promise<void>;
+  saveDemo(siteData: CreateDemoSiteDto): Promise<void>;
 }
 
 export { customSiteSchema };

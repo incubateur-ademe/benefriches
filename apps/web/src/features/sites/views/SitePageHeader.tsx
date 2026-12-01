@@ -20,7 +20,7 @@ type Props = {
   siteId: string;
   siteName: string;
   siteNature: SiteNature;
-  isExpressSite: boolean;
+  isDemoSite: boolean;
   isEditable: boolean;
   notEditableReason: SiteNotEditableReason | null;
   onSuccessArchiveSite: () => void;
@@ -30,7 +30,7 @@ export default function SitePageHeader({
   siteId,
   siteName,
   siteNature,
-  isExpressSite,
+  isDemoSite,
   isEditable,
   notEditableReason,
   onSuccessArchiveSite,
@@ -50,7 +50,7 @@ export default function SitePageHeader({
             height={76}
           />
           <h2 className="my-0">{siteName}</h2>
-          {isExpressSite && (
+          {isDemoSite && (
             <Badge small className="my-2 md:mx-3" style="blue">
               Site démo
             </Badge>

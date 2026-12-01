@@ -30,7 +30,7 @@ function UpdateProjectPage({ route }: Props) {
   const {
     loadingState,
     projectType,
-    isExpress: isExpressProject,
+    isDemo: isDemoProject,
   } = useAppSelector((state) => state.projectUpdate.projectData);
 
   const siteRelatedCityCode = useAppSelector(
@@ -77,7 +77,7 @@ function UpdateProjectPage({ route }: Props) {
     );
   }
 
-  if (projectType === "URBAN_PROJECT" && !isExpressProject) {
+  if (projectType === "URBAN_PROJECT" && !isDemoProject) {
     return (
       <ProjectFormProvider mode="update">
         <UrbanProjectUpdateView />
@@ -85,7 +85,7 @@ function UpdateProjectPage({ route }: Props) {
     );
   }
 
-  if (projectType === "PHOTOVOLTAIC_POWER_PLANT" && !isExpressProject) {
+  if (projectType === "PHOTOVOLTAIC_POWER_PLANT" && !isDemoProject) {
     return (
       <RenewableEnergyFormProvider mode="update">
         <PhotovoltaicPowerStationUpdateView />

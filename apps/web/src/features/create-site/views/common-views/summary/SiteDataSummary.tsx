@@ -42,7 +42,7 @@ type SiteData = {
 const toSiteFeatures = (siteData: SiteData): SiteFeatures => {
   const base = {
     id: siteData.id,
-    isExpressSite: false as const,
+    isDemoSite: false as const,
     address: siteData.address,
     ownerName: siteData.ownerName,
     tenantName: siteData.tenantName,

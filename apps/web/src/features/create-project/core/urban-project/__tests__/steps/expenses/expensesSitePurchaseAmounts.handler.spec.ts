@@ -17,7 +17,7 @@ describe("ExpensesSitePurchaseAmountsHandler", () => {
             nature: "FRICHE",
             surfaceArea: 10000,
             soilsDistribution: {},
-            isExpressSite: false,
+            isDemoSite: false,
             owner: { name: "Test Owner", structureType: "company" },
             address: {
               city: "Test City",
@@ -45,7 +45,7 @@ describe("ExpensesSitePurchaseAmountsHandler", () => {
             nature: "AGRICULTURAL_OPERATION",
             surfaceArea: 10000,
             soilsDistribution: {},
-            isExpressSite: false,
+            isDemoSite: false,
             owner: { name: "Test Owner", structureType: "company" },
             address: {
               city: "Test City",

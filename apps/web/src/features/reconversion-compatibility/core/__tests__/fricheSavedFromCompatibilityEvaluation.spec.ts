@@ -76,7 +76,7 @@ describe("Reconversion compatibility evaluation actions: fricheSavedFromCompatib
   });
 
   describe("Success case", () => {
-    it("should save express friche site with all evaluation data correctly mapped", async () => {
+    it("should save demo friche site with all evaluation data correctly mapped", async () => {
       const user = buildUser();
       const evaluationResults = buildMockEvaluationResults({
         evaluationInput: {
@@ -110,8 +110,8 @@ describe("Reconversion compatibility evaluation actions: fricheSavedFromCompatib
       expect(newState.reconversionCompatibilityEvaluation.saveSiteLoadingState).toEqual("success");
       expect(newState.reconversionCompatibilityEvaluation.saveSiteError).toBeUndefined();
 
-      expect(createSiteService._expressSites).toHaveLength(1);
-      const savedSite = createSiteService._expressSites[0]!;
+      expect(createSiteService._demoSites).toHaveLength(1);
+      const savedSite = createSiteService._demoSites[0]!;
 
       expect(savedSite).toEqual({
         id: expect.any(String),

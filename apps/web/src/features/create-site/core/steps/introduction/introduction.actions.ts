@@ -3,13 +3,13 @@ import type { SiteNature } from "shared";
 import { createSiteCreationAction, createStepCompletedAction } from "../../actions/actionsUtils";
 
 export const siteCreationInitiated = createSiteCreationAction<
-  undefined | { createMode?: "custom" | "express"; evaluationMode?: "impacts" }
+  undefined | { createMode?: "custom" | "demo"; evaluationMode?: "impacts" }
 >("init");
 
 export const introductionStepCompleted = createStepCompletedAction("INTRODUCTION");
 
 export const createModeSelectionCompleted = createStepCompletedAction<{
-  createMode: "custom" | "express";
+  createMode: "custom" | "demo";
 }>("CREATE_MODE_SELECTION");
 
 export const isFricheCompleted = createStepCompletedAction<{ isFriche: boolean }>("IS_FRICHE");

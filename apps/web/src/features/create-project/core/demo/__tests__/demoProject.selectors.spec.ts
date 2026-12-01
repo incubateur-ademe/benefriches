@@ -43,7 +43,7 @@ describe("demoProject ViewData selectors", () => {
   });
 
   describe("selectDemoCreationResultViewData", () => {
-    it("returns default idle state when express summary step not yet loaded", () => {
+    it("returns default idle state when demo summary step not yet loaded", () => {
       const store = createStore(getTestAppDependencies());
 
       const viewData = selectDemoCreationResultViewData(store.getState());

@@ -114,18 +114,18 @@ export const createSiteFormRootSelectors = (lens: SiteFormLens) => {
 
   const selectCreateMode = createSelector(
     selectSelf,
-    (state): "express" | "custom" | undefined => state.createMode,
+    (state): "demo" | "custom" | undefined => state.createMode,
   );
 
-  type ExpressAddressFormViewData = {
+  type DemoAddressFormViewData = {
     address: Address | undefined;
     siteNature: SiteNature | undefined;
   };
 
-  const selectExpressAddressFormViewData = createSelector(
+  const selectDemoAddressFormViewData = createSelector(
     selectSiteAddress,
     selectSiteNature,
-    (address, siteNature): ExpressAddressFormViewData => ({
+    (address, siteNature): DemoAddressFormViewData => ({
       address,
       siteNature,
     }),
@@ -144,7 +144,7 @@ export const createSiteFormRootSelectors = (lens: SiteFormLens) => {
     selectSurfaceAreaInputMode,
     selectSiteOwner,
     selectCreateMode,
-    selectExpressAddressFormViewData,
+    selectDemoAddressFormViewData,
     selectUrbanZoneSteps,
     selectUrbanZoneSaveState,
   };
@@ -157,5 +157,5 @@ export const selectSiteAddress = siteCreationRootSelectors.selectSiteAddress;
 export const selectSiteSoilsDistribution = siteCreationRootSelectors.selectSiteSoilsDistribution;
 export const selectSurfaceAreaInputMode = siteCreationRootSelectors.selectSurfaceAreaInputMode;
 export const selectSiteOwner = siteCreationRootSelectors.selectSiteOwner;
-export const selectExpressAddressFormViewData =
-  siteCreationRootSelectors.selectExpressAddressFormViewData;
+export const selectDemoAddressFormViewData =
+  siteCreationRootSelectors.selectDemoAddressFormViewData;

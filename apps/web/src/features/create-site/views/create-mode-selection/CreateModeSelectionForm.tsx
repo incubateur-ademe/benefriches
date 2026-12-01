@@ -11,7 +11,7 @@ type Props = {
 };
 
 export type FormValues = {
-  createMode: "express" | "custom";
+  createMode: "demo" | "custom";
 };
 
 type Option = {
@@ -32,7 +32,7 @@ const options: Option[] = [
     imgSrc: "/img/pictograms/creation-mode/custom-creation.svg",
   },
   {
-    value: "express",
+    value: "demo",
     title: "Évaluer un site et un projet demo",
     badgeText: "Découverte de l’outil en 30 secondes",
     badgeColor: "blue",

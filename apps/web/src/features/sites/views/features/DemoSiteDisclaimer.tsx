@@ -1,7 +1,7 @@
 import type { SiteNature } from "shared";
 
 import { useAppDispatch, useAppSelector } from "@/app/hooks/store.hooks";
-import { expressSiteDisclaimerHidden } from "@/features/analytics/core/analyticsEvents";
+import { demoSiteDisclaimerHidden } from "@/features/analytics/core/analyticsEvents";
 import { eventTracked } from "@/features/analytics/core/eventTracked.action";
 import { appSettingUpdated, selectAppSettings } from "@/features/app-settings/core/appSettings";
 import Disclaimer from "@/shared/views/components/Disclaimer/Disclaimer";
@@ -10,16 +10,16 @@ type Props = {
   siteNature: SiteNature;
 };
 
-export default function ExpressSiteDisclaimer({ siteNature }: Props) {
+export default function DemoSiteDisclaimer({ siteNature }: Props) {
   const dispatch = useAppDispatch();
-  const { displayExpressSiteDisclaimer } = useAppSelector(selectAppSettings);
+  const { displayDemoSiteDisclaimer } = useAppSelector(selectAppSettings);
 
   const onDismiss = () => {
-    void dispatch(eventTracked(expressSiteDisclaimerHidden()));
-    dispatch(appSettingUpdated({ field: "displayExpressSiteDisclaimer", value: false }));
+    void dispatch(eventTracked(demoSiteDisclaimerHidden()));
+    dispatch(appSettingUpdated({ field: "displayDemoSiteDisclaimer", value: false }));
   };
 
-  if (!displayExpressSiteDisclaimer) return null;
+  if (!displayDemoSiteDisclaimer) return null;
 
   const siteTypeLabel = siteNature === "FRICHE" ? "friche" : "site";
 

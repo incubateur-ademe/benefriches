@@ -15,7 +15,7 @@ export class HttpCreateSiteApi implements CreateSiteGateway {
     if (!response.ok) throw new Error("Error while creating custom site");
   }
 
-  async saveExpress(newSite: CreateDemoSiteDto): Promise<void> {
+  async saveDemo(newSite: CreateDemoSiteDto): Promise<void> {
     const response = await fetch("/api/sites/create-demo", {
       method: "POST",
       body: JSON.stringify(newSite),
@@ -24,6 +24,6 @@ export class HttpCreateSiteApi implements CreateSiteGateway {
       },
     });
 
-    if (!response.ok) throw new Error("Error while creating express site");
+    if (!response.ok) throw new Error("Error while creating demo site");
   }
 }

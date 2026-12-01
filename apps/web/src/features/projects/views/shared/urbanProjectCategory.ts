@@ -87,13 +87,13 @@ export const getLabelForUrbanProjectCategory = (category: UrbanProjectCategory):
 export const getPictogramForUrbanProjectCategory = (category: UrbanProjectCategory): string => {
   switch (category) {
     case "NEW_URBAN_CENTER":
-      return "/img/pictograms/express-urban-categories/nouvelle-centralite.svg";
+      return "/img/pictograms/demo-urban-categories/nouvelle-centralite.svg";
     case "PUBLIC_FACILITIES":
-      return "/img/pictograms/express-urban-categories/equipement-public.svg";
+      return "/img/pictograms/demo-urban-categories/equipement-public.svg";
     case "RESIDENTIAL_NORMAL_AREA":
-      return "/img/pictograms/express-urban-categories/residentiel-secteur-detendu.svg";
+      return "/img/pictograms/demo-urban-categories/residentiel-secteur-detendu.svg";
     case "RESIDENTIAL_TENSE_AREA":
-      return "/img/pictograms/express-urban-categories/residentiel-secteur-tendu.svg";
+      return "/img/pictograms/demo-urban-categories/residentiel-secteur-tendu.svg";
     case "INDUSTRIAL_FACILITIES":
       return "/img/pictograms/mutability-usages/industry.svg";
     case "OFFICES":
@@ -103,6 +103,6 @@ export const getPictogramForUrbanProjectCategory = (category: UrbanProjectCatego
     case "RENATURATION":
       return "/img/pictograms/mutability-usages/renaturation.svg";
     case "OTHER":
-      return "/img/pictograms/express-urban-categories/projet-urbain.svg";
+      return "/img/pictograms/demo-urban-categories/projet-urbain.svg";
   }
 };
