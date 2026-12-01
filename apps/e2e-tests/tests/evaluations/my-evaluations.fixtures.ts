@@ -1,5 +1,9 @@
 import { test as authTest } from "../../fixtures/auth.fixtures";
 import {
+  createCustomUrbanProjectViaApi,
+  type TestUrbanProject,
+} from "../../fixtures/helpers/reconversion-project-creation.helpers";
+import {
   createCustomSiteViaApi,
   createExpressSiteViaApi,
   type FricheCustomSiteDto,
@@ -66,6 +70,28 @@ export const testWithSites = test.extend<{ testSites: TestSite[] }>({
 
     const testSites = [expressSite, customSite];
     await use(testSites);
+  },
+});
+
+export const PROJECT_SITE_NAME = "Friche ferroviaire de Segré";
+
+// A custom site with two custom urban projects, the newer one listed first
+export const testWithProjects = test.extend<{ testProjects: TestUrbanProject[] }>({
+  testProjects: async ({ authenticatedApiClient }, use) => {
+    const site = await createCustomSiteViaApi(authenticatedApiClient)({
+      ...CUSTOM_SITE_DATA,
+      name: PROJECT_SITE_NAME,
+    });
+    const createUrbanProject = (name: string) =>
+      createCustomUrbanProjectViaApi(authenticatedApiClient)({
+        id: crypto.randomUUID(),
+        relatedSiteId: site.id,
+        name,
+        buildingsFloorAreaDistribution: { RESIDENTIAL: 500, LOCAL_STORE: 500 },
+      });
+    const olderProject = await createUrbanProject("Écoquartier de Segré");
+    const newerProject = await createUrbanProject("Quartier de la gare");
+    await use([newerProject, olderProject]);
   },
 });
 

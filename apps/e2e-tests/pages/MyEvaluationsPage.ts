@@ -69,39 +69,98 @@ export class MyEvaluationsPage {
   }
 
   async openSiteFeatures(siteName: string): Promise<void> {
-    const evaluationCard = this.page.locator("div.rounded-2xl").filter({
-      has: this.page.getByRole("heading", { name: siteName, level: 2 }),
-    });
-    await evaluationCard.getByRole("link", { name: "Voir toutes les données du site" }).click();
+    await this.siteEvaluationCard(siteName)
+      .getByRole("link", { name: "Voir toutes les données du site" })
+      .click();
   }
 
   async openFirstSiteFeatures(): Promise<void> {
     await this.page.getByRole("link", { name: "Voir toutes les données du site" }).first().click();
   }
 
-  async clickModifierForProject(projectName: string): Promise<void> {
-    const projectCard = this.page.locator("div.relative").filter({
-      has: this.page.getByRole("heading", { name: projectName, level: 4 }),
-    });
-    await projectCard.getByRole("button", { name: "Ouvrir le menu d'actions" }).click();
-    await projectCard.getByRole("menuitem", { name: "Modifier" }).click();
-  }
+  // --- Site card (SiteEvaluationCard.tsx) ---
 
-  // --- Site card actions menu (MyEvaluationItem.tsx) ---
-
-  // NOTE: distinct from the project card's menu above — the site card's toggle button is titled
-  // "Voir plus de fonctionnalités" (not "Ouvrir le menu d'actions"), and its edit item reads
-  // "Modifier le site" (not "Modifier").
-  private siteEvaluationCard(siteName: string) {
-    return this.page.locator("div.rounded-2xl").filter({
+  private siteEvaluationCard(siteName: string): Locator {
+    return this.page.getByRole("article").filter({
       has: this.page.getByRole("heading", { name: siteName, level: 2 }),
     });
   }
 
   async openSiteActionsMenu(siteName: string): Promise<void> {
     await this.siteEvaluationCard(siteName)
-      .getByRole("button", { name: "Voir plus de fonctionnalités" })
+      .getByRole("button", { name: `Plus d'actions sur le site ${siteName}` })
       .click();
+  }
+
+  // --- Project tiles (ProjectTile.tsx) ---
+
+  // Each tile action names its project in its accessible label, so the locators need no
+  // tile container.
+  async expectProjectTilesOfSite(siteName: string, projectNames: string[]): Promise<void> {
+    await expect(this.siteEvaluationCard(siteName).getByRole("heading", { level: 4 })).toHaveText(
+      projectNames,
+    );
+  }
+
+  async expectProjectNotVisible(projectName: string): Promise<void> {
+    await expect(
+      this.page.getByRole("heading", { name: projectName, level: 4, exact: true }),
+    ).toHaveCount(0);
+  }
+
+  async expectNewProjectTileOfSite(siteName: string): Promise<void> {
+    await expect(
+      this.siteEvaluationCard(siteName).getByRole("link", {
+        name: "Évaluer un nouveau projet sur ce site",
+      }),
+    ).toBeVisible();
+  }
+
+  async clickViewEvaluationForProject(projectName: string): Promise<void> {
+    await this.page
+      .getByRole("link", { name: `Voir l'évaluation du projet ${projectName}`, exact: true })
+      .click();
+  }
+
+  async clickModifierForProject(projectName: string): Promise<void> {
+    await this.page
+      .getByRole("link", { name: `Modifier le projet ${projectName}`, exact: true })
+      .click();
+  }
+
+  async openProjectActionsMenu(projectName: string): Promise<void> {
+    await this.page
+      .getByRole("button", { name: `Plus d'actions sur le projet ${projectName}`, exact: true })
+      .click();
+  }
+
+  async expectProjectActionsMenuItems(items: string[]): Promise<void> {
+    await expect(this.page.getByRole("menu").getByRole("menuitem")).toHaveText(items);
+  }
+
+  async clickEvaluateVariantForProject(projectName: string): Promise<void> {
+    await this.openProjectActionsMenu(projectName);
+    await this.page
+      .getByRole("menuitem", { name: `Évaluer une variante du projet ${projectName}` })
+      .click();
+  }
+
+  // « Supprimer » opens a DSFR modal through `aria-controls`: wait until DSFR has bound the
+  // modals (see "Gotchas" in AGENTS.md) before clicking it.
+  async deleteProject(projectName: string): Promise<void> {
+    await this.page.locator("dialog[data-fr-js-modal]").first().waitFor({ state: "attached" });
+    await this.openProjectActionsMenu(projectName);
+    await this.page.getByRole("menuitem", { name: `Supprimer le projet ${projectName}` }).click();
+    // The dialog title wraps the project name in no-break spaces: « Projet ».
+    await this.page
+      .getByRole("dialog", { name: /Voulez-vous vraiment supprimer le projet/ })
+      .getByRole("button", { name: "Confirmer la suppression" })
+      .click();
+    const confirmation = this.page.getByRole("dialog", {
+      name: new RegExp(`Votre projet «\\s${projectName}\\s» a été supprimé`),
+    });
+    await expect(confirmation).toBeVisible();
+    await confirmation.getByRole("button", { name: "Fermer" }).click();
   }
 
   // NOTE: HeadlessUI v2's <MenuItems anchor="bottom end"> renders through a floating-ui portal,
