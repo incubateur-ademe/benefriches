@@ -1,4 +1,4 @@
-import type { GetUserSiteEvaluationsResponseDto } from "shared";
+import { getUserSiteEvaluationsResponseDtoSchema } from "shared";
 
 import type { SiteEvaluationGateway } from "../../application/evaluationsList.actions";
 import type { UserSiteEvaluation } from "../../core/types";
@@ -9,7 +9,13 @@ export class HttpSiteEvaluationApi implements SiteEvaluationGateway {
 
     if (!response.ok) throw new Error(`Error while fetching site evaluation list`);
 
-    const jsonResponse = (await response.json()) as GetUserSiteEvaluationsResponseDto;
-    return jsonResponse;
+    const jsonResponse: unknown = await response.json();
+    const result = getUserSiteEvaluationsResponseDtoSchema.safeParse(jsonResponse);
+
+    if (!result.success) {
+      throw new Error("HttpSiteEvaluationApi: Invalid response format");
+    }
+
+    return result.data;
   }
 }
