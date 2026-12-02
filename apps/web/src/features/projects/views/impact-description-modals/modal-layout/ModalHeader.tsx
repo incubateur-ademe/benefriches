@@ -14,6 +14,7 @@ import type { LetterGrade } from "shared";
 import type { Link } from "type-route";
 
 import classNames from "@/shared/views/clsx";
+import { textOf } from "@/shared/views/components/MdxComponents/textOf";
 
 import type { ContentComponentType } from "../../impact-description-modals/config-wizard/config.type";
 import ModalAreaChart from "../../impact-description-modals/modal-charts/ModalAreaChart";
@@ -41,7 +42,6 @@ import {
   type ScoreBadgeLabelKind,
 } from "../../project-development-score/layout/gradeLabels";
 import type { ImpactAreaChartProps } from "../../shared/charts/useImpactAreaChartProps";
-import { textOf } from "../../shared/impacts/documentation/mdxHelpers";
 import ModalBreadcrumb, { type BreadcrumbProps } from "./ModalBreadcrumb";
 
 export const DIALOG_TITLE_ID = "developmentScore-modal-description-title";

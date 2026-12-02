@@ -145,6 +145,13 @@ describe("Photovoltaic business math (characterization)", () => {
                 { amount: 210000, purpose: "technical_studies" },
               ],
             },
+            defaultValues: {
+              photovoltaicPanelsInstallationExpenses: [
+                { amount: 2490000, purpose: "installation_works" },
+                { amount: 120000, purpose: "technical_studies" },
+                { amount: 255000, purpose: "other" },
+              ],
+            },
           },
         })
         .build();
@@ -154,30 +161,28 @@ describe("Photovoltaic business math (characterization)", () => {
       );
 
       expect(initialValues).toEqual({
-        technicalStudy: 210000,
-        works: 20000,
-        other: 0,
+        defaultValues: {
+          worksAmount: 2490000,
+          technicalStudyAmount: 120000,
+          otherAmount: 255000,
+        },
+        installationExpenses: {
+          technicalStudyAmount: 210000,
+          worksAmount: 20000,
+          otherAmount: undefined,
+        },
       });
     });
 
-    it("computes default amounts from electrical power when no expenses were manually entered", () => {
-      const store = new StoreBuilder()
-        .withSteps({
-          RENEWABLE_ENERGY_PHOTOVOLTAIC_POWER: {
-            completed: true,
-            payload: { photovoltaicInstallationElectricalPowerKWc: 3000 },
-          },
-        })
-        .build();
-
-      const initialValues = selectPhotovoltaicPowerStationInstallationExpensesInitialValues(
+    it("returns undefined for defaultValues and installationExpenses if not filled", () => {
+      const store = new StoreBuilder().build();
+      const result = selectPhotovoltaicPowerStationInstallationExpensesInitialValues(
         store.getState(),
       );
 
-      expect(initialValues).toEqual({
-        works: 2490000,
-        technicalStudy: 120000,
-        other: 255000,
+      expect(result).toEqual({
+        defaultValues: undefined,
+        installationExpenses: undefined,
       });
     });
   });

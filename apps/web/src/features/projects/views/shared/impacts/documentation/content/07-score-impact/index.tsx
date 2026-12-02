@@ -1,7 +1,8 @@
 import type { MDXProps } from "mdx/types";
 import type { ComponentType } from "react";
 
-import { heading } from "../../mdxComponents";
+import heading from "@/shared/views/components/MdxComponents/Heading";
+
 import Intro from "./00-intro.mdx";
 import Finances from "./01-finances-collectivite.mdx";
 import Emplois from "./02-emplois.mdx";

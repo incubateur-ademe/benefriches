@@ -3,7 +3,15 @@ import { mapFormValuesToReinstatementExpenses } from "./mappers";
 describe("Reinstatement expenses form mappers", () => {
   describe("convertFormValuesToExpenses", () => {
     it("should return an empty array when form values are empty", () => {
-      const result = mapFormValuesToReinstatementExpenses({});
+      const result = mapFormValuesToReinstatementExpenses({
+        wasteCollectionAmount: undefined,
+        asbestosRemovalAmount: undefined,
+        demolitionAmount: undefined,
+        remediationAmount: undefined,
+        deimpermeabilizationAmount: undefined,
+        sustainableSoilsReinstatementAmount: undefined,
+        otherReinstatementExpenseAmount: undefined,
+      });
       expect(result).toEqual([]);
     });
     it("should filter out undefined and zero values", () => {
@@ -12,6 +20,9 @@ describe("Reinstatement expenses form mappers", () => {
         deimpermeabilizationAmount: undefined,
         demolitionAmount: 50,
         wasteCollectionAmount: 100,
+        sustainableSoilsReinstatementAmount: undefined,
+        otherReinstatementExpenseAmount: undefined,
+        remediationAmount: undefined,
       });
       expect(result).toEqual([
         { purpose: "demolition", amount: 50 },

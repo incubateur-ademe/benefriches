@@ -1,14 +1,6 @@
-import { isValidElement, type ReactNode } from "react";
 import type { LetterGradeWithModifier } from "shared";
 
 import type { ScoreBadgeLabelKind } from "../../../project-development-score/layout/gradeLabels";
-
-export const textOf = (node: ReactNode): string => {
-  if (typeof node === "string" || typeof node === "number") return String(node);
-  if (Array.isArray(node)) return node.map(textOf).join("");
-  if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
-  return "";
-};
 
 const LETTER_GRADE_CELL_REGEX = new RegExp(
   `^([ABCDE])([+-]|_(qualitative|evolution|impact|compliance))?$`,

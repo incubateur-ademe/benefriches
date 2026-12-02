@@ -1,6 +1,6 @@
-export const sumObjectValues = (obj: Record<string, number>) => {
+export const sumObjectValues = (obj: Record<string, number | undefined>) => {
   return Object.values(obj)
-    .filter((amount) => !!amount)
+    .filter((amount): amount is number => !!amount)
     .reduce((sum, amount) => sum + amount, 0);
 };
 

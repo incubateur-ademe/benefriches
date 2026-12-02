@@ -3,9 +3,12 @@ import {
   StoreBuilder,
 } from "@/features/create-project/core/renewable-energy/__tests__/_testStoreHelpers";
 import {
+  nextStepRequested,
   previousStepRequested,
   stepCompletionRequested,
 } from "@/features/create-project/core/renewable-energy/renewableEnergy.actions";
+
+import { selectPhotovoltaicPowerStationInstallationExpensesInitialValues } from "../../../renewableEnergyProject.selectors";
 
 describe("Renewable energy creation - Steps - expenses photovoltaic panels installation", () => {
   it("should complete step and navigate to yearly projected expenses", () => {
@@ -65,5 +68,31 @@ describe("Renewable energy creation - Steps - expenses photovoltaic panels insta
       .build();
     store.dispatch(previousStepRequested());
     expect(getCurrentStep(store)).toBe("RENEWABLE_ENERGY_EXPENSES_INTRODUCTION");
+  });
+
+  it("computes default amounts from electrical power", () => {
+    const store = new StoreBuilder()
+      .withSteps({
+        RENEWABLE_ENERGY_PHOTOVOLTAIC_POWER: {
+          completed: true,
+          payload: { photovoltaicInstallationElectricalPowerKWc: 3000 },
+        },
+      })
+      .withStepsSequence(["RENEWABLE_ENERGY_EXPENSES_INTRODUCTION"])
+      .build();
+    store.dispatch(nextStepRequested());
+
+    const initialValues = selectPhotovoltaicPowerStationInstallationExpensesInitialValues(
+      store.getState(),
+    );
+
+    expect(initialValues).toEqual({
+      defaultValues: {
+        worksAmount: 2490000,
+        technicalStudyAmount: 120000,
+        otherAmount: 255000,
+      },
+      installationExpenses: undefined,
+    });
   });
 });

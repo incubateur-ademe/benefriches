@@ -3,17 +3,25 @@ import ToggleSwitch from "@codegouvfr/react-dsfr/ToggleSwitch";
 import { type ReactNode } from "react";
 
 import DsfrA11yDialog from "../../Dialog/DsfrA11yDialog";
+import SuggestedValuesModalContent, {
+  type SuggestedValuesModalContentProps,
+} from "./SuggestedValuesModalContent";
 
 type Props = {
+  onChange: (checked: boolean) => void;
   defaultChecked: boolean;
-  onChange: (value: boolean) => void;
-  badge: ReactNode;
-  ModalContent?: ReactNode;
+  badge?: ReactNode;
+  modalContent?:
+    | {
+        type: "lazyMdx";
+        files: SuggestedValuesModalContentProps["contents"];
+      }
+    | { type: "node"; children: ReactNode };
 };
 
-const DIALOG_ID = "impact-modal-description";
+const DIALOG_ID = "suggested-values-modal-description";
 
-export default ({ defaultChecked, onChange, badge, ModalContent }: Props) => {
+export default ({ onChange, defaultChecked, modalContent, badge }: Props) => {
   return (
     <>
       <ToggleSwitch
@@ -26,7 +34,7 @@ export default ({ defaultChecked, onChange, badge, ModalContent }: Props) => {
             Appliquer les valeurs par défaut{" "}
             <div className="md:inline-flex justify-center items-center">
               {badge && <span className="fr-badge fr-badge--sm my-0">{badge}</span>}
-              {ModalContent && (
+              {modalContent && (
                 <Button
                   size="small"
                   priority="tertiary no outline"
@@ -48,12 +56,16 @@ export default ({ defaultChecked, onChange, badge, ModalContent }: Props) => {
         labelPosition="right"
         onChange={onChange}
       />
-      {ModalContent && (
+      {modalContent && (
         <DsfrA11yDialog
           dialogId={DIALOG_ID}
           title="🪄 Comment sont calculées les valeurs par défaut ?"
         >
-          {ModalContent}
+          {modalContent.type === "node" ? (
+            modalContent.children
+          ) : (
+            <SuggestedValuesModalContent contents={modalContent.files} />
+          )}
         </DsfrA11yDialog>
       )}
     </>

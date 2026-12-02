@@ -1,3 +1,5 @@
+import { computePhotovoltaicPowerStationInstallationExpensesFromElectricalPower } from "shared";
+
 import { ReadStateHelper } from "../../../helpers/readState";
 import type { AnswerStepHandler } from "../../stepHandler.type";
 
@@ -25,5 +27,26 @@ export const InstallationExpensesHandler: AnswerStepHandler<"RENEWABLE_ENERGY_EX
 
     getNextStepId() {
       return "RENEWABLE_ENERGY_EXPENSES_PROJECTED_YEARLY_EXPENSES";
+    },
+
+    getDefaultAnswers({ answers }) {
+      const electricalPowerKWc = ReadStateHelper.getStepAnswers(
+        answers,
+        "RENEWABLE_ENERGY_PHOTOVOLTAIC_POWER",
+      )?.photovoltaicInstallationElectricalPowerKWc;
+
+      if (!electricalPowerKWc) {
+        return undefined;
+      }
+      const { technicalStudy, other, works } =
+        computePhotovoltaicPowerStationInstallationExpensesFromElectricalPower(electricalPowerKWc);
+
+      return {
+        photovoltaicPanelsInstallationExpenses: [
+          { purpose: "installation_works", amount: works },
+          { purpose: "technical_studies", amount: technicalStudy },
+          { purpose: "other", amount: other },
+        ],
+      };
     },
   };

@@ -1,32 +1,24 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import CallOut, { type CallOutProps } from "@codegouvfr/react-dsfr/CallOut";
 import type { MDXComponents } from "mdx/types";
-import type { ComponentProps, ElementType, ReactNode } from "react";
+import type { ComponentProps } from "react";
 import type { LetterGradeWithModifier } from "shared";
 import { getLetterGradeFromLetterGradeWithModifiers } from "shared";
 
 import classNames from "@/shared/views/clsx";
 import ExternalLink from "@/shared/views/components/ExternalLink/ExternalLink";
+import heading from "@/shared/views/components/MdxComponents/Heading";
+import { textOf } from "@/shared/views/components/MdxComponents/textOf";
 
 import { LETTER_GRADE_COLORS } from "../../../project-development-score/layout/colors";
 import { getLetterGradeBadgeText } from "../../../project-development-score/layout/gradeLabels";
-import { parseLetterGradeCell, textOf } from "./mdxHelpers";
+import { parseLetterGradeCell } from "./mdxHelpers";
 
 /**
  * Conventions utilisées dans les .mdx :
  * - `> ℹ️ ...` `> ⚠️ ...` `> ✅ ...` `> 📌 ...` `> ❌ ...`  → CallOut (info / warning / success / neutral / error)
  * - cellule de tableau commençant par `➕` / `➖` / `±`     → badge Bénéfice / Coût / Variable
  */
-
-/** "🏗️ Bilan d'exploitation" → "bilan-d-exploitation" (sert d'ancre pour les liens `#...`) */
-export const slugify = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-
 const CALLOUT_VARIANTS: Record<string, CallOutProps["colorVariant"]> = {
   ℹ: "blue-ecume",
   "⚠": "yellow-moutarde",
@@ -40,14 +32,6 @@ const SIGN_STYLES: [string, string][] = [
   ["➖", "bg-red-100 text-error-ultradark"],
   ["±", "bg-gray-100"],
 ];
-
-export const heading =
-  (Tag: ElementType, className: string) =>
-  ({ children }: { children?: ReactNode }) => (
-    <Tag id={slugify(textOf(children))} className={classNames("scroll-mt-20", className)}>
-      {children}
-    </Tag>
-  );
 
 const GradeBadge = ({ letterGrade }: { letterGrade: LetterGradeWithModifier }) => {
   const { textColor, bgColor } =
@@ -160,11 +144,11 @@ export const documentationMdxComponents: MDXComponents = {
   // Niveaux décalés d'un cran : le <h1> de la page est dans ImpactDocumentation.tsx
   ...developmentScoreMdxComponents,
 
-  h1: heading("h3", "text-2xl font-bold mb-4"),
-  h2: heading("h4", "text-xl font-semibold mt-6 mb-3"),
-  h3: heading("h5", "text-lg font-semibold mt-2 mb-2"),
-  h4: heading("h6", "text-base font-bold mt-2 mb-2"),
-  h5: heading("span", "text-base font-semibold mt-2 mb-2"),
+  h1: heading("h3", "text-2xl font-bold mb-4 scroll-mt-20"),
+  h2: heading("h4", "text-xl font-semibold mt-6 mb-3 scroll-mt-20"),
+  h3: heading("h5", "text-lg font-semibold mt-2 mb-2 scroll-mt-20"),
+  h4: heading("h6", "text-base font-bold mt-2 mb-2 scroll-mt-20"),
+  h5: heading("span", "text-base font-semibold mt-2 mb-2 scroll-mt-20"),
 
   td: ({ children }: ComponentProps<"td">) => {
     const text = textOf(children).trim();

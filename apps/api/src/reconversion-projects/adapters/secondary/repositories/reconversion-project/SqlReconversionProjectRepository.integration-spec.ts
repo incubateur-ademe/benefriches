@@ -337,7 +337,7 @@ describe("SqlReconversionProjectRepository integration", () => {
           const siteId = await insertSiteInDb();
           const reinstatementCosts: ReconversionProjectSaveDto["reinstatementCosts"] = [
             { amount: 1000, purpose: "waste_collection" },
-            { amount: 2000, purpose: "other_reinstatement_costs" },
+            { amount: 2000, purpose: "other_reinstatement" },
           ] as const;
           const reconversionProject = buildReconversionProject({
             ...buildExhaustiveReconversionProjectProps(),

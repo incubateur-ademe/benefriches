@@ -25,7 +25,7 @@ export async function up(knex: Knex): Promise<void> {
     const reinstatementCostsToInsert = result.map(({ id, reinstatement_cost }) => {
       return {
         id: uuid(),
-        purpose: "other_reinstatement_costs",
+        purpose: "other_reinstatement",
         amount: reinstatement_cost,
         reconversion_project_id: id,
       };

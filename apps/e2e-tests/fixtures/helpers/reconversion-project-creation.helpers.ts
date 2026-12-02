@@ -161,7 +161,7 @@ export const createCustomUrbanProjectViaApi =
         { amount: 120000, purpose: "waste_collection" },
         { amount: 33333, purpose: "deimpermeabilization" },
         { amount: 44444, purpose: "sustainable_soils_reinstatement" },
-        { amount: 1, purpose: "other_reinstatement_costs" },
+        { amount: 1, purpose: "other_reinstatement" },
       ],
       sitePurchaseSellingPrice: 150000,
       sitePurchasePropertyTransferDuties: 12000,

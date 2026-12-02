@@ -1,7 +1,7 @@
-import type { ComputedInstallationExpenses, UrbanProjectDevelopmentExpense } from "shared";
+import type { UrbanProjectDevelopmentExpense } from "shared";
 import { typedObjectEntries } from "shared";
 
-import type { FormValues } from "@/features/create-project/views/project-form/common/expenses/installation-expenses/InstallationExpensesForm";
+import type { FormValues } from "./InstallationExpensesForm";
 
 const purposeMapKeys = {
   technicalStudyAmount: "technical_studies",
@@ -27,27 +27,10 @@ export const mapFormValuesToExpenses = (
 };
 
 export const mapExpensesToFormValues = (expenses: UrbanProjectDevelopmentExpense[]): FormValues => {
-  return expenses.reduce<FormValues>((acc, cur) => {
-    return { ...acc, [expensesToFormValuesMap[cur.purpose]]: cur.amount };
-  }, {});
-};
-
-const mapDefaultValuesToFormValues = (defaultValues: ComputedInstallationExpenses): FormValues => {
-  const { developmentWorks, technicalStudies, other } = defaultValues;
-  return {
-    worksAmount: developmentWorks && Math.round(developmentWorks),
-    technicalStudyAmount: technicalStudies && Math.round(technicalStudies),
-    otherAmount: other && Math.round(other),
-  };
-};
-
-export const mapInitialValues = (
-  preEnteredData: UrbanProjectDevelopmentExpense[] | undefined,
-  defaultValues: ComputedInstallationExpenses | undefined,
-): FormValues | undefined => {
-  if (preEnteredData) return mapExpensesToFormValues(preEnteredData);
-
-  if (defaultValues) return mapDefaultValuesToFormValues(defaultValues);
-
-  return undefined;
+  return expenses.reduce<FormValues>(
+    (acc, cur) => {
+      return { ...acc, [expensesToFormValuesMap[cur.purpose]]: cur.amount };
+    },
+    { worksAmount: undefined, technicalStudyAmount: undefined, otherAmount: undefined },
+  );
 };

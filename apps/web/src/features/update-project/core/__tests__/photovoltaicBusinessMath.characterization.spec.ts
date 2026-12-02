@@ -174,32 +174,39 @@ describe("Photovoltaic business math on update (characterization)", () => {
               { amount: 210000, purpose: "technical_studies" },
             ],
           },
+          defaultValues: {
+            photovoltaicPanelsInstallationExpenses: [
+              { amount: 200000, purpose: "installation_works" },
+              { amount: 20000, purpose: "technical_studies" },
+              { amount: 100, purpose: "other" },
+            ],
+          },
         },
       });
 
-      const initialValues = selectPhotovoltaicPowerStationInstallationExpensesInitialValues(state);
+      const { defaultValues, installationExpenses } =
+        selectPhotovoltaicPowerStationInstallationExpensesInitialValues(state);
 
-      expect(initialValues).toEqual({
-        technicalStudy: 210000,
-        works: 20000,
-        other: 0,
+      expect(installationExpenses).toEqual({
+        technicalStudyAmount: 210000,
+        worksAmount: 20000,
+        otherAmount: undefined,
+      });
+
+      expect(defaultValues).toEqual({
+        technicalStudyAmount: 20000,
+        worksAmount: 200000,
+        otherAmount: 100,
       });
     });
+    it("returns undefined for defaultValues and installationExpenses if not filled", () => {
+      const state = buildState({});
 
-    it("computes default amounts from electrical power when no expenses were manually entered", () => {
-      const state = buildState({
-        RENEWABLE_ENERGY_PHOTOVOLTAIC_POWER: {
-          completed: true,
-          payload: { photovoltaicInstallationElectricalPowerKWc: 3000 },
-        },
-      });
+      const result = selectPhotovoltaicPowerStationInstallationExpensesInitialValues(state);
 
-      const initialValues = selectPhotovoltaicPowerStationInstallationExpensesInitialValues(state);
-
-      expect(initialValues).toEqual({
-        works: 2490000,
-        technicalStudy: 120000,
-        other: 255000,
+      expect(result).toEqual({
+        defaultValues: undefined,
+        installationExpenses: undefined,
       });
     });
   });

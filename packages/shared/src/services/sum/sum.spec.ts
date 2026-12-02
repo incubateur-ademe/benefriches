@@ -13,7 +13,6 @@ describe("sum util", () => {
 
     for (const { input, output } of testCases) {
       it(`returns ${output} for ${JSON.stringify(input)}`, () => {
-        // @ts-expect-error invalid input
         assert.strictEqual(sumObjectValues(input), output);
       });
     }

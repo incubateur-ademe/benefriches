@@ -2,7 +2,9 @@ import { Text, View } from "@react-pdf/renderer";
 import type { ComponentProps, ReactNode } from "react";
 import { getLetterGradeFromLetterGradeWithModifiers, type LetterGradeWithModifier } from "shared";
 
-import { parseLetterGradeCell, textOf } from "../../../shared/impacts/documentation/mdxHelpers";
+import { textOf } from "@/shared/views/components/MdxComponents/textOf";
+
+import { parseLetterGradeCell } from "../../../shared/impacts/documentation/mdxHelpers";
 import { getLetterGradeBadgeText } from "../../layout/gradeLabels";
 import { extractGradeColor, renderChildren, type Style } from "./helpers";
 import { exportModalPdfStyles } from "./styles";

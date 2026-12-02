@@ -1,8 +1,4 @@
-import type {
-  ReinstatementExpense,
-  ReinstatementExpensePurpose,
-  ComputedReinstatementExpenses,
-} from "shared";
+import type { ReinstatementExpense, ReinstatementExpensePurpose } from "shared";
 import { typedObjectKeys } from "shared";
 
 import type { FormValues } from "./ReinstatementExpensesForm";
@@ -41,35 +37,21 @@ export const mapFormValuesToReinstatementExpenses = (
 export const mapReinstatementExpensesToFormValues = (
   values: ReinstatementExpense[],
 ): FormValues => {
-  return values.reduce<FormValues>((acc, cur) => {
-    if (cur.amount === 0) {
-      return acc;
-    }
-    return { ...acc, [expensesToFormValuesMap[cur.purpose]]: cur.amount };
-  }, {});
-};
-
-export const mapInitialValues = (
-  preEnteredData: ReinstatementExpense[] | undefined,
-  defaultReinstatementExpenses: ComputedReinstatementExpenses,
-): FormValues => {
-  if (preEnteredData) {
-    return mapReinstatementExpensesToFormValues(preEnteredData);
-  }
-
-  const {
-    asbestosRemoval,
-    demolition,
-    remediation,
-    deimpermeabilization,
-    sustainableSoilsReinstatement,
-  } = defaultReinstatementExpenses;
-  return {
-    deimpermeabilizationAmount: deimpermeabilization && Math.round(deimpermeabilization),
-    sustainableSoilsReinstatementAmount:
-      sustainableSoilsReinstatement && Math.round(sustainableSoilsReinstatement),
-    remediationAmount: remediation && Math.round(remediation),
-    demolitionAmount: demolition && Math.round(demolition),
-    asbestosRemovalAmount: asbestosRemoval && Math.round(asbestosRemoval),
-  };
+  return values.reduce<FormValues>(
+    (acc, cur) => {
+      if (cur.amount === 0) {
+        return acc;
+      }
+      return { ...acc, [expensesToFormValuesMap[cur.purpose]]: cur.amount };
+    },
+    {
+      asbestosRemovalAmount: undefined,
+      deimpermeabilizationAmount: undefined,
+      demolitionAmount: undefined,
+      otherReinstatementExpenseAmount: undefined,
+      remediationAmount: undefined,
+      sustainableSoilsReinstatementAmount: undefined,
+      wasteCollectionAmount: undefined,
+    },
+  );
 };
