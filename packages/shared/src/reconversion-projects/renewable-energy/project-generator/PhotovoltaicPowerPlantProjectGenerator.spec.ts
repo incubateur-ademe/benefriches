@@ -151,7 +151,7 @@ describe("PhotovoltaicPowerPlantProjectGenerator", () => {
         decontaminatedSoilSurface: 3750,
         yearlyProjectedCosts: [
           {
-            amount: 10_500,
+            amount: 11_000,
             purpose: "rent",
           },
           {
@@ -159,7 +159,7 @@ describe("PhotovoltaicPowerPlantProjectGenerator", () => {
             purpose: "maintenance",
           },
           {
-            amount: 5_313,
+            amount: 5_000,
             purpose: "taxes",
           },
           {
@@ -169,7 +169,7 @@ describe("PhotovoltaicPowerPlantProjectGenerator", () => {
         ],
         yearlyProjectedRevenues: [
           {
-            amount: 168_975,
+            amount: 169_000,
             source: "operations",
           },
         ],
@@ -289,7 +289,7 @@ describe("PhotovoltaicPowerPlantProjectGenerator", () => {
         decontaminatedSoilSurface: undefined,
         yearlyProjectedCosts: [
           {
-            amount: 10500,
+            amount: 11000,
             purpose: "rent",
           },
           {
@@ -297,7 +297,7 @@ describe("PhotovoltaicPowerPlantProjectGenerator", () => {
             purpose: "maintenance",
           },
           {
-            amount: 5313,
+            amount: 5000,
             purpose: "taxes",
           },
           {
@@ -307,7 +307,7 @@ describe("PhotovoltaicPowerPlantProjectGenerator", () => {
         ],
         yearlyProjectedRevenues: [
           {
-            amount: 168_975,
+            amount: 169_000,
             source: "operations",
           },
         ],

@@ -1,4 +1,5 @@
 import type { TExpense } from "../../financial";
+import { roundEstimatedValue } from "../../services/round-numbers/roundEstimatedValue";
 
 export type RecurringExpensePurpose = "rent" | "maintenance" | "taxes" | "other";
 
@@ -13,20 +14,20 @@ const PHOTOVOLTAIC_POWER_PLANT_ECONOMICAL_RATIO_EURO_PER_KWC_PER_YEAR = {
 };
 
 const computeDefaultPhotovoltaicYearlyRentAmount = (electricalPowerKWc: number) => {
-  return Math.round(
+  return roundEstimatedValue(
     electricalPowerKWc * PHOTOVOLTAIC_POWER_PLANT_ECONOMICAL_RATIO_EURO_PER_KWC_PER_YEAR.rent,
   );
 };
 
 const computeDefaultPhotovoltaicYearlyMaintenanceAmount = (electricalPowerKWc: number) => {
-  return Math.round(
+  return roundEstimatedValue(
     electricalPowerKWc *
       PHOTOVOLTAIC_POWER_PLANT_ECONOMICAL_RATIO_EURO_PER_KWC_PER_YEAR.maintenance,
   );
 };
 
 const computeDefaultPhotovoltaicYearlyTaxesAmount = (electricalPowerKWc: number) => {
-  return Math.round(
+  return roundEstimatedValue(
     electricalPowerKWc * PHOTOVOLTAIC_POWER_PLANT_ECONOMICAL_RATIO_EURO_PER_KWC_PER_YEAR.taxes,
   );
 };
