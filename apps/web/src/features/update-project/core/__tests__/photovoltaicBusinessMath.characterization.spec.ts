@@ -18,7 +18,6 @@ import {
   selectPhotovoltaicPowerStationYearlyExpensesInitialValues,
   selectPhotovoltaicPowerViewData,
   selectPhotovoltaicSurfaceViewData,
-  selectPVYearlyProjectedRevenueViewData,
 } from "../updateProject.selectors";
 import type { UpdateProjectView } from "../updateProject.types";
 
@@ -217,34 +216,40 @@ describe("Photovoltaic business math on update (characterization)", () => {
         RENEWABLE_ENERGY_EXPENSES_PROJECTED_YEARLY_EXPENSES: {
           completed: true,
           payload: { yearlyProjectedExpenses: [{ purpose: "rent", amount: 12000 }] },
+          defaultValues: {
+            yearlyProjectedExpenses: [
+              { amount: 15000, purpose: "maintenance" },
+              { amount: 2000, purpose: "rent" },
+            ],
+          },
         },
       });
 
-      const initialValues = selectPhotovoltaicPowerStationYearlyExpensesInitialValues(state);
+      const { currentValues, suggestedValues } =
+        selectPhotovoltaicPowerStationYearlyExpensesInitialValues(state);
 
-      expect(initialValues).toEqual({
+      expect(currentValues).toEqual({
         rent: 12000,
-        maintenance: 0,
-        taxes: 0,
-        other: 0,
+        maintenance: undefined,
+        taxes: undefined,
+        other: undefined,
+      });
+      expect(suggestedValues).toEqual({
+        rent: 2000,
+        maintenance: 15000,
+        taxes: undefined,
+        other: undefined,
       });
     });
 
-    it("computes default amounts from electrical power when no expenses were manually entered", () => {
-      const state = buildState({
-        RENEWABLE_ENERGY_PHOTOVOLTAIC_POWER: {
-          completed: true,
-          payload: { photovoltaicInstallationElectricalPowerKWc: 3000 },
-        },
-      });
+    it("returns undefined for suggestedValues and currentValues if not filled", () => {
+      const state = buildState({});
 
-      const initialValues = selectPhotovoltaicPowerStationYearlyExpensesInitialValues(state);
+      const result = selectPhotovoltaicPowerStationYearlyExpensesInitialValues(state);
 
-      expect(initialValues).toEqual({
-        rent: 21000,
-        maintenance: 54000,
-        taxes: 10626,
-        other: 0,
+      expect(result).toEqual({
+        defaultValues: undefined,
+        installationExpenses: undefined,
       });
     });
   });
@@ -284,26 +289,6 @@ describe("Photovoltaic business math on update (characterization)", () => {
         localOrRegionalAuthority: 0,
         publicSubsidies: 0,
         other: 0,
-      });
-    });
-  });
-
-  describe("selectPVYearlyProjectedRevenueViewData", () => {
-    it("computes the default recurring operations revenue from expected annual production when no revenue was manually entered", () => {
-      const state = buildState({
-        RENEWABLE_ENERGY_PHOTOVOLTAIC_EXPECTED_ANNUAL_PRODUCTION: {
-          completed: true,
-          payload: { photovoltaicExpectedAnnualProduction: 12000 },
-        },
-      });
-
-      const viewData = selectPVYearlyProjectedRevenueViewData(state);
-
-      expect(viewData).toEqual({
-        initialValues: {
-          operations: 900000,
-          other: 0,
-        },
       });
     });
   });

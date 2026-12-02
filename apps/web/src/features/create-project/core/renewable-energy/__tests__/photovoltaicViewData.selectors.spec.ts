@@ -178,10 +178,11 @@ describe("Photovoltaic ViewData selectors", () => {
   });
 
   describe("selectPVYearlyProjectedRevenueViewData", () => {
-    it("returns initial values", () => {
+    it("returns currentValues and no suggestedValues", () => {
       const viewData = selectPVYearlyProjectedRevenueViewData(MOCK_STATE);
       expect(viewData).toEqual({
-        initialValues: expect.any(Object),
+        currentValues: expect.any(Object),
+        suggestedValues: undefined,
       });
     });
   });

@@ -230,6 +230,10 @@ export class PhotovoltaicProjectCreationPage {
     await this.page.getByRole("button", { name: "Passer" }).click();
   }
 
+  async expectInputsAddonHintEuroByYear(count: number): Promise<void> {
+    await expect(this.page.getByText("€ / an")).toHaveCount(count);
+  }
+
   async submitOrSkipStep(): Promise<void> {
     await this.page.getByRole("button", { name: /Valider|Passer/ }).click();
   }

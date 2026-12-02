@@ -15,6 +15,7 @@ import type { SuggestedValuesModalContentProps } from "./SuggestedValuesModalCon
 
 type Props<TFieldKey extends string> = {
   title: ReactNode;
+  addonText?: string;
   fields: {
     name: TFieldKey;
     label: string;
@@ -52,6 +53,7 @@ const MonetaryInputsFormInner = ({
   onBack,
   onFieldChange,
   suggestions,
+  addonText = "€",
 }: Props<string>) => {
   const emptyValues = fromEntries(fields.map(({ name }) => [name, undefined]));
 
@@ -117,7 +119,7 @@ const MonetaryInputsFormInner = ({
           <FormRowNumericInput
             controller={{ name, control }}
             key={name}
-            addonText="€"
+            addonText={addonText}
             label={
               <>
                 {label} {info}
@@ -140,7 +142,7 @@ const MonetaryInputsFormInner = ({
 
         <RowNumericInput
           label={<span className="font-medium text-dsfr-text-label-grey">Total</span>}
-          addonText="€"
+          addonText={addonText}
           nativeInputProps={{
             value: new Intl.NumberFormat("fr-FR").format(sumObjectValues(formValues)),
           }}

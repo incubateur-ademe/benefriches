@@ -1,10 +1,16 @@
-import type { RecurringExpense } from "shared";
+import { type RecurringExpensePurpose, typedObjectKeys } from "shared";
 
 import { useAppSelector } from "@/app/hooks/store.hooks";
 import { useRenewableEnergyForm } from "@/features/create-project/views/photovoltaic-power-station/renewable-energy-form/useRenewableEnergyForm";
-import YearlyProjectedExpensesForm from "@/features/create-project/views/project-form/common/expenses/yearly-projected-expenses";
 import ExternalLink from "@/shared/views/components/ExternalLink/ExternalLink";
-import FormInfo from "@/shared/views/layout/WizardFormLayout/FormInfo";
+import MonetaryInputsForm from "@/shared/views/components/form/MonetaryInputsForm/MonetaryInputsForm";
+
+const FIELDS: { name: RecurringExpensePurpose; label: string }[] = [
+  { name: "rent", label: "Loyer" },
+  { name: "maintenance", label: "Maintenance" },
+  { name: "taxes", label: "Taxes et impôts" },
+  { name: "other", label: "Autres dépenses" },
+];
 
 function YearlyProjectedExpensesFormContainer() {
   const {
@@ -12,34 +18,52 @@ function YearlyProjectedExpensesFormContainer() {
     onRequestStepCompletion,
     selectPhotovoltaicPowerStationYearlyExpensesInitialValues,
   } = useRenewableEnergyForm();
-  const initialValues = useAppSelector(selectPhotovoltaicPowerStationYearlyExpensesInitialValues);
+  const { currentValues, suggestedValues } = useAppSelector(
+    selectPhotovoltaicPowerStationYearlyExpensesInitialValues,
+  );
 
   return (
-    <YearlyProjectedExpensesForm
-      initialValues={initialValues}
-      instructions={
-        <FormInfo emoji="auto">
-          <span className="title">D’où viennent les montants préremplis ?</span>
-          <p>
-            Montants calculés d’après les informations que vous avez renseigné et les dépenses
-            financiers moyens en France de chaque poste de dépense.
-          </p>
-          <p>
-            <strong>Source&nbsp;: </strong>
-            <br />
-            <ExternalLink href="https://www.cre.fr/documents/Publications/Rapports-thematiques/Couts-et-rentabilites-du-grand-photovoltaique-en-metropole-continentale">
-              Commission de régulation de l'énergie
-            </ExternalLink>
-          </p>
-        </FormInfo>
-      }
-      onSubmit={(expenses: RecurringExpense[]) => {
+    <MonetaryInputsForm
+      currentValues={currentValues}
+      fields={FIELDS}
+      suggestions={{
+        values: suggestedValues,
+        explanation: {
+          type: "node",
+          children: (
+            <>
+              <p>
+                Montants calculés d’après les informations que vous avez renseignées (Puissance
+                installée en KWc) et les dépenses financiers moyens en France de chaque poste de
+                dépense.
+              </p>
+              <p>
+                <strong>Source&nbsp;: </strong>
+                <br />
+                <ExternalLink href="https://www.cre.fr/documents/Publications/Rapports-thematiques/Couts-et-rentabilites-du-grand-photovoltaique-en-metropole-continentale">
+                  Commission de régulation de l'énergie
+                </ExternalLink>
+              </p>
+            </>
+          ),
+        },
+      }}
+      addonText="€ / an"
+      onSubmit={(expenses) => {
         onRequestStepCompletion({
           stepId: "RENEWABLE_ENERGY_EXPENSES_PROJECTED_YEARLY_EXPENSES",
-          answers: { yearlyProjectedExpenses: expenses },
+          answers: {
+            yearlyProjectedExpenses: typedObjectKeys(expenses)
+              .filter((sourceKey) => !!expenses[sourceKey])
+              .map((sourceKey) => ({
+                purpose: sourceKey,
+                amount: expenses[sourceKey] as number,
+              })),
+          },
         });
       }}
       onBack={onBack}
+      title="Dépenses annuelles d'exploitation"
     />
   );
 }

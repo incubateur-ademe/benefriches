@@ -1,7 +1,6 @@
 import { createSelector } from "@reduxjs/toolkit";
 import type { Selector } from "@reduxjs/toolkit";
 import type { TExpense } from "shared";
-import { computePhotovoltaicPowerStationYearlyExpensesFromElectricalPower } from "shared";
 
 import type { RootState } from "@/app/store/store";
 import type { RenewableEnergyStepsState } from "@/features/create-project/core/renewable-energy/step-handlers/stepHandler.type";
@@ -16,31 +15,52 @@ const getExpenseAmountByPurpose = <TExpenses extends TExpense<string>[]>(
 };
 
 type PhotovoltaicPowerStationYearlyExpensesInitialValues = {
-  rent: number;
-  maintenance: number;
-  taxes: number;
-  other: number;
+  suggestedValues:
+    | {
+        rent: number | undefined;
+        maintenance: number | undefined;
+        taxes: number | undefined;
+        other: number | undefined;
+      }
+    | undefined;
+  currentValues:
+    | {
+        rent: number | undefined;
+        maintenance: number | undefined;
+        taxes: number | undefined;
+        other: number | undefined;
+      }
+    | undefined;
 };
 export const createSelectPhotovoltaicPowerStationYearlyExpensesInitialValues = (
   selectSteps: Selector<RootState, RenewableEnergyStepsState>,
 ) =>
   createSelector([selectSteps], (steps): PhotovoltaicPowerStationYearlyExpensesInitialValues => {
-    const yearlyStep = ReadStateHelper.getStepAnswers(
+    const yearlyProjectedExpenses = ReadStateHelper.getStepAnswers(
       steps,
       "RENEWABLE_ENERGY_EXPENSES_PROJECTED_YEARLY_EXPENSES",
-    );
-    const enteredExpenses = yearlyStep?.yearlyProjectedExpenses;
-    if (enteredExpenses?.length) {
-      return {
-        rent: getExpenseAmountByPurpose(enteredExpenses, "rent") ?? 0,
-        maintenance: getExpenseAmountByPurpose(enteredExpenses, "maintenance") ?? 0,
-        taxes: getExpenseAmountByPurpose(enteredExpenses, "taxes") ?? 0,
-        other: getExpenseAmountByPurpose(enteredExpenses, "other") ?? 0,
-      };
-    }
+    )?.yearlyProjectedExpenses;
+    const suggestedValues = ReadStateHelper.getDefaultAnswers(
+      steps,
+      "RENEWABLE_ENERGY_EXPENSES_PROJECTED_YEARLY_EXPENSES",
+    )?.yearlyProjectedExpenses;
 
-    const electricalPowerKWc =
-      ReadStateHelper.getStepAnswers(steps, "RENEWABLE_ENERGY_PHOTOVOLTAIC_POWER")
-        ?.photovoltaicInstallationElectricalPowerKWc ?? 0;
-    return computePhotovoltaicPowerStationYearlyExpensesFromElectricalPower(electricalPowerKWc);
+    return {
+      suggestedValues: suggestedValues
+        ? {
+            rent: getExpenseAmountByPurpose(suggestedValues, "rent"),
+            taxes: getExpenseAmountByPurpose(suggestedValues, "taxes"),
+            maintenance: getExpenseAmountByPurpose(suggestedValues, "maintenance"),
+            other: getExpenseAmountByPurpose(suggestedValues, "other"),
+          }
+        : undefined,
+      currentValues: yearlyProjectedExpenses
+        ? {
+            rent: getExpenseAmountByPurpose(yearlyProjectedExpenses, "rent"),
+            taxes: getExpenseAmountByPurpose(yearlyProjectedExpenses, "taxes"),
+            maintenance: getExpenseAmountByPurpose(yearlyProjectedExpenses, "maintenance"),
+            other: getExpenseAmountByPurpose(yearlyProjectedExpenses, "other"),
+          }
+        : undefined,
+    };
   });

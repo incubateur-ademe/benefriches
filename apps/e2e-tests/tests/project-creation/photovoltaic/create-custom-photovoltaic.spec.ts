@@ -115,6 +115,7 @@ test.describe("photovoltaic project creation - custom mode", () => {
 
     // Yearly projected expenses: accept pre-filled defaults
     await pvProjectCreationPage.expectStepTitle("Dépenses annuelles");
+    await pvProjectCreationPage.expectInputsAddonHintEuroByYear(5);
     await pvProjectCreationPage.submitOrSkipStep();
 
     // --- Revenue ---
@@ -125,6 +126,7 @@ test.describe("photovoltaic project creation - custom mode", () => {
 
     // Yearly projected revenue: accept pre-filled defaults
     await pvProjectCreationPage.expectStepTitle("Recettes annuelles");
+    await pvProjectCreationPage.expectInputsAddonHintEuroByYear(3);
     await pvProjectCreationPage.submitOrSkipStep();
 
     // Financial assistance: skip or accept defaults
