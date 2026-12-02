@@ -1,4 +1,4 @@
-import { computePropertyTransferDutiesFromSellingPrice, roundToInteger } from "shared";
+import { computePropertyTransferDutiesFromSellingPrice, roundEstimatedValue } from "shared";
 
 import { willDeveloperResellBuildings } from "@/features/create-project/core/urban-project/step-handlers/stakeholders/stakeholdersReaders";
 
@@ -33,12 +33,12 @@ export const RevenueExpectedSiteResaleHandler = {
       return undefined;
     }
 
-    const siteResaleExpectedSellingPrice = roundToInteger(
+    const siteResaleExpectedSellingPrice = roundEstimatedValue(
       landWithoutBuildingsMedianPricePerSquareMeters * siteSurfaceArea,
     );
     return {
       siteResaleExpectedSellingPrice,
-      siteResaleExpectedPropertyTransferDuties: roundToInteger(
+      siteResaleExpectedPropertyTransferDuties: roundEstimatedValue(
         computePropertyTransferDutiesFromSellingPrice(siteResaleExpectedSellingPrice),
       ),
     };

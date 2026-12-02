@@ -1,5 +1,5 @@
 import { typedObjectEntries } from "../../object-entries";
-import { roundToInteger, sumObjectValues } from "../../services";
+import { roundEstimatedValue, roundToInteger, sumObjectValues } from "../../services";
 import type { UrbanProjectUseWithBuilding, BuildingsUseDistribution } from "./uses/urbanProjectUse";
 
 type BuildingsUseResaleRatioPerSquareMeters = Record<
@@ -36,15 +36,17 @@ export const DEFAULT_RESALE_RATIO_PER_SQUARE_METERS = {
 export const computeExpectedPostDevelopmentResaleSellingPriceFromSurfaces = (
   buildingsFloorAreaDistribution: BuildingsUseDistribution,
 ): number => {
-  return typedObjectEntries(buildingsFloorAreaDistribution).reduce(
-    (total, [surfaceName, surfaceArea]) => {
-      const pricePerSquareMeter = DEFAULT_RESALE_RATIO_PER_SQUARE_METERS[surfaceName];
-      if (pricePerSquareMeter) {
-        return total + roundToInteger(pricePerSquareMeter * (surfaceArea ?? 0));
-      }
-      return total;
-    },
-    0,
+  return roundEstimatedValue(
+    typedObjectEntries(buildingsFloorAreaDistribution).reduce(
+      (total, [surfaceName, surfaceArea]) => {
+        const pricePerSquareMeter = DEFAULT_RESALE_RATIO_PER_SQUARE_METERS[surfaceName];
+        if (pricePerSquareMeter) {
+          return total + roundToInteger(pricePerSquareMeter * (surfaceArea ?? 0));
+        }
+        return total;
+      },
+      0,
+    ),
   );
 };
 
@@ -77,15 +79,17 @@ const TENSE_AREA_RESALE_RATIO_PER_SQUARE_METERS = {
 export const computeExpectedPostDevelopmentResaleSellingPriceFromSurfacesInTenseArea = (
   buildingsFloorAreaDistribution: BuildingsUseDistribution,
 ): number => {
-  return typedObjectEntries(buildingsFloorAreaDistribution).reduce(
-    (total, [surfaceName, surfaceArea]) => {
-      const pricePerSquareMeter = TENSE_AREA_RESALE_RATIO_PER_SQUARE_METERS[surfaceName];
-      if (pricePerSquareMeter) {
-        return total + roundToInteger(pricePerSquareMeter * (surfaceArea ?? 0));
-      }
-      return total;
-    },
-    0,
+  return roundEstimatedValue(
+    typedObjectEntries(buildingsFloorAreaDistribution).reduce(
+      (total, [surfaceName, surfaceArea]) => {
+        const pricePerSquareMeter = TENSE_AREA_RESALE_RATIO_PER_SQUARE_METERS[surfaceName];
+        if (pricePerSquareMeter) {
+          return total + roundToInteger(pricePerSquareMeter * (surfaceArea ?? 0));
+        }
+        return total;
+      },
+      0,
+    ),
   );
 };
 
@@ -125,18 +129,21 @@ export const computeExpectedBuildingsResalePriceFromRefenceDataAndSurfaces = (pr
     return undefined;
   }
 
-  return typedObjectEntries(props.buildingsFloorAreaDistribution).reduce(
-    (total, [surfaceName, surfaceArea = 0]) => {
-      const percentRatio = PERCENT_RATIO_PER_BUILDINGS_TYPE[surfaceName] ?? 0.4;
-      if (percentRatio !== undefined) {
-        const pricePerSquareMeter = percentRatio * props.propertyValueMedianPricePerSquareMeters;
-        const surfaceRatio = surfaceArea / totalFloorArea;
-        return (
-          total + roundToInteger(pricePerSquareMeter * (surfaceRatio * props.buildingFootprintArea))
-        );
-      }
-      return total;
-    },
-    0,
+  return roundEstimatedValue(
+    typedObjectEntries(props.buildingsFloorAreaDistribution).reduce(
+      (total, [surfaceName, surfaceArea = 0]) => {
+        const percentRatio = PERCENT_RATIO_PER_BUILDINGS_TYPE[surfaceName] ?? 0.4;
+        if (percentRatio !== undefined) {
+          const pricePerSquareMeter = percentRatio * props.propertyValueMedianPricePerSquareMeters;
+          const surfaceRatio = surfaceArea / totalFloorArea;
+          return (
+            total +
+            roundToInteger(pricePerSquareMeter * (surfaceRatio * props.buildingFootprintArea))
+          );
+        }
+        return total;
+      },
+      0,
+    ),
   );
 };

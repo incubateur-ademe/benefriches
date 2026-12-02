@@ -222,10 +222,10 @@ describe("GenerateAndSaveReconversionProjectFromTemplateUseCase Use Case", () =>
 
           switch (template) {
             case "RESIDENTIAL_TENSE_AREA":
-              expectedResalePrice = 2_772_500;
+              expectedResalePrice = 2_773_000;
               break;
             case "NEW_URBAN_CENTER":
-              expectedResalePrice = 1_211_600;
+              expectedResalePrice = 1_212_000;
               break;
             case "PUBLIC_FACILITIES":
               expectedResalePrice = 164_000;

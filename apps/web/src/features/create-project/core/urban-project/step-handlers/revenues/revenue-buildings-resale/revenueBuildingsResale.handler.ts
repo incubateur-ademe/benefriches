@@ -2,7 +2,7 @@ import {
   computeExpectedBuildingsResalePriceFromRefenceDataAndSurfaces,
   computeExpectedPostDevelopmentResaleSellingPriceFromSurfaces,
   computePropertyTransferDutiesFromSellingPrice,
-  roundToInteger,
+  roundEstimatedValue,
 } from "shared";
 
 import { isSiteResalePlannedAfterDevelopment } from "@/features/create-project/core/urban-project/helpers/readers/siteResaleReaders";
@@ -57,7 +57,9 @@ export const RevenueBuildingsResaleHandler = {
     return {
       buildingsResaleSellingPrice,
       buildingsResalePropertyTransferDuties: buildingsResaleSellingPrice
-        ? roundToInteger(computePropertyTransferDutiesFromSellingPrice(buildingsResaleSellingPrice))
+        ? roundEstimatedValue(
+            computePropertyTransferDutiesFromSellingPrice(buildingsResaleSellingPrice),
+          )
         : undefined,
     };
   },

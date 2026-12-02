@@ -1,4 +1,4 @@
-import { computePropertyTransferDutiesFromSellingPrice, roundToInteger } from "shared";
+import { computePropertyTransferDutiesFromSellingPrice, roundEstimatedValue } from "shared";
 
 import { willInvolveReinstatementOnFriche } from "@/features/create-project/core/urban-project/helpers/readers/soilsReaders";
 
@@ -32,13 +32,13 @@ export const ExpensesSitePurchaseAmountsHandler = {
       return undefined;
     }
 
-    const sitePurchaseSellingPrice = roundToInteger(
+    const sitePurchaseSellingPrice = roundEstimatedValue(
       landWithoutBuildingsMedianPricePerSquareMeters * siteSurfaceArea,
     );
 
     return {
       sitePurchaseSellingPrice,
-      sitePurchasePropertyTransferDuties: roundToInteger(
+      sitePurchasePropertyTransferDuties: roundEstimatedValue(
         computePropertyTransferDutiesFromSellingPrice(sitePurchaseSellingPrice),
       ),
     };

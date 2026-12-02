@@ -1,4 +1,3 @@
-import { roundToInteger } from "shared";
 import { describe, expect, it } from "vitest";
 
 import { RevenueExpectedSiteResaleHandler } from "@/features/create-project/core/urban-project/step-handlers/revenues/revenue-expected-site-resale/revenueExpectedSiteResale.handler";
@@ -88,7 +87,7 @@ describe("RevenueExpectedSiteResaleHandler", () => {
       expect(result?.siteResaleExpectedPropertyTransferDuties).toBeGreaterThan(0);
     });
 
-    it("rounds price as integer", () => {
+    it("rounds price to nearest hundred or thousand", () => {
       const result = RevenueExpectedSiteResaleHandler.getDefaultAnswers({
         context: {
           siteData: { ...mockSiteData, surfaceArea: 1234 },
@@ -104,7 +103,7 @@ describe("RevenueExpectedSiteResaleHandler", () => {
       });
 
       expect(Number.isInteger(result?.siteResaleExpectedSellingPrice)).toBe(true);
-      expect(result?.siteResaleExpectedSellingPrice).toBe(roundToInteger(12.345 * 1234));
+      expect(result?.siteResaleExpectedSellingPrice).toBe(15000);
     });
 
     it("returns undefined if no siteCityReferenceData or siteData are not loaded", () => {

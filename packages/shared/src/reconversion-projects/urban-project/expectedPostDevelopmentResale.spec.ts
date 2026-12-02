@@ -27,7 +27,7 @@ describe("computeExpectedPostDevelopmentResaleSellingPriceFromSurfaces", () => {
         OFFICES: 50,
         LOCAL_STORE: 10,
       }),
-      20900,
+      21000,
     );
   });
 
@@ -36,7 +36,7 @@ describe("computeExpectedPostDevelopmentResaleSellingPriceFromSurfaces", () => {
       computeExpectedPostDevelopmentResaleSellingPriceFromSurfaces({
         ARTISANAL_OR_INDUSTRIAL_OR_SHIPPING_PREMISES: 10,
       }),
-      725,
+      700,
     );
   });
 
@@ -84,7 +84,7 @@ describe("computeExpectedPostDevelopmentResaleSellingPriceFromSurfacesInTenseAre
         PUBLIC_FACILITIES: 10,
         ARTISANAL_OR_INDUSTRIAL_OR_SHIPPING_PREMISES: 10,
       }),
-      33925,
+      34000,
     );
   });
 
@@ -197,6 +197,6 @@ describe("computeExpectedBuildingsResalePriceFromRefenceDataAndSurfaces", () => 
       buildingFootprintArea: 10,
     });
     assert.ok(Number.isInteger(result));
-    assert.equal(result, 9309);
+    assert.equal(result, 9000);
   });
 });

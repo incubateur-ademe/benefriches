@@ -96,7 +96,7 @@ describe("RevenueBuildingsResaleHandler", () => {
           },
         });
 
-        expect(result.buildingsResaleSellingPrice).toBe(19500);
+        expect(result.buildingsResaleSellingPrice).toBe(20000);
       });
 
       it("uses default price per usages ratio to compute sellingPrice if siteCityReferenceData is not defined", () => {

@@ -1,5 +1,5 @@
 import { typedObjectEntries } from "../../../object-entries";
-import { roundTo2Digits } from "../../../services";
+import { roundEstimatedValue, roundTo2Digits } from "../../../services";
 import type { ReconversionProjectSoilsDistribution } from "../../reconversionProjectSchemas";
 import { DEFAULT_RESALE_RATIO_PER_SQUARE_METERS } from "../expectedPostDevelopmentResale";
 import { UrbanProjectGenerator } from "./UrbanProjectGenerator";
@@ -102,11 +102,13 @@ export class NewUrbanCenterProjectGenerator extends UrbanProjectGenerator {
   }
 
   override get siteResaleExpectedSellingPrice() {
-    return typedObjectEntries(this.buildingsFloorAreaDistribution).reduce(
-      (total, [surfaceName, surfaceArea]) => {
-        return total + RESALE_RATIO_PER_SQUARE_METERS[surfaceName] * surfaceArea;
-      },
-      0,
+    return roundEstimatedValue(
+      typedObjectEntries(this.buildingsFloorAreaDistribution).reduce(
+        (total, [surfaceName, surfaceArea]) => {
+          return total + RESALE_RATIO_PER_SQUARE_METERS[surfaceName] * surfaceArea;
+        },
+        0,
+      ),
     );
   }
 }
