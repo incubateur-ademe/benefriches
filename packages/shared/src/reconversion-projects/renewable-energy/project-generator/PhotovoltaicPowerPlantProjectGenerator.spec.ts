@@ -233,7 +233,7 @@ describe("PhotovoltaicPowerPlantProjectGenerator", () => {
               purpose: "installation_works",
             },
             {
-              amount: 127_500,
+              amount: 128_000,
               purpose: "other",
             },
           ],
@@ -348,7 +348,7 @@ describe("PhotovoltaicPowerPlantProjectGenerator", () => {
               purpose: "installation_works",
             },
             {
-              amount: 127_500,
+              amount: 128_000,
               purpose: "other",
             },
           ],

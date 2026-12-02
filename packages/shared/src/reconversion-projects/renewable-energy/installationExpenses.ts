@@ -1,4 +1,5 @@
 import type { TExpense } from "../../financial";
+import { roundEstimatedValue } from "../../services/round-numbers/roundEstimatedValue";
 
 export type PhotovoltaicInstallationExpense = TExpense<
   "technical_studies" | "installation_works" | "other"
@@ -12,20 +13,20 @@ export const PHOTOVOLTAIC_POWER_PLANT_ECONOMICAL_RATIO_EURO_PER_KWC = {
 };
 
 const computeDefaultPhotovoltaicWorksAmountExpenses = (electricalPowerKWc: number) => {
-  return Math.round(
+  return roundEstimatedValue(
     electricalPowerKWc * PHOTOVOLTAIC_POWER_PLANT_ECONOMICAL_RATIO_EURO_PER_KWC.works,
   );
 };
 
 const computeDefaultPhotovoltaicTechnicalStudiesAmountExpenses = (electricalPowerKWc: number) => {
-  return Math.round(
+  return roundEstimatedValue(
     electricalPowerKWc *
       PHOTOVOLTAIC_POWER_PLANT_ECONOMICAL_RATIO_EURO_PER_KWC.technicalStudyAmount,
   );
 };
 
 const computeDefaultPhotovoltaicOtherAmountExpenses = (electricalPowerKWc: number) => {
-  return Math.round(
+  return roundEstimatedValue(
     electricalPowerKWc * PHOTOVOLTAIC_POWER_PLANT_ECONOMICAL_RATIO_EURO_PER_KWC.other,
   );
 };
