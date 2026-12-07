@@ -1,8 +1,13 @@
 import { createSelector } from "@reduxjs/toolkit";
+import { sumListWithKey, sumObjectValues } from "shared";
 
 import type { RootState } from "@/app/store/store";
 import { createWizardFormSelectors } from "@/features/create-project/core/project-form/projectForm.selectors";
-import { buildUrbanProjectStepGroupsFromSequence } from "@/features/create-project/core/urban-project/stepperConfig";
+import {
+  buildUrbanProjectStepGroupsFromSequence,
+  STEP_GROUP_LABELS,
+  STEP_TO_GROUP_MAPPING,
+} from "@/features/create-project/core/urban-project/stepperConfig";
 import { ReadStateHelper } from "@/shared/core/wizard-form/helpers/readState";
 
 import { getProjectSummary } from "./helpers/projectSummary";
@@ -288,6 +293,114 @@ export const createUrbanProjectFormSelectors = (
     },
   );
 
+  const selectProjectExpensesSummaryDataView = createSelector(
+    selectProjectStepsSequence,
+    selectStepState,
+    (stepSequence, steps) => {
+      return stepSequence.reduce<
+        { label: string; name: UrbanProjectCreationStep; value?: number }[]
+      >((result, stepId) => {
+        if (STEP_TO_GROUP_MAPPING[stepId].groupId !== "EXPENSES") {
+          return result;
+        }
+        if (stepId === "URBAN_PROJECT_EXPENSES_REINSTATEMENT") {
+          result.push({
+            label: STEP_GROUP_LABELS.EXPENSES_SITE_REINSTATEMENT,
+            name: "URBAN_PROJECT_EXPENSES_REINSTATEMENT",
+            value: steps.URBAN_PROJECT_EXPENSES_REINSTATEMENT?.completed
+              ? sumListWithKey(
+                  steps.URBAN_PROJECT_EXPENSES_REINSTATEMENT?.payload?.reinstatementExpenses ?? [],
+                  "amount",
+                )
+              : undefined,
+          });
+        }
+        if (stepId === "URBAN_PROJECT_EXPENSES_INSTALLATION") {
+          result.push({
+            label: STEP_GROUP_LABELS.EXPENSES_SITE_INSTALLATION,
+            name: "URBAN_PROJECT_EXPENSES_INSTALLATION",
+            value: steps.URBAN_PROJECT_EXPENSES_INSTALLATION?.completed
+              ? sumListWithKey(
+                  steps.URBAN_PROJECT_EXPENSES_INSTALLATION?.payload?.installationExpenses ?? [],
+                  "amount",
+                )
+              : undefined,
+          });
+        }
+        if (stepId === "URBAN_PROJECT_EXPENSES_BUILDINGS_CONSTRUCTION_AND_REHABILITATION") {
+          result.push({
+            label: STEP_GROUP_LABELS.EXPENSES_BUILDINGS_CONSTRUCTION,
+            name: "URBAN_PROJECT_EXPENSES_BUILDINGS_CONSTRUCTION_AND_REHABILITATION",
+            value: steps.URBAN_PROJECT_EXPENSES_BUILDINGS_CONSTRUCTION_AND_REHABILITATION?.completed
+              ? sumObjectValues(
+                  steps.URBAN_PROJECT_EXPENSES_BUILDINGS_CONSTRUCTION_AND_REHABILITATION?.payload ??
+                    {},
+                )
+              : undefined,
+          });
+        }
+        if (stepId === "URBAN_PROJECT_EXPENSES_SITE_PURCHASE_AMOUNTS") {
+          result.push({
+            label: STEP_GROUP_LABELS.EXPENSES_SITE_PURCHASE,
+            name: "URBAN_PROJECT_EXPENSES_SITE_PURCHASE_AMOUNTS",
+            value: steps.URBAN_PROJECT_EXPENSES_SITE_PURCHASE_AMOUNTS?.completed
+              ? sumObjectValues(steps.URBAN_PROJECT_EXPENSES_SITE_PURCHASE_AMOUNTS?.payload ?? {})
+              : undefined,
+          });
+        }
+        return result;
+      }, []);
+    },
+  );
+
+  const selectProjectRevenuesSummaryDataView = createSelector(
+    selectProjectStepsSequence,
+    selectStepState,
+    (stepSequence, steps) => {
+      return stepSequence.reduce<
+        { label: string; name: UrbanProjectCreationStep; value?: number }[]
+      >((result, stepId) => {
+        if (STEP_TO_GROUP_MAPPING[stepId].groupId !== "REVENUE") {
+          return result;
+        }
+        if (stepId === "URBAN_PROJECT_REVENUE_EXPECTED_SITE_RESALE") {
+          result.push({
+            label: STEP_GROUP_LABELS.REVENUE_SITE_RESALE,
+            name: "URBAN_PROJECT_REVENUE_EXPECTED_SITE_RESALE",
+            value: steps.URBAN_PROJECT_REVENUE_EXPECTED_SITE_RESALE?.payload
+              ? sumObjectValues(steps.URBAN_PROJECT_REVENUE_EXPECTED_SITE_RESALE?.payload ?? {})
+              : undefined,
+          });
+        }
+
+        if (stepId === "URBAN_PROJECT_REVENUE_BUILDINGS_RESALE") {
+          result.push({
+            label: STEP_GROUP_LABELS.REVENUE_BUILDINGS_RESALE,
+            name: "URBAN_PROJECT_REVENUE_BUILDINGS_RESALE",
+            value: steps.URBAN_PROJECT_REVENUE_BUILDINGS_RESALE?.payload
+              ? sumObjectValues(steps.URBAN_PROJECT_REVENUE_BUILDINGS_RESALE?.payload ?? {})
+              : undefined,
+          });
+        }
+
+        if (stepId === "URBAN_PROJECT_REVENUE_FINANCIAL_ASSISTANCE") {
+          result.push({
+            label: STEP_GROUP_LABELS.REVENUE_FINANCIAL_ASSISTANCE,
+            name: "URBAN_PROJECT_REVENUE_FINANCIAL_ASSISTANCE",
+            value: steps.URBAN_PROJECT_REVENUE_FINANCIAL_ASSISTANCE?.payload
+              ? sumListWithKey(
+                  steps.URBAN_PROJECT_REVENUE_FINANCIAL_ASSISTANCE?.payload
+                    ?.financialAssistanceRevenues ?? [],
+                  "amount",
+                )
+              : undefined,
+          });
+        }
+        return result;
+      }, []);
+    },
+  );
+
   return {
     selectStepState,
     selectProjectSoilsDistributionByType,
@@ -328,6 +441,8 @@ export const createUrbanProjectFormSelectors = (
     selectUrbanProjectSummaryViewData,
     selectScheduleProjectionViewData,
     selectSoilsDecontaminationViewData,
+    selectProjectExpensesSummaryDataView,
+    selectProjectRevenuesSummaryDataView,
     ...selectors,
   };
 };

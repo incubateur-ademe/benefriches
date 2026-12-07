@@ -19,11 +19,14 @@ function PhotovoltaicPanelsInstallationExpensesFormContainer() {
     onBack,
     onRequestStepCompletion,
     selectPhotovoltaicPowerStationInstallationExpensesInitialValues,
+    selectProjectExpensesSummaryDataView,
   } = useRenewableEnergyForm();
 
   const { installationExpenses, defaultValues } = useAppSelector(
     selectPhotovoltaicPowerStationInstallationExpensesInitialValues,
   );
+
+  const expensesSummary = useAppSelector(selectProjectExpensesSummaryDataView);
 
   return (
     <PhotovoltaicPanelsInstallationExpensesForm
@@ -42,6 +45,10 @@ function PhotovoltaicPanelsInstallationExpensesFormContainer() {
         });
       }}
       onBack={onBack}
+      expensesSummary={expensesSummary.map((item) => ({
+        ...item,
+        current: item.name === "RENEWABLE_ENERGY_EXPENSES_PHOTOVOLTAIC_PANELS_INSTALLATION",
+      }))}
     />
   );
 }

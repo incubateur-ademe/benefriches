@@ -1,6 +1,11 @@
 import { createSelector } from "@reduxjs/toolkit";
 import type { ProjectSchedule, SoilsDistribution } from "shared";
-import { getDefaultScheduleForProject, ProjectScheduleBuilder } from "shared";
+import {
+  getDefaultScheduleForProject,
+  ProjectScheduleBuilder,
+  sumListWithKey,
+  sumObjectValues,
+} from "shared";
 
 import type { RootState } from "@/app/store/store";
 
@@ -34,6 +39,10 @@ import { createSelectExpectedAnnualProductionViewData } from "./step-handlers/ph
 import { createSelectPhotovoltaicPlantFeaturesKeyParameter } from "./step-handlers/photovoltaic/photovoltaic-key-parameter/photovoltaicKeyParameter.selector";
 import { createSelectPhotovoltaicPowerViewData } from "./step-handlers/photovoltaic/photovoltaic-power/photovoltaicPower.selector";
 import { createSelectPhotovoltaicSurfaceViewData } from "./step-handlers/photovoltaic/photovoltaic-surface/photovoltaicSurface.selector";
+import {
+  RENEWABLE_ENERGY_STEP_GROUP_LABELS,
+  RENEWABLE_ENERGY_STEP_TO_GROUP,
+} from "./step-handlers/renewableEnergyStepperConfig";
 import { createSelectPhotovoltaicPowerStationFinancialAssistanceRevenueInitialValues } from "./step-handlers/revenue/revenue-financial-assistance/revenueFinancialAssistance.selector";
 import { createSelectPVYearlyProjectedRevenueViewData } from "./step-handlers/revenue/revenue-yearly-projected/revenueYearlyProjected.selector";
 import { createSelectPVScheduleProjectionViewData } from "./step-handlers/schedule/schedule-projection/scheduleProjection.selector";
@@ -361,6 +370,114 @@ export const createRenewableEnergyFormSelectors = (prefix: "projectCreation" | "
     },
   );
 
+  const selectProjectExpensesSummaryDataView = createSelector(
+    selectStepsSequence,
+    selectSteps,
+    (stepSequence, steps) => {
+      return stepSequence.reduce<
+        { label: string; name: keyof RenewableEnergyStepsState; value?: number }[]
+      >((result, stepId) => {
+        if (RENEWABLE_ENERGY_STEP_TO_GROUP[stepId].groupId !== "EXPENSES") {
+          return result;
+        }
+        if (stepId === "RENEWABLE_ENERGY_EXPENSES_REINSTATEMENT") {
+          result.push({
+            label: RENEWABLE_ENERGY_STEP_GROUP_LABELS.EXPENSES_REINSTATEMENT,
+            name: "RENEWABLE_ENERGY_EXPENSES_REINSTATEMENT",
+            value: steps.RENEWABLE_ENERGY_EXPENSES_REINSTATEMENT?.completed
+              ? sumListWithKey(
+                  steps.RENEWABLE_ENERGY_EXPENSES_REINSTATEMENT?.payload?.reinstatementExpenses ??
+                    [],
+                  "amount",
+                )
+              : undefined,
+          });
+        }
+        if (stepId === "RENEWABLE_ENERGY_EXPENSES_PHOTOVOLTAIC_PANELS_INSTALLATION") {
+          result.push({
+            label: RENEWABLE_ENERGY_STEP_GROUP_LABELS.EXPENSES_PHOTOVOLTAIC_PANELS_INSTALLATION,
+            name: "RENEWABLE_ENERGY_EXPENSES_PHOTOVOLTAIC_PANELS_INSTALLATION",
+            value: steps.RENEWABLE_ENERGY_EXPENSES_PHOTOVOLTAIC_PANELS_INSTALLATION?.completed
+              ? sumListWithKey(
+                  steps.RENEWABLE_ENERGY_EXPENSES_PHOTOVOLTAIC_PANELS_INSTALLATION?.payload
+                    ?.photovoltaicPanelsInstallationExpenses ?? [],
+                  "amount",
+                )
+              : undefined,
+          });
+        }
+        if (stepId === "RENEWABLE_ENERGY_EXPENSES_PROJECTED_YEARLY_EXPENSES") {
+          result.push({
+            label: RENEWABLE_ENERGY_STEP_GROUP_LABELS.EXPENSES_PROJECTED_YEARLY_EXPENSES,
+            name: "RENEWABLE_ENERGY_EXPENSES_PROJECTED_YEARLY_EXPENSES",
+            value: steps.RENEWABLE_ENERGY_EXPENSES_PROJECTED_YEARLY_EXPENSES?.completed
+              ? sumListWithKey(
+                  steps.RENEWABLE_ENERGY_EXPENSES_PROJECTED_YEARLY_EXPENSES?.payload
+                    ?.yearlyProjectedExpenses ?? [],
+                  "amount",
+                )
+              : undefined,
+          });
+        }
+        if (stepId === "RENEWABLE_ENERGY_EXPENSES_SITE_PURCHASE_AMOUNTS") {
+          result.push({
+            label: RENEWABLE_ENERGY_STEP_GROUP_LABELS.EXPENSES_SITE_PURCHASE_AMOUNTS,
+            name: "RENEWABLE_ENERGY_EXPENSES_SITE_PURCHASE_AMOUNTS",
+            value: steps.RENEWABLE_ENERGY_EXPENSES_SITE_PURCHASE_AMOUNTS?.completed
+              ? sumObjectValues(
+                  steps.RENEWABLE_ENERGY_EXPENSES_SITE_PURCHASE_AMOUNTS?.payload ?? {},
+                )
+              : undefined,
+          });
+        }
+        return result;
+      }, []);
+    },
+  );
+
+  const selectProjectRevenuesSummaryDataView = createSelector(
+    selectStepsSequence,
+    selectSteps,
+    (stepSequence, steps) => {
+      return stepSequence.reduce<
+        { label: string; name: keyof RenewableEnergyStepsState; value?: number }[]
+      >((result, stepId) => {
+        if (RENEWABLE_ENERGY_STEP_TO_GROUP[stepId].groupId !== "REVENUES") {
+          return result;
+        }
+        if (stepId === "RENEWABLE_ENERGY_REVENUE_PROJECTED_YEARLY_REVENUE") {
+          result.push({
+            label: RENEWABLE_ENERGY_STEP_GROUP_LABELS.REVENUE_PROJECTED_YEARLY_REVENUE,
+            name: "RENEWABLE_ENERGY_REVENUE_PROJECTED_YEARLY_REVENUE",
+            value: steps.RENEWABLE_ENERGY_REVENUE_PROJECTED_YEARLY_REVENUE?.payload
+              ? sumListWithKey(
+                  steps.RENEWABLE_ENERGY_REVENUE_PROJECTED_YEARLY_REVENUE?.payload
+                    .yearlyProjectedRevenues ?? [],
+                  "amount",
+                )
+              : undefined,
+          });
+        }
+
+        if (stepId === "RENEWABLE_ENERGY_REVENUE_FINANCIAL_ASSISTANCE") {
+          result.push({
+            label: RENEWABLE_ENERGY_STEP_GROUP_LABELS.REVENUE_FINANCIAL_ASSISTANCE,
+            name: "RENEWABLE_ENERGY_REVENUE_FINANCIAL_ASSISTANCE",
+            value: steps.RENEWABLE_ENERGY_REVENUE_FINANCIAL_ASSISTANCE?.payload
+              ? sumListWithKey(
+                  steps.RENEWABLE_ENERGY_REVENUE_FINANCIAL_ASSISTANCE?.payload
+                    .financialAssistanceRevenues ?? [],
+                  "amount",
+                )
+              : undefined,
+          });
+        }
+
+        return result;
+      }, []);
+    },
+  );
+
   return {
     selectSteps,
     selectStepsSequence,
@@ -417,6 +534,8 @@ export const createRenewableEnergyFormSelectors = (prefix: "projectCreation" | "
     selectPhotovoltaicFinalSummaryViewData,
     selectSoilsCarbonStorageViewData,
     selectSitePurchaseAmountsDataView,
+    selectProjectExpensesSummaryDataView,
+    selectProjectRevenuesSummaryDataView,
     ...wizardFormSelectors,
   };
 };

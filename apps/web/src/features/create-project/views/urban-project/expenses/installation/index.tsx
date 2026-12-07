@@ -5,7 +5,12 @@ import UrbanProjectInstallationExpensesForm from "./InstallationExpensesForm";
 import { mapExpensesToFormValues, mapFormValuesToExpenses } from "./mappers";
 
 function InstallationExpensesFormContainer() {
-  const { onBack, selectStepValues, onRequestStepCompletion } = useProjectForm();
+  const {
+    onBack,
+    selectStepValues,
+    onRequestStepCompletion,
+    selectProjectExpensesSummaryDataView,
+  } = useProjectForm();
 
   const step = useAppSelector(selectStepValues("URBAN_PROJECT_EXPENSES_INSTALLATION"));
 
@@ -16,6 +21,8 @@ function InstallationExpensesFormContainer() {
   const defaultValues = step?.defaultValues
     ? mapExpensesToFormValues(step.defaultValues.installationExpenses ?? [])
     : undefined;
+
+  const expensesSummary = useAppSelector(selectProjectExpensesSummaryDataView);
 
   return (
     <UrbanProjectInstallationExpensesForm
@@ -30,6 +37,10 @@ function InstallationExpensesFormContainer() {
       onBack={onBack}
       currentValues={currentValues}
       suggestedValues={defaultValues}
+      expensesSummary={expensesSummary.map((item) => ({
+        ...item,
+        current: item.name === "URBAN_PROJECT_EXPENSES_INSTALLATION",
+      }))}
     />
   );
 }

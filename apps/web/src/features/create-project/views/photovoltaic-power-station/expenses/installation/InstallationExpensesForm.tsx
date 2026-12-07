@@ -29,6 +29,7 @@ type Props = {
   onBack: () => void;
   currentValues: FormValues | undefined;
   suggestedValues: FormValues | undefined;
+  expensesSummary: { label: string; value?: number; current: boolean }[];
 };
 
 function PhotovoltaicPanelsInstallationExpensesForm({
@@ -36,6 +37,7 @@ function PhotovoltaicPanelsInstallationExpensesForm({
   onBack,
   currentValues,
   suggestedValues,
+  expensesSummary,
 }: Props) {
   return (
     <MonetaryInputsForm
@@ -64,6 +66,9 @@ function PhotovoltaicPanelsInstallationExpensesForm({
           files: MODAL_FILES,
         },
       }}
+      chartTitle="Dépenses"
+      chartData={expensesSummary}
+      chartColor="negative"
     />
   );
 }

@@ -1,11 +1,4 @@
-import { useForm } from "react-hook-form";
-import { sumObjectValues, typedObjectEntries } from "shared";
-
-import { formatMoney } from "@/shared/core/format-number/formatNumber";
-import BackNextButtonsGroup from "@/shared/views/components/BackNextButtons/BackNextButtons";
-import FormRowNumericInput from "@/shared/views/components/form/NumericInput/FormRowNumericInput";
-import RowNumericInput from "@/shared/views/components/form/NumericInput/RowNumericInput";
-import WizardFormLayout from "@/shared/views/layout/WizardFormLayout/WizardFormLayout";
+import MonetaryInputsForm from "@/shared/views/components/form/MonetaryInputsForm/MonetaryInputsForm";
 
 type BuildingsConstructionAndRehabilitationExpensesFormValues = {
   technicalStudiesAndFees?: number;
@@ -15,72 +8,56 @@ type BuildingsConstructionAndRehabilitationExpensesFormValues = {
 };
 
 type Props = {
-  initialValues?: BuildingsConstructionAndRehabilitationExpensesFormValues;
+  currentValues?: BuildingsConstructionAndRehabilitationExpensesFormValues;
   onSubmit: (data: BuildingsConstructionAndRehabilitationExpensesFormValues) => void;
   onBack: () => void;
   hasConstruction: boolean;
   hasRehabilitation: boolean;
+  expensesSummary: { label: string; value?: number; current: boolean }[];
 };
 
 export default function BuildingsConstructionAndRehabilitationExpensesForm({
-  initialValues,
+  currentValues,
   onSubmit,
   onBack,
   hasConstruction,
   hasRehabilitation,
+  expensesSummary,
 }: Props) {
-  const { handleSubmit, control, watch } =
-    useForm<BuildingsConstructionAndRehabilitationExpensesFormValues>({
-      defaultValues: initialValues,
-      shouldUnregister: true,
-    });
-
-  const allExpenses = watch();
-  const hasNoValuesFilled =
-    typedObjectEntries(allExpenses).filter(([, value]) => typeof value === "number").length === 0;
-
   return (
-    <WizardFormLayout title="Dépenses de construction et de réhabilitation des bâtiments">
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <FormRowNumericInput
-          controller={{ name: "technicalStudiesAndFees", control }}
-          addonText="€"
-          label="Études et honoraires techniques"
-        />
-        {hasConstruction ? (
-          <FormRowNumericInput
-            controller={{ name: "buildingsConstructionWorks", control }}
-            addonText="€"
-            label="Travaux de construction des bâtiments"
-          />
-        ) : null}
-        {hasRehabilitation ? (
-          <FormRowNumericInput
-            controller={{ name: "buildingsRehabilitationWorks", control }}
-            addonText="€"
-            label="Travaux de réhabilitation des bâtiments"
-          />
-        ) : null}
-        <FormRowNumericInput
-          controller={{ name: "otherConstructionExpenses", control }}
-          addonText="€"
-          label="Autres dépenses de construction ou de réhabilitation"
-        />
+    <MonetaryInputsForm
+      title="Dépenses de construction et de réhabilitation des bâtiments"
 
-        <RowNumericInput
-          label={<span className="font-medium text-dsfr-text-label-grey">Total</span>}
-          addonText="€"
-          nativeInputProps={{
-            value: formatMoney(sumObjectValues(allExpenses)),
-          }}
-          disabled
-        />
-
-        <BackNextButtonsGroup
-          onBack={onBack}
-          nextLabel={hasNoValuesFilled ? "Passer" : "Valider"}
-        />
-      </form>
-    </WizardFormLayout>
+      onSubmit={onSubmit}
+      onBack={onBack}
+      currentValues={currentValues}
+      fields={[
+        {
+          name: "technicalStudiesAndFees",
+          label: "Études et honoraires techniques",
+        },
+        {
+          name: "buildingsConstructionWorks",
+          label: "Travaux de construction des bâtiments",
+        },
+        {
+          name: "buildingsRehabilitationWorks",
+          label: "Travaux de réhabilitation des bâtiments",
+        },
+        {
+          name: "otherConstructionExpenses",
+          label: "Autres dépenses de construction ou de réhabilitation",
+        },
+      ].filter(({ name }) =>
+        name === "buildingsConstructionWorks"
+          ? hasConstruction
+          : name === "buildingsRehabilitationWorks"
+            ? hasRehabilitation
+            : true,
+      )}
+      chartTitle="Dépenses"
+      chartData={expensesSummary}
+      chartColor="negative"
+    />
   );
 }

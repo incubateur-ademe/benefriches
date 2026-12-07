@@ -15,10 +15,15 @@ const FIELDS: {
 ];
 
 function YearlyProjectedRevenueFormContainer() {
-  const { onBack, onRequestStepCompletion, selectPVYearlyProjectedRevenueViewData } =
-    useRenewableEnergyForm();
+  const {
+    onBack,
+    onRequestStepCompletion,
+    selectPVYearlyProjectedRevenueViewData,
+    selectProjectRevenuesSummaryDataView,
+  } = useRenewableEnergyForm();
 
   const { currentValues, suggestedValues } = useAppSelector(selectPVYearlyProjectedRevenueViewData);
+  const revenuesSummary = useAppSelector(selectProjectRevenuesSummaryDataView);
 
   return (
     <MonetaryInputsForm
@@ -26,7 +31,7 @@ function YearlyProjectedRevenueFormContainer() {
       onSubmit={(formData) => {
         const yearlyProjectedRevenues: RecurringRevenue[] = [];
         for (const { name: field } of FIELDS) {
-          if (formData[field]) {
+          if (formData[field] !== undefined) {
             yearlyProjectedRevenues.push({
               source: field,
               amount: formData[field],
@@ -64,6 +69,11 @@ function YearlyProjectedRevenueFormContainer() {
           ),
         },
       }}
+      chartTitle="Recettes"
+      chartData={revenuesSummary.map((item) => ({
+        ...item,
+        current: item.name === "RENEWABLE_ENERGY_REVENUE_PROJECTED_YEARLY_REVENUE",
+      }))}
     />
   );
 }

@@ -7,10 +7,17 @@ import {
 import { useProjectForm } from "@/features/create-project/views/project-form/useProjectForm";
 
 function ReinstatementExpensesFormContainer() {
-  const { onBack, onRequestStepCompletion, selectReinstatementExpensesViewData } = useProjectForm();
+  const {
+    onBack,
+    onRequestStepCompletion,
+    selectReinstatementExpensesViewData,
+    selectProjectExpensesSummaryDataView,
+  } = useProjectForm();
   const { reinstatementExpenses, defaultValues, decontaminatedSurfaceArea } = useAppSelector(
     selectReinstatementExpensesViewData,
   );
+
+  const expensesSummary = useAppSelector(selectProjectExpensesSummaryDataView);
 
   return (
     <ReinstatementsExpensesForm
@@ -34,6 +41,10 @@ function ReinstatementExpensesFormContainer() {
       defaultValues={
         defaultValues ? mapReinstatementExpensesToFormValues(defaultValues) : undefined
       }
+      expensesSummary={expensesSummary.map((item) => ({
+        ...item,
+        current: item.name === "URBAN_PROJECT_EXPENSES_REINSTATEMENT",
+      }))}
     />
   );
 }

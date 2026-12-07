@@ -15,6 +15,7 @@ type Props = {
   onBack: () => void;
   futureSiteOwnerName: string | undefined;
   landAndRealEstateValues?: LandValuesExplanationProps;
+  expensesSummary: { label: string; value?: number; current: boolean }[];
 };
 
 export type FormValues = {
@@ -29,6 +30,7 @@ const SitePurchaseAmountsForm = ({
   onBack,
   futureSiteOwnerName,
   landAndRealEstateValues,
+  expensesSummary,
 }: Props) => {
   return (
     <MonetaryInputsForm
@@ -90,6 +92,9 @@ const SitePurchaseAmountsForm = ({
           </FormWarning>
         ),
       }}
+      chartTitle="Dépenses"
+      chartData={expensesSummary}
+      chartColor="negative"
     />
   );
 };

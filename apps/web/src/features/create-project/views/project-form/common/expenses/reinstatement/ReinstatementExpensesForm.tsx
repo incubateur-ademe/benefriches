@@ -81,6 +81,7 @@ type Props = {
   onSubmit: (data: FormValues) => void;
   onBack: () => void;
   hasProjectedDecontamination: boolean;
+  expensesSummary: { label: string; value?: number; current: boolean }[];
 };
 
 export type FormValues = {
@@ -99,6 +100,7 @@ const ReinstatementsExpensesForm = ({
   onSubmit,
   onBack,
   hasProjectedDecontamination,
+  expensesSummary,
 }: Props) => {
   const fields = !hasProjectedDecontamination
     ? REINSTATEMENT_EXPENSES_INPUTS.filter(({ name }) => name !== "remediationAmount")
@@ -118,6 +120,9 @@ const ReinstatementsExpensesForm = ({
           files: REINSTATEMENT_EXPENSES_EXPLAINATION.map(({ contentFile }) => contentFile),
         },
       }}
+      chartTitle="Dépenses"
+      chartData={expensesSummary}
+      chartColor="negative"
     />
   );
 };

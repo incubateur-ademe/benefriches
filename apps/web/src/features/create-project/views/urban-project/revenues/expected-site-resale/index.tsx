@@ -4,14 +4,24 @@ import { useProjectForm } from "@/features/create-project/views/project-form/use
 import SiteResaleRevenueForm from "./SiteResaleRevenueForm";
 
 function SiteResaleRevenueFormContainer() {
-  const { onBack, selectSiteResaleRevenueViewData, onRequestStepCompletion } = useProjectForm();
+  const {
+    onBack,
+    selectSiteResaleRevenueViewData,
+    onRequestStepCompletion,
+    selectProjectRevenuesSummaryDataView,
+  } = useProjectForm();
 
   const { landAndRealEstateValues, defaultValues, currentValues } = useAppSelector(
     selectSiteResaleRevenueViewData,
   );
+  const revenuesSummary = useAppSelector(selectProjectRevenuesSummaryDataView);
 
   return (
     <SiteResaleRevenueForm
+      revenuesSummary={revenuesSummary.map((item) => ({
+        ...item,
+        current: item.name === "URBAN_PROJECT_REVENUE_EXPECTED_SITE_RESALE",
+      }))}
       onSubmit={(formData) => {
         onRequestStepCompletion({
           stepId: "URBAN_PROJECT_REVENUE_EXPECTED_SITE_RESALE",

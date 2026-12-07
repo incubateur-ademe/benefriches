@@ -7,13 +7,19 @@ import {
 } from "@/features/create-project/views/project-form/common/expenses/reinstatement/mappers";
 
 function ReinstatementExpensesFormContainer() {
-  const { onBack, onRequestStepCompletion, selectPVReinstatementExpensesViewData } =
-    useRenewableEnergyForm();
+  const {
+    onBack,
+    onRequestStepCompletion,
+    selectPVReinstatementExpensesViewData,
+    selectProjectExpensesSummaryDataView,
+  } = useRenewableEnergyForm();
   const {
     decontaminatedSurfaceArea,
     reinstatementExpenses: currentValues,
     defaultValues,
   } = useAppSelector(selectPVReinstatementExpensesViewData);
+
+  const expensesSummary = useAppSelector(selectProjectExpensesSummaryDataView);
 
   return (
     <ReinstatementsExpensesForm
@@ -33,6 +39,10 @@ function ReinstatementExpensesFormContainer() {
       defaultValues={
         defaultValues ? mapReinstatementExpensesToFormValues(defaultValues) : undefined
       }
+      expensesSummary={expensesSummary.map((item) => ({
+        ...item,
+        current: item.name === "RENEWABLE_ENERGY_EXPENSES_REINSTATEMENT",
+      }))}
     />
   );
 }

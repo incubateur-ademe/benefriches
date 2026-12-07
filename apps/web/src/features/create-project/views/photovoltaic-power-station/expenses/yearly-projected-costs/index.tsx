@@ -17,10 +17,13 @@ function YearlyProjectedExpensesFormContainer() {
     onBack,
     onRequestStepCompletion,
     selectPhotovoltaicPowerStationYearlyExpensesInitialValues,
+    selectProjectExpensesSummaryDataView,
   } = useRenewableEnergyForm();
   const { currentValues, suggestedValues } = useAppSelector(
     selectPhotovoltaicPowerStationYearlyExpensesInitialValues,
   );
+
+  const expensesSummary = useAppSelector(selectProjectExpensesSummaryDataView);
 
   return (
     <MonetaryInputsForm
@@ -64,6 +67,12 @@ function YearlyProjectedExpensesFormContainer() {
       }}
       onBack={onBack}
       title="Dépenses annuelles d'exploitation"
+      chartTitle="Dépenses"
+      chartColor="negative"
+      chartData={expensesSummary.map((item) => ({
+        ...item,
+        current: item.name === "RENEWABLE_ENERGY_EXPENSES_PROJECTED_YEARLY_EXPENSES",
+      }))}
     />
   );
 }

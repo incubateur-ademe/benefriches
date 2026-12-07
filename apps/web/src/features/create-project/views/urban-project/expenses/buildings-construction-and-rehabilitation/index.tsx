@@ -8,12 +8,14 @@ export default function BuildingsConstructionAndRehabilitationExpensesContainer(
     onBack,
     onRequestStepCompletion,
     selectExpensesBuildingsConstructionAndRehabilitationViewData,
+    selectProjectExpensesSummaryDataView,
   } = useProjectForm();
   const viewData = useAppSelector(selectExpensesBuildingsConstructionAndRehabilitationViewData);
+  const expensesSummary = useAppSelector(selectProjectExpensesSummaryDataView);
 
   return (
     <BuildingsConstructionAndRehabilitationExpensesForm
-      initialValues={{
+      currentValues={{
         technicalStudiesAndFees: viewData.technicalStudiesAndFees,
         buildingsConstructionWorks: viewData.buildingsConstructionWorks,
         buildingsRehabilitationWorks: viewData.buildingsRehabilitationWorks,
@@ -21,6 +23,10 @@ export default function BuildingsConstructionAndRehabilitationExpensesContainer(
       }}
       hasConstruction={viewData.hasConstruction}
       hasRehabilitation={viewData.hasRehabilitation}
+      expensesSummary={expensesSummary.map((item) => ({
+        ...item,
+        current: item.name === "URBAN_PROJECT_EXPENSES_BUILDINGS_CONSTRUCTION_AND_REHABILITATION",
+      }))}
       onBack={onBack}
       onSubmit={(formData) => {
         onRequestStepCompletion({

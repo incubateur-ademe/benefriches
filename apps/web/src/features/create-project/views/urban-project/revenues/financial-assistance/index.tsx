@@ -3,10 +3,16 @@ import ProjectFinancialAssistanceRevenueForm from "@/features/create-project/vie
 import { useProjectForm } from "@/features/create-project/views/project-form/useProjectForm";
 
 function ProjectFinancialAssistanceRevenueFormContainer() {
-  const { onBack, onRequestStepCompletion, selectStepAnswers } = useProjectForm();
+  const {
+    onBack,
+    onRequestStepCompletion,
+    selectStepAnswers,
+    selectProjectRevenuesSummaryDataView,
+  } = useProjectForm();
   const stepAnswers = useAppSelector(
     selectStepAnswers("URBAN_PROJECT_REVENUE_FINANCIAL_ASSISTANCE"),
   );
+  const revenuesSummary = useAppSelector(selectProjectRevenuesSummaryDataView);
 
   return (
     <ProjectFinancialAssistanceRevenueForm
@@ -19,7 +25,12 @@ function ProjectFinancialAssistanceRevenueFormContainer() {
         });
       }}
       onBack={onBack}
-      initialValues={{
+      revenuesSummary={revenuesSummary.map((item) => ({
+        ...item,
+        current: item.name === "URBAN_PROJECT_REVENUE_FINANCIAL_ASSISTANCE",
+      }))}
+
+      currentValues={{
         publicSubsidies:
           stepAnswers?.financialAssistanceRevenues?.find(
             ({ source }) => source === "public_subsidies",

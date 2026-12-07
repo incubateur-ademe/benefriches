@@ -4,11 +4,16 @@ import type { FormValues } from "@/features/create-project/views/project-form/co
 import SitePurchaseAmountsForm from "@/features/create-project/views/project-form/common/expenses/site-purchase-amounts/SitePurchaseAmountsForm";
 
 function SitePurchaseAmountsContainer() {
-  const { onBack, onRequestStepCompletion, selectSitePurchaseAmountsDataView } =
-    useRenewableEnergyForm();
+  const {
+    onBack,
+    onRequestStepCompletion,
+    selectSitePurchaseAmountsDataView,
+    selectProjectExpensesSummaryDataView,
+  } = useRenewableEnergyForm();
   const { defaultValues, currentValues, futureSiteOwnerName } = useAppSelector(
     selectSitePurchaseAmountsDataView,
   );
+  const expensesSummary = useAppSelector(selectProjectExpensesSummaryDataView);
 
   return (
     <SitePurchaseAmountsForm
@@ -35,6 +40,10 @@ function SitePurchaseAmountsContainer() {
         });
       }}
       onBack={onBack}
+      expensesSummary={expensesSummary.map((item) => ({
+        ...item,
+        current: item.name === "RENEWABLE_ENERGY_EXPENSES_SITE_PURCHASE_AMOUNTS",
+      }))}
     />
   );
 }

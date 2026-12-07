@@ -8,11 +8,12 @@ describe("BuildingsConstructionAndRehabilitationExpensesForm", () => {
 
     render(
       <BuildingsConstructionAndRehabilitationExpensesForm
-        initialValues={undefined}
+        currentValues={undefined}
         hasConstruction
         hasRehabilitation
         onBack={vi.fn()}
         onSubmit={onSubmit}
+        expensesSummary={[]}
       />,
     );
 
@@ -48,11 +49,12 @@ describe("BuildingsConstructionAndRehabilitationExpensesForm", () => {
   it("hides optional inputs when construction and rehabilitation are not applicable", () => {
     render(
       <BuildingsConstructionAndRehabilitationExpensesForm
-        initialValues={undefined}
+        currentValues={undefined}
         hasConstruction={false}
         hasRehabilitation={false}
         onBack={vi.fn()}
         onSubmit={vi.fn()}
+        expensesSummary={[]}
       />,
     );
 

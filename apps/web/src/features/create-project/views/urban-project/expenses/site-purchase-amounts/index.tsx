@@ -3,9 +3,16 @@ import SitePurchaseAmountsForm from "@/features/create-project/views/project-for
 import { useProjectForm } from "@/features/create-project/views/project-form/useProjectForm";
 
 function SitePurchaseAmountsContainer() {
-  const { onBack, onRequestStepCompletion, selectSitePurchaseAmountsDataView } = useProjectForm();
+  const {
+    onBack,
+    onRequestStepCompletion,
+    selectSitePurchaseAmountsDataView,
+    selectProjectExpensesSummaryDataView,
+  } = useProjectForm();
   const { currentValues, defaultValues, futureSiteOwnerName, landAndRealEstateValues } =
     useAppSelector(selectSitePurchaseAmountsDataView);
+
+  const expensesSummary = useAppSelector(selectProjectExpensesSummaryDataView);
 
   return (
     <SitePurchaseAmountsForm
@@ -33,6 +40,10 @@ function SitePurchaseAmountsContainer() {
         sellingPrice: currentValues?.sitePurchaseSellingPrice,
         propertyTransferDuties: currentValues?.sitePurchasePropertyTransferDuties,
       }}
+      expensesSummary={expensesSummary.map((item) => ({
+        ...item,
+        current: item.name === "URBAN_PROJECT_EXPENSES_SITE_PURCHASE_AMOUNTS",
+      }))}
     />
   );
 }

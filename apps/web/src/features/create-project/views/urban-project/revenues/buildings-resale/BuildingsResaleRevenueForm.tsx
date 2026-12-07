@@ -15,6 +15,8 @@ type Props = {
   currentValues: FormValues | undefined;
   onSubmit: (data: FormValues) => void;
   onBack: () => void;
+  revenuesSummary: { label: string; value?: number; current: boolean }[];
+
   landAndRealEstateValues?: {
     cityName?: string;
     addressLabel: string;
@@ -32,9 +34,12 @@ const BuildingsResaleRevenueForm = ({
   onSubmit,
   onBack,
   landAndRealEstateValues,
+  revenuesSummary,
 }: Props) => {
   return (
     <MonetaryInputsForm
+      chartData={revenuesSummary}
+      chartTitle="Recettes"
       title="Montant de la vente des bâtiments"
       onSubmit={onSubmit}
       onBack={onBack}

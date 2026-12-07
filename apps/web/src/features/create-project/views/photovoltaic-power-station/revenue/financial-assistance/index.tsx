@@ -7,14 +7,16 @@ function ProjectFinancialAssistanceRevenueFormContainer() {
     onBack,
     onRequestStepCompletion,
     selectPhotovoltaicPowerStationFinancialAssistanceRevenueInitialValues,
+    selectProjectRevenuesSummaryDataView,
   } = useRenewableEnergyForm();
-  const initialValues = useAppSelector(
+  const currentValues = useAppSelector(
     selectPhotovoltaicPowerStationFinancialAssistanceRevenueInitialValues,
   );
+  const revenuesSummary = useAppSelector(selectProjectRevenuesSummaryDataView);
 
   return (
     <ProjectFinancialAssistanceRevenueForm
-      initialValues={initialValues}
+      currentValues={currentValues}
       onBack={onBack}
       onSubmit={(revenues) => {
         onRequestStepCompletion({
@@ -22,6 +24,10 @@ function ProjectFinancialAssistanceRevenueFormContainer() {
           answers: { financialAssistanceRevenues: revenues },
         });
       }}
+      revenuesSummary={revenuesSummary.map((item) => ({
+        ...item,
+        current: item.name === "RENEWABLE_ENERGY_REVENUE_FINANCIAL_ASSISTANCE",
+      }))}
     />
   );
 }

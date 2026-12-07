@@ -4,12 +4,19 @@ import { useProjectForm } from "@/features/create-project/views/project-form/use
 import BuildingsResaleRevenueForm from "./BuildingsResaleRevenueForm";
 
 function BuildingsResaleRevenueFormContainer() {
-  const { onBack, onRequestStepCompletion, selectStepValues, selectSiteCityReferenceViewData } =
-    useProjectForm();
+  const {
+    onBack,
+    onRequestStepCompletion,
+    selectStepValues,
+    selectSiteCityReferenceViewData,
+    selectProjectRevenuesSummaryDataView,
+  } = useProjectForm();
 
   const stepValues = useAppSelector(selectStepValues("URBAN_PROJECT_REVENUE_BUILDINGS_RESALE"));
 
   const cityReferenceData = useAppSelector(selectSiteCityReferenceViewData);
+
+  const revenuesSummary = useAppSelector(selectProjectRevenuesSummaryDataView);
 
   return (
     <BuildingsResaleRevenueForm
@@ -32,6 +39,10 @@ function BuildingsResaleRevenueFormContainer() {
         sellingPrice: stepValues?.payload?.buildingsResaleSellingPrice,
         propertyTransferDuties: stepValues?.payload?.buildingsResalePropertyTransferDuties,
       }}
+      revenuesSummary={revenuesSummary.map((item) => ({
+        ...item,
+        current: item.name === "URBAN_PROJECT_REVENUE_BUILDINGS_RESALE",
+      }))}
     />
   );
 }

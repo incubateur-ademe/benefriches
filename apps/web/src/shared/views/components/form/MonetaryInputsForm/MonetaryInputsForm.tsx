@@ -1,9 +1,12 @@
+import * as Highcharts from "highcharts";
+import { HighchartsReact } from "highcharts-react-official";
 import { useEffect, useRef, type ReactElement, type ReactNode } from "react";
 import { useForm, type UseFormSetValue } from "react-hook-form";
 import { typedObjectEntries } from "shared";
 import { sumObjectValues } from "shared";
 
 import { formatMoney } from "@/shared/core/format-number/formatNumber";
+import { withDefaultChartOptions } from "@/shared/views/charts";
 import BackNextButtonsGroup from "@/shared/views/components/BackNextButtons/BackNextButtons";
 import DefaultValuesInputHintText from "@/shared/views/components/form/MonetaryInputsForm/UseSuggestedValueInputHintText";
 import UseSuggestedValuesSwitch from "@/shared/views/components/form/MonetaryInputsForm/UseSuggestedValuesSwitch";
@@ -38,12 +41,18 @@ type Props<TFieldKey extends string> = {
   }[];
   onSubmit: (data: Record<TFieldKey, number | undefined>) => void;
   onBack: () => void;
+  chartData?: { label: string; value?: number; current: boolean }[];
+  chartColor?: "negative" | "positive";
+  chartTitle?: string;
 };
 
 type FormValues = Record<string, number | undefined>;
 
 const fromEntries = <K extends PropertyKey, V>(entries: Iterable<readonly [K, V]>) =>
   Object.fromEntries(entries) as Record<K, V>;
+
+const POSITIVE_COLOR_HC_BG = "[--highcharts-color-0:#57B54B]";
+const NEGATIVE_COLOR_HC_BG = "[--highcharts-color-0:#E1301A]";
 
 const MonetaryInputsFormInner = ({
   title,
@@ -54,6 +63,9 @@ const MonetaryInputsFormInner = ({
   onFieldChange,
   suggestions,
   addonText = "€",
+  chartTitle = "",
+  chartColor = "positive",
+  chartData,
 }: Props<string>) => {
   const emptyValues = fromEntries(fields.map(({ name }) => [name, undefined]));
 
@@ -95,8 +107,113 @@ const MonetaryInputsFormInner = ({
     };
   }, [watch, setValue, formState.isReady]);
 
+  const isEmpty = (i: number) => chartData?.[i]?.value === undefined;
+
+  const total = sumObjectValues(formValues);
+
+  const serieData = chartData?.map((d) => (d.current ? total : d.value));
+
   return (
-    <WizardFormLayout title={title}>
+    <WizardFormLayout
+      title={title}
+      instructions={
+        chartData && (
+          <HighchartsReact
+            containerProps={{
+              className: chartColor === "positive" ? POSITIVE_COLOR_HC_BG : NEGATIVE_COLOR_HC_BG,
+            }}
+            highcharts={Highcharts}
+            options={withDefaultChartOptions({
+              chart: {
+                type: "bar",
+                style: { fontFamily: "Marianne, Arial, sans-serif" },
+                // 50px par element + title + titre padding bottom
+                height: chartData.length * 50 + 32 + 16,
+                animation: false,
+              },
+              title: {
+                text: chartTitle,
+                align: "left",
+                style: { fontSize: 14, fontWeight: "700" },
+              },
+              legend: { enabled: false },
+              credits: { enabled: false },
+              tooltip: { enabled: false },
+
+              xAxis: [
+                {
+                  categories: chartData.map((d) => d.label),
+                  lineWidth: 0,
+                  tickLength: 0,
+                  labels: {
+                    reserveSpace: false,
+                    align: "left",
+                    x: 0,
+                    y: -16,
+                    style: {
+                      fontSize: 12,
+                      whiteSpace: "nowrap",
+                      textOverflow: "none",
+                    },
+                    formatter() {
+                      const c = isEmpty(this.pos) ? "#8a8a8a" : "#161616";
+                      return `<span style="color:${c}">${this.value}</span>`;
+                    },
+                    useHTML: true,
+                  },
+                },
+                {
+                  opposite: true,
+                  linkedTo: 0,
+                  categories: chartData.map((d) => d.label),
+                  lineWidth: 0,
+                  tickLength: 0,
+                  labels: {
+                    reserveSpace: true,
+                    align: "right",
+                    x: 0,
+                    y: 5,
+                    style: { fontSize: 12, color: "#161616" },
+                    formatter() {
+                      const v = serieData?.[this.pos];
+                      return v !== undefined ? formatMoney(v) : "";
+                    },
+                  },
+                },
+              ],
+
+              yAxis: {
+                visible: false,
+                min: 0,
+                max: serieData
+                  ? Math.max(...serieData?.map((item) => (item && item !== 0 ? item : 1)))
+                  : 1,
+              },
+              plotOptions: {
+                bar: {
+                  pointWidth: 16,
+                  borderRadius: 4,
+                  borderWidth: 0,
+                  minPointLength: 2,
+                  groupPadding: 0,
+                  pointPadding: 0,
+                  enableMouseTracking: false,
+                },
+                series: {
+                  animation: false,
+                },
+              },
+
+              series: [
+                {
+                  data: serieData,
+                },
+              ],
+            })}
+          />
+        )
+      }
+    >
       <form onSubmit={handleSubmit(onSubmit)}>
         {suggestions?.values ? (
           <UseSuggestedValuesSwitch
@@ -144,7 +261,7 @@ const MonetaryInputsFormInner = ({
           label={<span className="font-medium text-dsfr-text-label-grey">Total</span>}
           addonText={addonText}
           nativeInputProps={{
-            value: new Intl.NumberFormat("fr-FR").format(sumObjectValues(formValues)),
+            value: new Intl.NumberFormat("fr-FR").format(total),
           }}
           disabled
         />

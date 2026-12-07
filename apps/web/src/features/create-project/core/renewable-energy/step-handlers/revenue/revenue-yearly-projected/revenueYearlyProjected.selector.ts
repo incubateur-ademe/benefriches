@@ -6,7 +6,7 @@ import type { RenewableEnergyStepsState } from "@/features/create-project/core/r
 
 import { ReadStateHelper } from "../../../helpers/readState";
 
-const createSelectPhotovoltaicPowerStationYearlyRevenueValues = (
+export const createSelectPVYearlyProjectedRevenueViewData = (
   selectSteps: Selector<RootState, RenewableEnergyStepsState>,
 ) =>
   createSelector(selectSteps, (steps) => {
@@ -28,28 +28,10 @@ const createSelectPhotovoltaicPowerStationYearlyRevenueValues = (
         : undefined,
       currentValues: yearlyProjectedRevenues
         ? {
-            operations: suggestedValues?.find((item) => item.source === "operations")?.amount,
-            other: suggestedValues?.find((item) => item.source === "other")?.amount,
+            operations: yearlyProjectedRevenues?.find((item) => item.source === "operations")
+              ?.amount,
+            other: yearlyProjectedRevenues?.find((item) => item.source === "other")?.amount,
           }
         : undefined,
     };
   });
-
-type PVYearlyProjectedRevenueViewData = ReturnType<
-  ReturnType<typeof createSelectPhotovoltaicPowerStationYearlyRevenueValues>
->;
-
-export const createSelectPVYearlyProjectedRevenueViewData = (
-  selectSteps: Selector<RootState, RenewableEnergyStepsState>,
-) => {
-  const selectPhotovoltaicPowerStationYearlyRevenueValues =
-    createSelectPhotovoltaicPowerStationYearlyRevenueValues(selectSteps);
-
-  return createSelector(
-    [selectPhotovoltaicPowerStationYearlyRevenueValues],
-    ({ suggestedValues, currentValues }): PVYearlyProjectedRevenueViewData => ({
-      suggestedValues,
-      currentValues,
-    }),
-  );
-};
