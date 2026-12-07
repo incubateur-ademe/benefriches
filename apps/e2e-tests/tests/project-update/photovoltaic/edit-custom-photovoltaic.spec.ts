@@ -49,7 +49,7 @@ test.describe("photovoltaic project editing", () => {
     await pvProjectUpdatePage.expectSummaryLineValue("Nom du projet", UPDATED_PROJECT_NAME);
 
     // --- Navigate to a different section via the sidebar and edit a value there ---
-    await pvProjectUpdatePage.selectSidebarStep("Dépenses et recettes");
+    await pvProjectUpdatePage.selectSidebarStep("Dépenses");
     await pvProjectUpdatePage.expectStepTitle("Montant de l'acquisition foncière");
 
     await pvProjectUpdatePage.fillSitePurchaseSellingPrice(UPDATED_SITE_PURCHASE_SELLING_PRICE);

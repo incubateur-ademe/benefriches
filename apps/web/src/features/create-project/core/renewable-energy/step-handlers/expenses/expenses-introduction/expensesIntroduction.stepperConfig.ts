@@ -1,5 +1,5 @@
 import type { RenewableEnergyStepGroupId } from "../../renewableEnergyStepperConfig";
 
 export const expensesIntroductionStepperConfig = {
-  groupId: "EXPENSES_AND_REVENUE",
+  groupId: "EXPENSES",
 } as const satisfies { groupId: RenewableEnergyStepGroupId };

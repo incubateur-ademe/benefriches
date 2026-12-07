@@ -45,7 +45,8 @@ export type RenewableEnergyStepGroupId =
   | "PHOTOVOLTAIC_PARAMETERS"
   | "SITE_WORKS"
   | "STAKEHOLDERS"
-  | "EXPENSES_AND_REVENUE"
+  | "EXPENSES"
+  | "REVENUES"
   | "SCHEDULE"
   | "NAMING"
   | "SUMMARY";
@@ -54,7 +55,8 @@ export const RENEWABLE_ENERGY_STEP_GROUP_IDS = [
   "PHOTOVOLTAIC_PARAMETERS",
   "SITE_WORKS",
   "STAKEHOLDERS",
-  "EXPENSES_AND_REVENUE",
+  "EXPENSES",
+  "REVENUES",
   "SCHEDULE",
   "NAMING",
   "SUMMARY",
@@ -105,7 +107,8 @@ export const RENEWABLE_ENERGY_STEP_GROUP_LABELS: Record<
   PHOTOVOLTAIC_PARAMETERS: "Paramètres du projet",
   SITE_WORKS: "Travaux",
   STAKEHOLDERS: "Acteurs",
-  EXPENSES_AND_REVENUE: "Dépenses et recettes",
+  EXPENSES: "Dépenses",
+  REVENUES: "Recettes",
   SCHEDULE: "Calendrier",
   NAMING: "Dénomination",
   SUMMARY: "Récapitulatif",

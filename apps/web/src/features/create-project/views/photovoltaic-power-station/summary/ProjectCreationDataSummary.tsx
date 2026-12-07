@@ -270,10 +270,7 @@ function ProjectCreationDataSummary({
             />
           )}
         </Section>
-        <Section
-          title="💰 Dépenses et recettes du projet"
-          {...getSectionProps("EXPENSES_AND_REVENUE")}
-        >
+        <Section title="💸 Dépenses du projet" {...getSectionProps("EXPENSES")}>
           {projectData.sitePurchaseTotalCost ? (
             <DataLine
               label={<strong>Prix de vente du site et droits de mutation</strong>}
@@ -349,6 +346,8 @@ function ProjectCreationDataSummary({
               />
             );
           })}
+        </Section>
+        <Section title="💰 Recettes du projet" {...getSectionProps("REVENUES")}>
           {!!projectData.financialAssistanceRevenues && (
             <>
               <DataLine
