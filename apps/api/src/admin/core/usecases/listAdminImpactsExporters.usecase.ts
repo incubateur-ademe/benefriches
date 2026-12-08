@@ -8,7 +8,7 @@ import type { UseCase } from "src/shared-kernel/usecase";
 
 import type { AdminImpactsExportersQuery } from "../gateways/AdminImpactsExportersQuery";
 
-export const ADMIN_IMPACTS_EXPORTERS_PAGE_SIZE = 25;
+const ADMIN_IMPACTS_EXPORTERS_PAGE_SIZE = 25;
 
 export class ListAdminImpactsExportersUseCase implements UseCase<
   ListAdminImpactsExportersRequestDto,

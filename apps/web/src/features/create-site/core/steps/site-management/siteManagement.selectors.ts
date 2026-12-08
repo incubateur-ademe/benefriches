@@ -395,5 +395,4 @@ export const {
   selectIsSiteOperatedFormViewData,
   selectSiteYearlyExpensesViewData,
   selectYearlyIncomeFormViewData,
-  selectSiteIsRural,
 } = createSiteManagementSelectors(siteCreationRootSelectors);

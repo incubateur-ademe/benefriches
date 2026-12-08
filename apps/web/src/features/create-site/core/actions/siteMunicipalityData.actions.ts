@@ -5,8 +5,6 @@ import { siteCreationRootSelectors } from "../selectors/createSite.selectors";
 import type { SiteLocalAuthorities } from "../siteMunicipalityData.reducer";
 
 export type { GetMunicipalityDataResult } from "@/shared/core/gateways/AdministrativeDivisionGateway";
-export type { AdministrativeDivisionGateway as SiteMunicipalityDataGateway } from "@/shared/core/gateways/AdministrativeDivisionGateway";
-
 export const createFetchSiteMunicipalityData = (
   actionType: string,
   rootSelectors: ReturnType<typeof createSiteFormRootSelectors>,

@@ -9,8 +9,6 @@ import type {
 import { makeWizardFormActionType } from "@/shared/core/wizard-form/wizardForm.actions";
 
 export type { GetMunicipalityDataResult } from "@/shared/core/gateways/AdministrativeDivisionGateway";
-export type { AdministrativeDivisionGateway as SiteMunicipalityDataGateway } from "@/shared/core/gateways/AdministrativeDivisionGateway";
-
 type SelectSiteRelatedFormState = (state: RootState) => {
   siteData?: ProjectSiteView;
   siteCityReferenceData: RelatedSiteCityReferenceData;

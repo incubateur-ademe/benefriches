@@ -25,7 +25,7 @@ export const BACKFILL_CANDIDATE_SINCE_DATE = new Date("2026-06-01T00:00:00.000Z"
 
 type Request = { dryRun: boolean };
 
-export type BackfillCrmContactsSummary = {
+type BackfillCrmContactsSummary = {
   totalCandidates: number;
   alreadyInCrm: number;
   backfilled: number;

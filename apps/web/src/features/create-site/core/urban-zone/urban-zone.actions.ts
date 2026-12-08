@@ -58,11 +58,5 @@ export const createUrbanZoneFormActions = (prefix: string): UrbanZoneFormPureAct
 // instantiation should move to a factory used by both create and update.
 export const urbanZoneFormActions = createUrbanZoneFormActions("siteCreation/urbanZone");
 
-export const {
-  stepCompletionRequested,
-  stepCompletionConfirmed,
-  stepCompletionCancelled,
-  previousStepRequested,
-  nextStepRequested,
-  stepNavigationRequested,
-} = urbanZoneFormActions;
+export const { stepCompletionRequested, previousStepRequested, nextStepRequested } =
+  urbanZoneFormActions;

@@ -16,7 +16,7 @@ const makeDemoProjectCreationActionType = (actionName: string) => {
   return makeProjectCreationActionType(`demo/${actionName}`);
 };
 
-export const saveExpressProjectSchema = z.object({
+const saveExpressProjectSchema = z.object({
   reconversionProjectId: z.string(),
   siteId: z.string(),
   template: reconversionProjectTemplateSchema,

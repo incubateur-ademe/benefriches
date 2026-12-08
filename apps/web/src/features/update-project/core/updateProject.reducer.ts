@@ -33,7 +33,7 @@ import {
   updateProjectFormUrbanActions,
 } from "./updateProject.actions";
 
-export type UrbanProjectUpdateStep = Exclude<
+type UrbanProjectUpdateStep = Exclude<
   UrbanProjectCreationStep,
   | "URBAN_PROJECT_CREATION_RESULT"
   | "URBAN_PROJECT_EXPRESS_CREATION_RESULT"

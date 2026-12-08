@@ -1,0 +1,49 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        "scripts/*.{ts,mjs}",
+        ".tooling/**/*.mjs",
+        ".claude/hooks/*.mjs"
+      ],
+      "ignoreDependencies": [
+        "@playwright/mcp",
+        "vitest",
+        "@vitest/coverage-v8"
+      ]
+    },
+    "apps/api": {
+      "entry": [
+        "src/**/*.script.ts",
+        "src/**/ademe-csv-import/scripts/*.ts",
+        "src/shared-kernel/adapters/sql-knex/{migrations,seeds,scripts}/*.ts",
+        "src/shared-kernel/adapters/sql-knex/knexfile.ts",
+        "data/**/*.ts",
+        "src/main.ts"
+      ],
+      "ignoreDependencies": [
+        "geojson"
+      ]
+    },
+    "apps/web": {
+      "project": [
+        "src/**"
+      ]
+    },
+    "apps/e2e-tests": {
+      "entry": [
+        "monkey/*.ts",
+        "tests/**/*.spec.ts"
+      ]
+    },
+    "packages/shared": {},
+    "packages/release-notes": {}
+  },
+  "ignoreIssues": {
+    "packages/shared/src/api-dtos/**": [
+      "exports",
+      "types"
+    ]
+  }
+}

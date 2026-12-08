@@ -6,7 +6,6 @@ import {
 } from "shared";
 
 import type { createSiteFormRootSelectors } from "../../../selectors/createSite.selectors";
-import { siteCreationRootSelectors } from "../../../selectors/createSite.selectors";
 import { ReadStateHelper } from "../../stateHelpers";
 import { getParcelStepIds } from "./parcelStepMapping";
 
@@ -54,6 +53,3 @@ export const createParcelSoilsDistributionSelectorFactory = (
     );
   };
 };
-
-export const createParcelSoilsDistributionSelector =
-  createParcelSoilsDistributionSelectorFactory(siteCreationRootSelectors);

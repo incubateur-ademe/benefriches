@@ -155,14 +155,7 @@ export const siteCreationRootSelectors = createSiteFormRootSelectors(siteCreatio
 export const selectDerivedSiteData = siteCreationRootSelectors.selectDerivedSiteData;
 export const selectSiteAddress = siteCreationRootSelectors.selectSiteAddress;
 export const selectSiteSoilsDistribution = siteCreationRootSelectors.selectSiteSoilsDistribution;
-export const selectFricheActivity = siteCreationRootSelectors.selectFricheActivity;
-export const selectSiteSurfaceArea = siteCreationRootSelectors.selectSiteSurfaceArea;
-export const selectSiteNature = siteCreationRootSelectors.selectSiteNature;
-export const selectSiteSoils = siteCreationRootSelectors.selectSiteSoils;
-export const selectSiteSoilsContamination = siteCreationRootSelectors.selectSiteSoilsContamination;
-export const selectSiteAccidentsData = siteCreationRootSelectors.selectSiteAccidentsData;
 export const selectSurfaceAreaInputMode = siteCreationRootSelectors.selectSurfaceAreaInputMode;
 export const selectSiteOwner = siteCreationRootSelectors.selectSiteOwner;
-export const selectCreateMode = siteCreationRootSelectors.selectCreateMode;
 export const selectExpressAddressFormViewData =
   siteCreationRootSelectors.selectExpressAddressFormViewData;

@@ -50,7 +50,7 @@ export const PREVIEW_SAMPLE_NON_FRICHE_SITE = {
 
 // The mockup's project (assets/04): its id matches no real project, so a preview's card links
 // lead to an error page, like the other samples.
-export const PREVIEW_SAMPLE_PROJECT = {
+const PREVIEW_SAMPLE_PROJECT = {
   id: "00000000-0000-4000-8000-000000000003",
   name: "Habitation, école et commerce",
   siteName: "Ancienne carrière d’argile de Blajan",

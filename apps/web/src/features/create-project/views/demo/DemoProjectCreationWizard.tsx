@@ -17,7 +17,7 @@ const DemoProjectCreationResult = lazy(() => import("./creation-result"));
 
 const HTML_FORM_MAIN_TITLE = `Démo - ${HTML_MAIN_TITLE}`;
 
-export const DEMO_PROJECT_CREATION_STEP_QUERY_STRING_MAP = {
+const DEMO_PROJECT_CREATION_STEP_QUERY_STRING_MAP = {
   DEMO_PROJECT_TEMPLATE_SELECTION: "template-demo",
   DEMO_PROJECT_SUMMARY: "recapitulatif-demo",
   DEMO_PROJECT_CREATION_RESULT: "fin",

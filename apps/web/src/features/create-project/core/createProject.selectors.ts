@@ -19,7 +19,7 @@ export const selectProjectCreationWizardViewData = createSelector(selectSelf, (s
   };
 });
 
-export const selectProjectId = createSelector(selectSelf, (state): string => {
+const selectProjectId = createSelector(selectSelf, (state): string => {
   return state.projectId;
 });
 
@@ -28,12 +28,8 @@ export const selectSiteData = createSelector(
   (state): ProjectCreationState["siteData"] => state.siteData,
 );
 
-export const {
-  selectSiteAddress,
-  selectSiteSoilsDistribution,
-  selectSiteSurfaceArea,
-  selectSiteContaminatedSurfaceArea,
-} = creationProjectFormSelectors;
+export const { selectSiteAddress, selectSiteSoilsDistribution, selectSiteContaminatedSurfaceArea } =
+  creationProjectFormSelectors;
 
 type CommonResultViewData = {
   projectId: string;

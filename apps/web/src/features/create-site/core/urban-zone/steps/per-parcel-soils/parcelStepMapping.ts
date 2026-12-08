@@ -1,4 +1,4 @@
-import { typedObjectEntries, type UrbanZoneLandParcelType } from "shared";
+import type { UrbanZoneLandParcelType } from "shared";
 
 import type { SchematizedAnswerStepId } from "../../urbanZoneSteps";
 
@@ -27,15 +27,6 @@ export const PARCEL_STEP_IDS = {
 export const getParcelStepIds = <P extends UrbanZoneLandParcelType>(
   parcelType: P,
 ): (typeof PARCEL_STEP_IDS)[P] => PARCEL_STEP_IDS[parcelType];
-
-export const getParcelTypeFromStepId = (stepId: string): UrbanZoneLandParcelType | undefined => {
-  for (const [parcelType, ids] of typedObjectEntries(PARCEL_STEP_IDS)) {
-    if (ids.soilsDistribution === stepId || ids.buildingsFloorArea === stepId) {
-      return parcelType;
-    }
-  }
-  return undefined;
-};
 
 export const getNextParcelType = (
   selectedTypes: UrbanZoneLandParcelType[],

@@ -1,16 +1,9 @@
 import { createAppAsyncThunk } from "@/app/store/appAsyncThunk";
-import type {
-  GetSoilsCarbonStoragePayload,
-  SoilsCarbonStorageResult,
-} from "@/shared/core/gateways/SoilsCarbonStorageGateway";
+import type { SoilsCarbonStorageResult } from "@/shared/core/gateways/SoilsCarbonStorageGateway";
 
 import type { createSiteFormRootSelectors } from "../selectors/createSite.selectors";
 import { siteCreationRootSelectors } from "../selectors/createSite.selectors";
 import type { SiteCarbonStorageResult } from "../siteSoilsCarbonStorage.reducer";
-
-export type { SoilsCarbonStorageGateway } from "@/shared/core/gateways/SoilsCarbonStorageGateway";
-
-export type GetSiteSoilsCarbonStoragePayload = GetSoilsCarbonStoragePayload;
 
 export type SiteSoilsCarbonStorageResult = SoilsCarbonStorageResult;
 

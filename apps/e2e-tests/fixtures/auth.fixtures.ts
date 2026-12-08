@@ -128,6 +128,3 @@ export const test = base.extend<AuthFixtures>({
     await client.dispose();
   },
 });
-
-export { expect } from "@playwright/test";
-export { ApiClient } from "./helpers/api-client";

@@ -48,18 +48,18 @@ const baseSiteSchema = z.object({
     .optional(),
 });
 
-export const naturalAreaSchema = baseSiteSchema.extend({
+const naturalAreaSchema = baseSiteSchema.extend({
   nature: z.literal("NATURAL_AREA"),
   naturalAreaType: z.string(),
 });
 
-export const agriculturalOperationSchema = baseSiteSchema.extend({
+const agriculturalOperationSchema = baseSiteSchema.extend({
   nature: z.literal("AGRICULTURAL_OPERATION"),
   agriculturalOperationActivity: z.string(),
   isSiteOperated: z.boolean(),
 });
 
-export const fricheSchema = baseSiteSchema.extend({
+const fricheSchema = baseSiteSchema.extend({
   nature: z.literal("FRICHE"),
   fricheActivity: fricheActivitySchema,
   hasContaminatedSoils: z.boolean().optional(),
@@ -98,14 +98,14 @@ export interface Friche extends BaseSite {
   accidentsDeaths?: number;
 }
 
-export interface AgriculturalOperationSite extends BaseSite {
+interface AgriculturalOperationSite extends BaseSite {
   nature: "AGRICULTURAL_OPERATION";
   yearlyIncomes: SiteYearlyIncome[];
   agriculturalOperationActivity: AgriculturalOperationActivity;
   isSiteOperated: boolean;
 }
 
-export interface NaturalAreaSite extends BaseSite {
+interface NaturalAreaSite extends BaseSite {
   nature: "NATURAL_AREA";
   yearlyIncomes: SiteYearlyIncome[];
   naturalAreaType: NaturalAreaType;

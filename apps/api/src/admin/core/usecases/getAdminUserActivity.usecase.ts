@@ -9,7 +9,7 @@ import type { AdminUserActivityRecord } from "../models/adminUserReadModel";
 
 type Request = { userId: string };
 
-export const buildUserTimeline = (activity: AdminUserActivityRecord): AdminUserTimelineEvent[] => {
+const buildUserTimeline = (activity: AdminUserActivityRecord): AdminUserTimelineEvent[] => {
   const events: AdminUserTimelineEvent[] = [
     { type: "account_created", date: activity.user.createdAt.toISOString() },
   ];

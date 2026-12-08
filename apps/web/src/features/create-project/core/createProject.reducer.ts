@@ -8,7 +8,6 @@ import type {
 } from "@/features/create-project/core/project-form/projectSite.types";
 import type { UrbanProjectState } from "@/features/create-project/core/urban-project/urbanProject.state";
 import { getUrbanProjectInitialState } from "@/features/create-project/core/urban-project/urbanProject.state";
-import type { UrbanProjectCreationStep } from "@/features/create-project/core/urban-project/urbanProjectSteps";
 
 import { currentProjectFlowUpdated } from "./actions/currentProjectFlowUpdated.action";
 import { fetchSiteCityReferenceData } from "./actions/getSiteCityReferenceData.action";
@@ -16,19 +15,14 @@ import { reconversionProjectCreationInitiated } from "./actions/reconversionProj
 import { surfaceAreaInputModeUpdated } from "./actions/surfaceAreaInputModeUpdated.action";
 import type { DemoProjectCreationState } from "./demo/demoProject.reducer";
 import { DEMO_INITIAL_STATE, demoProjectCreationReducer } from "./demo/demoProject.reducer";
-import type { DemoProjectCreationStep } from "./demo/demoSteps";
 import { addWizardFormCasesToBuilder } from "./project-form/siteCityReferenceData.action";
 import type { RenewableEnergyProjectState } from "./renewable-energy/renewableEnergy.reducer";
 import {
   INITIAL_STATE as renenewableEnergyProjectInitialState,
   renewableEnergyProjectReducer,
 } from "./renewable-energy/renewableEnergy.reducer";
-import type { AllRenewableEnergyStep } from "./renewable-energy/renewableEnergySteps";
 import urbanProjectReducer from "./urban-project/urbanProject.reducer";
-import type {
-  UseCaseSelectionState,
-  UseCaseSelectionStep,
-} from "./usecase-selection/useCaseSelection.reducer";
+import type { UseCaseSelectionState } from "./usecase-selection/useCaseSelection.reducer";
 import {
   USE_CASE_SELECTION_INITIAL_STATE,
   useCaseSelectionProjectCreationReducer,
@@ -49,12 +43,6 @@ export type ProjectCreationState = {
   demoProject: DemoProjectCreationState;
   surfaceAreaInputMode: "percentage" | "squareMeters";
 };
-
-export type ProjectCreationStep =
-  | UseCaseSelectionStep
-  | DemoProjectCreationStep
-  | UrbanProjectCreationStep
-  | AllRenewableEnergyStep;
 
 export const getInitialState = (): ProjectCreationState => {
   return {

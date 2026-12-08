@@ -1,7 +1,6 @@
 import { createSelector } from "@reduxjs/toolkit";
 
 import type { createSiteFormRootSelectors } from "../../../../selectors/createSite.selectors";
-import { siteCreationRootSelectors } from "../../../../selectors/createSite.selectors";
 import { ReadStateHelper } from "../../../stateHelpers";
 
 export type LocalAuthorityExpensesViewData = {
@@ -26,6 +25,3 @@ export const createLocalAuthorityExpensesSelectors = (
 
   return { selectLocalAuthorityExpensesViewData };
 };
-
-export const { selectLocalAuthorityExpensesViewData } =
-  createLocalAuthorityExpensesSelectors(siteCreationRootSelectors);

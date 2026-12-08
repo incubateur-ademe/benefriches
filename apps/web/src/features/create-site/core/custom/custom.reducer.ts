@@ -7,7 +7,7 @@ import { addCustomFormCasesToBuilder } from "./customForm.reducer";
 import { deriveSiteDataFromCustomSteps } from "./customSteps";
 import { addLegacyCustomActionsToBuilder } from "./legacyActionsAdapter";
 
-export const customFormDefinition: CustomWizardFormDefinition = {
+const customFormDefinition: CustomWizardFormDefinition = {
   config: {
     stepChangesNextMode: "step_order",
     finalSummaryFallbackStep: "FINAL_SUMMARY",

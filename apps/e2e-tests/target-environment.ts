@@ -5,7 +5,7 @@
 
 const TARGET_ENV_NAMES = ["local-stack", "production-like"] as const;
 
-export type TargetEnvName = (typeof TARGET_ENV_NAMES)[number];
+type TargetEnvName = (typeof TARGET_ENV_NAMES)[number];
 
 export type MailStrategy =
   // The docker e2e stack catches every email sent by the API.
@@ -13,7 +13,7 @@ export type MailStrategy =
   // A hosted testmail.app namespace receives the emails sent to its addresses.
   | { kind: "testmail"; namespace: string; apiKey: string };
 
-export type TargetCapabilities = {
+type TargetCapabilities = {
   // The API sends lifecycle emails (e.g. the welcome email on account creation).
   lifecycleEmails: boolean;
 };

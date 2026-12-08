@@ -7,7 +7,6 @@ import {
 } from "@/features/create-site/core/siteMunicipalityData.reducer";
 
 import type { createSiteFormRootSelectors } from "../../../../selectors/createSite.selectors";
-import { siteCreationRootSelectors } from "../../../../selectors/createSite.selectors";
 import { ReadStateHelper } from "../../../stateHelpers";
 
 type ManagerViewData = {
@@ -48,5 +47,3 @@ export const createManagerSelectors = (
 
   return { selectManagerViewData };
 };
-
-export const { selectManagerViewData } = createManagerSelectors(siteCreationRootSelectors);

@@ -44,7 +44,6 @@
     "@types/nodemailer": "^8.0.2",
     "@types/pg": "~8.23.1",
     "@types/supertest": "~7.2.1",
-    "globals": "~17.14.0",
     "supertest": "~7.3.2",
     "testcontainers": "~12.2.1",
     "tsx": "~4.23.15"
@@ -60,7 +59,6 @@
     "@nestjs/swagger": "~12.1.2",
     "@nestjs/throttler": "~6.8.0",
     "axios": "~1.21.1",
-    "bcrypt": "^6.0.0",
     "cookie": "^2.0.2",
     "csv-parse": "^7.0.3",
     "date-fns": "~4.4.0",

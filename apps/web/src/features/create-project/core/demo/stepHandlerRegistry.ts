@@ -2,7 +2,6 @@ import type {
   AnswerStepHandler as GenericAnswerStepHandler,
   AnswerStepHandlerMap as GenericAnswerStepHandlerMap,
   InfoStepHandler as GenericInfoStepHandler,
-  ShortcutResult as GenericShortcutResult,
   NavigationHandlerRegistry,
   StepContext,
 } from "@/shared/core/reducers/form-factory/handlerRegistry.types";
@@ -20,23 +19,18 @@ export type DemoStepContext = StepContext<
   ProjectCreationState["siteData"]
 >;
 
-export type DemoAnswerStepHandler<K extends SchematizedAnswerStepId> = GenericAnswerStepHandler<
+type DemoAnswerStepHandler<K extends SchematizedAnswerStepId> = GenericAnswerStepHandler<
   typeof answersByStepSchemas,
   DemoProjectCreationStep,
   DemoStepContext,
   K
 >;
 
-export type InfoStepHandler = GenericInfoStepHandler<
+type InfoStepHandler = GenericInfoStepHandler<
   never,
   DemoSummaryStep,
   SchematizedAnswerStepId,
   DemoStepContext
->;
-
-export type ShortcutResult = GenericShortcutResult<
-  typeof answersByStepSchemas,
-  DemoProjectCreationStep
 >;
 
 export type AnswerStepHandlerMap = GenericAnswerStepHandlerMap<

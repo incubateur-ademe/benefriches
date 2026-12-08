@@ -32,7 +32,7 @@ export type RenderLifecycleEmail = (
   recipient: LifecycleEmailRecipient,
 ) => Promise<LifecycleEmailMessage>;
 
-export const STRANDED_AT_CAP_ERROR_MESSAGE = "Stranded in pending after the last allowed attempt";
+const STRANDED_AT_CAP_ERROR_MESSAGE = "Stranded in pending after the last allowed attempt";
 
 const toErrorMessage = (error: unknown, fallback: string): string =>
   error instanceof Error ? error.message : fallback;

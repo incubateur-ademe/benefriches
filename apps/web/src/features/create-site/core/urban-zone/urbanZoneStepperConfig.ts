@@ -54,7 +54,7 @@ export const URBAN_ZONE_STEP_GROUP_IDS = urbanZoneStepGroupIdSchema.options;
  * navigable steps reduce to a single sub-group (CONTAMINATION, NAMING) has none: those keep
  * rendering as leaves, exactly as before this ticket.
  */
-export const urbanZoneStepSubGroupIdSchema = z.enum([
+const urbanZoneStepSubGroupIdSchema = z.enum([
   "LAND_PARCELS_SELECTION",
   "LAND_PARCELS_SURFACE_DISTRIBUTION",
   "PARCEL_SOILS_DISTRIBUTION",
@@ -168,7 +168,7 @@ export const URBAN_ZONE_STEP_TO_GROUP: StepToGroupMapping<
  * sections (there is no dedicated 📍 Localisation sidebar group — that data lives on the custom
  * engine, see index.tsx's `onNavigateToCustomStep` — and EXPENSES has no summary section at all).
  */
-export const urbanZoneSummarySectionIdSchema = z.enum([
+const urbanZoneSummarySectionIdSchema = z.enum([
   "LOCATION",
   "LAND_PARCELS",
   "SOILS",
@@ -235,7 +235,7 @@ const NAVIGABLE_URBAN_ZONE_STEP_IDS: ReadonlySet<string> = new Set(ANSWER_STEP_I
 export const isNavigableUrbanZoneStep = (stepId: UrbanZoneSiteCreationStep): boolean =>
   NAVIGABLE_URBAN_ZONE_STEP_IDS.has(stepId);
 
-export type UrbanZoneStepperSubGroup = StepVariant & {
+type UrbanZoneStepperSubGroup = StepVariant & {
   subGroupId: UrbanZoneStepSubGroupId;
   title: string;
   targetStepId: UrbanZoneSiteCreationStep;

@@ -2,7 +2,7 @@ import type { Address, SiteNature, SoilsDistribution } from "shared";
 
 import type { Owner, Tenant } from "@/features/create-site/core/siteFoncier.types";
 
-export type LocalAuthorities = {
+type LocalAuthorities = {
   city?: {
     code: string;
     name: string;

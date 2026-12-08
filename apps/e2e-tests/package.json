@@ -15,7 +15,6 @@
     "monkey": "tsx monkey/run.ts"
   },
   "dependencies": {
-    "@axe-core/playwright": "~4.14.0",
     "shared": "workspace:*"
   },
   "devDependencies": {

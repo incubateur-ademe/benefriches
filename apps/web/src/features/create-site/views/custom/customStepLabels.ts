@@ -12,7 +12,7 @@ import type { CustomAnswerStepId } from "@/features/create-site/core/custom/cust
  * OWNER/TENANT/OPERATOR to a single "Gestion du site" category, which would render duplicate
  * lines in the dialog when several stakeholder steps are invalidated at once.
  */
-export const CUSTOM_STEP_DIALOG_LABELS: Record<CustomAnswerStepId, string> = {
+const CUSTOM_STEP_DIALOG_LABELS: Record<CustomAnswerStepId, string> = {
   FRICHE_ACTIVITY: "Introduction → Activité de la friche",
   AGRICULTURAL_OPERATION_ACTIVITY: "Introduction → Activité agricole",
   NATURAL_AREA_TYPE: "Introduction → Type d'espace naturel",

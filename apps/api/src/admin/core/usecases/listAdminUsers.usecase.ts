@@ -5,7 +5,7 @@ import type { UseCase } from "src/shared-kernel/usecase";
 
 import type { AdminUsersQuery } from "../gateways/AdminUsersQuery";
 
-export const ADMIN_USERS_PAGE_SIZE = 25;
+const ADMIN_USERS_PAGE_SIZE = 25;
 
 export class ListAdminUsersUseCase implements UseCase<
   ListAdminUsersRequestDto,

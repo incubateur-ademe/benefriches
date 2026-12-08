@@ -14,7 +14,7 @@ import {
   selectImpactsDescriptionModalsDataView,
 } from "./projectImpacts.selectors";
 
-export const selectIndirectEconomicImpactsByBearerAndCategory = createSelector(
+const selectIndirectEconomicImpactsByBearerAndCategory = createSelector(
   selectImpactsCroppedByEvaluationPeriod,
   (impacts): IndirectEconomicImpactsByBearerAndGroupCategory =>
     groupIndirectEconomicImpactsByBearerAndCategory({

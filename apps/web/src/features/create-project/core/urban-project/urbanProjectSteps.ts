@@ -150,13 +150,3 @@ export const BUILDINGS_STEPS = [
 ] as const;
 
 export type UrbanProjectCreationStep = IntroductionStep | SummaryStep | AnswerStepId;
-
-const urbanProjectCreationSteps = z.enum([
-  ...INTRODUCTION_STEPS,
-  ...SUMMARY_STEPS,
-  ...ANSWER_STEPS,
-]);
-
-export const isUrbanProjectCreationStep = (step: string): step is UrbanProjectCreationStep => {
-  return urbanProjectCreationSteps.safeParse(step).success;
-};

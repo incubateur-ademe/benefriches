@@ -12,7 +12,6 @@ import type {
 import type {
   AnswerStepHandler as GenericAnswerStepHandler,
   InfoStepHandler as GenericInfoStepHandler,
-  ShortcutResult as GenericShortcutResult,
   StepHandlerParams as GenericStepHandlerParams,
   StepHandlerRegistry as GenericStepHandlerRegistry,
   StepInvalidationRule as GenericStepInvalidationRule,
@@ -53,7 +52,5 @@ export type StepHandlerRegistry = GenericStepHandlerRegistry<
   UrbanStepHandlerContext,
   AnswersByStep
 >;
-
-export type ShortcutResult = GenericShortcutResult<UrbanProjectCreationStep, AnswersByStep>;
 
 export type StepInvalidationRule = GenericStepInvalidationRule<AnswerStepId>;

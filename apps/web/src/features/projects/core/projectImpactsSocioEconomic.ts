@@ -42,8 +42,7 @@ export type SocioEconomicImpactDetailsImpactKeyName = Extract<
 export type SocioEconomicImpactImpactKeyName =
   SocioEconomicImpactMainImpactKeyName | SocioEconomicImpactDetailsImpactKeyName;
 
-export type SocioEconomicImpactsDetailsByBearerListView =
-  SocioEconomicImpactByListViewCategory[number];
+type SocioEconomicImpactsDetailsByBearerListView = SocioEconomicImpactByListViewCategory[number];
 
 const BEARER_NAME_RESOLVERS: Map<
   AggregatedReconversionIndirectEconomicImpactsDataView["details"][number]["name"],

@@ -2,7 +2,6 @@ import { createSelector } from "@reduxjs/toolkit";
 import type { SoilsDistribution } from "shared";
 
 import type { createSiteFormRootSelectors } from "../../../../selectors/createSite.selectors";
-import { siteCreationRootSelectors } from "../../../../selectors/createSite.selectors";
 import { aggregateSoilsDistribution } from "../soilsReaders";
 
 type UrbanZoneSoilsSummaryViewData = {
@@ -25,6 +24,3 @@ export const createUrbanZoneSoilsSummarySelectors = (
 
   return { selectUrbanZoneSoilsSummaryViewData };
 };
-
-export const { selectUrbanZoneSoilsSummaryViewData } =
-  createUrbanZoneSoilsSummarySelectors(siteCreationRootSelectors);

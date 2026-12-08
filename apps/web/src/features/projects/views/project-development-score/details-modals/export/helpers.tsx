@@ -15,7 +15,7 @@ import { ModalPdfDocument } from "./ModalPdfDocument";
 const isTextual = (c: ReactNode): c is string | number =>
   typeof c === "string" || typeof c === "number";
 
-export const HEX_REGEX = /^[a-z-]+-\[(#[0-9a-fA-F]{3,8})\]$/;
+const HEX_REGEX = /^[a-z-]+-\[(#[0-9a-fA-F]{3,8})\]$/;
 
 export const extractGradeColor = (
   letterGrade: LetterGrade,

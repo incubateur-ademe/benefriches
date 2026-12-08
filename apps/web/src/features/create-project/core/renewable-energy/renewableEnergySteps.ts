@@ -1,5 +1,5 @@
 import { typedObjectKeys } from "shared";
-import z from "zod";
+import type z from "zod";
 
 import { expensesInstallationSchema } from "./step-handlers/expenses/expenses-installation/expensesInstallation.schema";
 import { expensesReinstatementSchema } from "./step-handlers/expenses/expenses-reinstatement/expensesReinstatement.schema";
@@ -27,7 +27,7 @@ import { stakeholdersProjectDeveloperSchema } from "./step-handlers/stakeholders
 import { stakeholdersReinstatementContractOwnerSchema } from "./step-handlers/stakeholders/stakeholders-reinstatement-contract-owner/stakeholdersReinstatementContractOwner.schema";
 import { stakeholdersSitePurchaseSchema } from "./step-handlers/stakeholders/stakeholders-site-purchase/stakeholdersSitePurchase.schema";
 
-export const INTRODUCTION_STEPS = [
+const INTRODUCTION_STEPS = [
   "RENEWABLE_ENERGY_SOILS_DECONTAMINATION_INTRODUCTION",
   "RENEWABLE_ENERGY_SOILS_TRANSFORMATION_INTRODUCTION",
   "RENEWABLE_ENERGY_NON_SUITABLE_SOILS_NOTICE",
@@ -37,7 +37,7 @@ export const INTRODUCTION_STEPS = [
   "RENEWABLE_ENERGY_REVENUE_INTRODUCTION",
 ] as const;
 
-export const SUMMARY_STEPS = [
+const SUMMARY_STEPS = [
   "RENEWABLE_ENERGY_SOILS_SUMMARY",
   "RENEWABLE_ENERGY_SOILS_CARBON_STORAGE",
   "RENEWABLE_ENERGY_FINAL_SUMMARY",
@@ -79,7 +79,7 @@ export const answersByStepSchemas = {
   RENEWABLE_ENERGY_NAMING: namingSchema,
 };
 
-export const ANSWER_STEPS = typedObjectKeys(answersByStepSchemas);
+const ANSWER_STEPS = typedObjectKeys(answersByStepSchemas);
 const ANSWER_STEPS_SET = new Set<AnswerStepId>(ANSWER_STEPS);
 export const isAnswersStep = (stepId: RenewableEnergyCreationStep): stepId is AnswerStepId => {
   return ANSWER_STEPS_SET.has(stepId as AnswerStepId);
@@ -91,38 +91,3 @@ export type AnswersByStep = {
 };
 
 export type RenewableEnergyCreationStep = IntroductionStep | SummaryStep | AnswerStepId;
-
-const renewableEnergyCreationSteps = z.enum([
-  ...INTRODUCTION_STEPS,
-  ...SUMMARY_STEPS,
-  ...ANSWER_STEPS,
-]);
-
-// Express steps stay separate (not part of step handler flow)
-const renewableEnergyExpressCreationStep = z.enum(["RENEWABLE_ENERGY_EXPRESS_FINAL_SUMMARY"]);
-
-type RenewableEnergyExpressCreationStep = z.infer<typeof renewableEnergyExpressCreationStep>;
-
-const isRenewableEnergyExpressCreationStep = (
-  step: string,
-): step is RenewableEnergyExpressCreationStep => {
-  return renewableEnergyExpressCreationStep.safeParse(step).success;
-};
-
-// Pre-custom steps (handled by parent createProject.reducer)
-export type PreCustomStep =
-  | "RENEWABLE_ENERGY_CREATE_MODE_SELECTION"
-  | "RENEWABLE_ENERGY_TYPES"
-  | RenewableEnergyExpressCreationStep;
-
-export type AllRenewableEnergyStep = PreCustomStep | RenewableEnergyCreationStep;
-
-// Checks if a step belongs to the renewable energy flow (including pre-custom and express steps)
-export const isRenewableEnergyCreationStep = (step: string): step is AllRenewableEnergyStep => {
-  return (
-    step === "RENEWABLE_ENERGY_CREATE_MODE_SELECTION" ||
-    step === "RENEWABLE_ENERGY_TYPES" ||
-    renewableEnergyCreationSteps.safeParse(step).success ||
-    isRenewableEnergyExpressCreationStep(step)
-  );
-};

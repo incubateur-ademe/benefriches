@@ -21,7 +21,7 @@ export type EconomicBalanceDetailsImpactKeyName =
 export type EconomicBalanceImpactKeyName =
   EconomicBalanceMainImpactKeyName | EconomicBalanceDetailsImpactKeyName;
 
-export const groupEconomicBalanceByListViewCategory = (
+const groupEconomicBalanceByListViewCategory = (
   projectType: ProjectDevelopmentPlanType,
   projectEconomicBalance: ProjectEconomicBalance["details"],
   bearerName?: string,

@@ -50,11 +50,4 @@ export const createCustomFormActions = (prefix: string): CustomFormPureActions =
 // urban-zone.actions.ts.
 export const customFormActions = createCustomFormActions("siteCreation/custom");
 
-export const {
-  stepCompletionRequested,
-  stepCompletionConfirmed,
-  stepCompletionCancelled,
-  previousStepRequested,
-  nextStepRequested,
-  stepNavigationRequested,
-} = customFormActions;
+export const { previousStepRequested } = customFormActions;

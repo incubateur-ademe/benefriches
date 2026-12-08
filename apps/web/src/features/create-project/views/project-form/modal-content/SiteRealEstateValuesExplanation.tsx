@@ -8,7 +8,7 @@ import {
 import { getLabelForBuildingsUse } from "@/shared/core/urbanProject";
 import ExternalLink from "@/shared/views/components/ExternalLink/ExternalLink";
 
-export type LandValuesExplanationProps = {
+type LandValuesExplanationProps = {
   propertyValueMedianPricePerSquareMeters: number;
   accuracy: "city" | "france";
   cityName?: string;

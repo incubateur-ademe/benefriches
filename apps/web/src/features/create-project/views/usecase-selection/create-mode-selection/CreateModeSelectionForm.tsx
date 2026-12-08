@@ -12,7 +12,7 @@ type Props = {
   initialValues?: FormValues;
 };
 
-export type FormValues = {
+type FormValues = {
   createMode: Extract<ReconversionProjectCreationMode, "custom" | "express">;
 };
 

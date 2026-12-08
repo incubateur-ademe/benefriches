@@ -4,8 +4,6 @@ import { GetPeriodicityStatsRequestDto, GetPeriodicityStatsResponseDto } from "s
 
 import { SqlConnection } from "src/shared-kernel/adapters/sql-knex/sqlConnection.module";
 
-export class InvalidStatsQueryError extends Error {}
-
 export class SqlReconversionProjectByPeriodicityQuery {
   private readonly sqlConnection: Knex;
   constructor(@Inject(SqlConnection) sqlConnection: Knex) {

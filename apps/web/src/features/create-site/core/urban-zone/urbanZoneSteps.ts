@@ -64,14 +64,14 @@ export type UrbanZoneIntroductionStep = (typeof INTRODUCTION_STEPS)[number];
 export type UrbanZoneSummaryStep = (typeof SUMMARY_STEPS)[number];
 
 // All planned answer step IDs (drives SiteCreationStep union and navigation)
-export type UrbanZoneAnswerStepId = (typeof ANSWER_STEP_IDS)[number];
+type UrbanZoneAnswerStepId = (typeof ANSWER_STEP_IDS)[number];
 
 export type UrbanZoneSiteCreationStep =
   UrbanZoneIntroductionStep | UrbanZoneSummaryStep | UrbanZoneAnswerStepId;
 
 // Schemas registered here as each step is implemented (Phase 3+)
 // Keys must be a subset of UrbanZoneAnswerStepId
-export const answersByStepSchemas = {
+const answersByStepSchemas = {
   URBAN_ZONE_LAND_PARCELS_SELECTION: landParcelsSelectionSchema,
   URBAN_ZONE_LAND_PARCELS_SURFACE_DISTRIBUTION: landParcelsSurfaceDistributionSchema,
   // Per-parcel soils distribution — all share the same schema

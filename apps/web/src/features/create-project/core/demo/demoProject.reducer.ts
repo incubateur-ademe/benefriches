@@ -30,7 +30,7 @@ export const DEMO_INITIAL_STATE: DemoProjectCreationState = {
   saveState: "idle",
 };
 
-export const demoFactory = createFormFactory<
+const demoFactory = createFormFactory<
   typeof answersByStepSchemas,
   never,
   DemoSummaryStep,
@@ -54,8 +54,6 @@ export const demoFactory = createFormFactory<
     state.currentProjectFlow = "USE_CASE_SELECTION";
   },
 });
-
-export const { ReadStateHelper } = demoFactory;
 
 export const { previousStepRequested, nextStepRequested, stepCompletionRequested } =
   demoFactory.actions;

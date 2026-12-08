@@ -2,7 +2,6 @@ import { createSelector } from "@reduxjs/toolkit";
 import type { UrbanZoneType } from "shared";
 
 import type { createSiteFormRootSelectors } from "../../selectors/createSite.selectors";
-import { siteCreationRootSelectors } from "../../selectors/createSite.selectors";
 
 type UrbanZoneTypeViewData = {
   urbanZoneType: UrbanZoneType | undefined;
@@ -18,6 +17,3 @@ export const createUrbanZoneTypeSelectors = (
 
   return { selectUrbanZoneTypeViewData };
 };
-
-export const { selectUrbanZoneTypeViewData } =
-  createUrbanZoneTypeSelectors(siteCreationRootSelectors);

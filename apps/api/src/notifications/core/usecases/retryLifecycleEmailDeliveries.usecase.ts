@@ -29,7 +29,7 @@ import type { UseCase } from "src/shared-kernel/usecase";
 // to be retried on the next hourly run. Measured from last_attempted_at, not created_at.
 // The project impacts summary's pending row also lasts its render, the impacts computation
 // (DB reads and the OFGL call, 10s timeout), before the SMTP send: still far below 15 minutes.
-export const STALE_PENDING_THRESHOLD_MINUTES = 15;
+const STALE_PENDING_THRESHOLD_MINUTES = 15;
 
 export type RetryLifecycleEmailDeliveriesSummary = {
   candidates: number;

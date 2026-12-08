@@ -21,7 +21,7 @@ export const updateUrbanZoneFormActions = createUrbanZoneFormActions(
   `${UPDATE_SITE_STORE_KEY}/urbanZone`,
 );
 
-export const updateSiteRootSelectors = createSiteFormRootSelectors(siteUpdateLens);
+const updateSiteRootSelectors = createSiteFormRootSelectors(siteUpdateLens);
 export const updateCustomFormSelectors = createCustomFormSelectors(siteUpdateLens);
 export const updateUrbanZoneFormSelectors = createUrbanZoneFormSelectors(siteUpdateLens);
 

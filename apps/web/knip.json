@@ -1,4 +1,0 @@
-{
-  "entry": ["src/main.tsx", "src/embed.tsx"],
-  "project": ["src/**"]
-}

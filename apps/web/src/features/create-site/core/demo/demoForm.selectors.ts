@@ -13,7 +13,7 @@ import { selectSiteSurfaceAreaFormViewData } from "./steps/surface-area/surfaceA
  * The demo (express) flow's selector bundle. See `core/custom/customForm.selectors.ts` for the
  * same deviation note on leaf ViewData selectors staying singleton-bound for now.
  */
-export const createDemoFormSelectors = (lens: SiteFormLens) => {
+const createDemoFormSelectors = (lens: SiteFormLens) => {
   const selectCurrentStep = createSelector(
     lens.selectSiteForm,
     (state): DemoSiteCreationStep => state.demo.currentStep,

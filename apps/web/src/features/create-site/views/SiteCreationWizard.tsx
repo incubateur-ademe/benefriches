@@ -64,7 +64,7 @@ type UseSiteCreationWizardLayoutProps = {
   currentStep: SiteCreationStep;
   createMode: SiteCreationState["createMode"];
 };
-export function useSiteCreationWizardLayout({
+function useSiteCreationWizardLayout({
   currentStep,
   createMode,
   isFriche,

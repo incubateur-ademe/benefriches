@@ -18,7 +18,7 @@ import WizardFormLayout from "@/shared/views/layout/WizardFormLayout/WizardFormL
 
 type InputMode = "percentage" | "squareMeters";
 
-export type SoilsDecontaminationFormData = {
+type SoilsDecontaminationFormData = {
   decontaminationPlan: DecontaminationPlan;
   // Only set for "partial": the surface of the other plans is resolved by the wizard.
   decontaminatedSurfaceArea?: number;

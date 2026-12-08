@@ -44,7 +44,7 @@ import {
 import type { ImpactAreaChartProps } from "../../shared/charts/useImpactAreaChartProps";
 import ModalBreadcrumb, { type BreadcrumbProps } from "./ModalBreadcrumb";
 
-export const DIALOG_TITLE_ID = "developmentScore-modal-description-title";
+const DIALOG_TITLE_ID = "developmentScore-modal-description-title";
 
 const downloadModalAsPDF = async (props: {
   chartRef?: React.RefObject<HighchartsReact.RefObject | null>;

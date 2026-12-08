@@ -204,7 +204,6 @@ export const creationRenewableEnergyFormActions: RenewableEnergyFormReducerActio
 
 export const stepCompletionRequested = creationRenewableEnergyFormActions.stepCompletionRequested;
 export const stepCompletionConfirmed = creationRenewableEnergyFormActions.stepCompletionConfirmed;
-export const stepCompletionCancelled = creationRenewableEnergyFormActions.stepCompletionCancelled;
 export const previousStepRequested = creationRenewableEnergyFormActions.previousStepRequested;
 export const nextStepRequested = creationRenewableEnergyFormActions.nextStepRequested;
 export const stepNavigationRequested = creationRenewableEnergyFormActions.stepNavigationRequested;

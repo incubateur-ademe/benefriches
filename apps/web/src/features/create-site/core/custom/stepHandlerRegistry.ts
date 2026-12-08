@@ -1,7 +1,6 @@
 import type {
   AnswerStepHandler as GenericAnswerStepHandler,
   InfoStepHandler as GenericInfoStepHandler,
-  StepHandlerParams,
   StepHandlerRegistry as GenericStepHandlerRegistry,
 } from "@/shared/core/wizard-form/stepHandler.type";
 
@@ -24,8 +23,6 @@ import type {
 // urban-zone's/demo's context shape. `isFriche`/`nature` are set by the pre-engine steps
 // (IS_FRICHE/SITE_NATURE), which stay outside the engine — see createSite.reducer.ts.
 export type CustomStepHandlerContext = { siteData: SiteCreationData };
-
-export type CustomStepParams = StepHandlerParams<CustomStepHandlerContext, CustomAnswersByStep>;
 
 export type CustomAnswerStepHandler<K extends CustomAnswerStepId> = GenericAnswerStepHandler<
   SiteCreationCustomStep,

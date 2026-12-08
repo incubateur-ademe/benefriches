@@ -5,7 +5,7 @@ import { routes } from "@/app/router";
 
 import type { OnboardingVariant } from "./onboardingVariant";
 
-export const onboardingStepKeySchema = z.enum(["welcome", "methodology", "testimonials"]);
+const onboardingStepKeySchema = z.enum(["welcome", "methodology", "testimonials"]);
 export type OnboardingStepKey = z.infer<typeof onboardingStepKeySchema>;
 
 type OnboardingStepRoute =

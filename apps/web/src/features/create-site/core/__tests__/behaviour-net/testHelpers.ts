@@ -20,7 +20,7 @@ import {
   selectSiteCreationResultViewData,
 } from "../../steps/final/final.selectors";
 
-export class BehaviourNetStoreBuilder {
+class BehaviourNetStoreBuilder {
   preloadedRootState: Pick<RootState, "siteCreation" | "currentUser" | "appSettings"> = {
     siteCreation: getInitialState(),
     currentUser: currentUserInitialState,

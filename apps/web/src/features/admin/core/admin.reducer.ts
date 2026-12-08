@@ -17,7 +17,7 @@ export type AdminUserLoad =
   | { loadingState: "success"; activity: AdminUserActivity }
   | { loadingState: "not_found" | "forbidden" | "error" };
 
-export type AdminUserEntry = AdminUserLoad & { latestRequestId: string };
+type AdminUserEntry = AdminUserLoad & { latestRequestId: string };
 
 export type AdminState = {
   dashboard: {
@@ -45,7 +45,7 @@ export type AdminState = {
   };
 };
 
-export const initialState: AdminState = {
+const initialState: AdminState = {
   dashboard: { loadingState: "idle", stats: null },
   usersList: {
     loadingState: "idle",
@@ -147,5 +147,3 @@ export const adminReducer = createReducer(initialState, (builder) => {
     state.impactsExportersList.total = 0;
   });
 });
-
-export default adminReducer;

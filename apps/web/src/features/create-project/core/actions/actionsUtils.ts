@@ -9,5 +9,3 @@ export const makeProjectCreationActionType = (actionName: string) => {
 export const createProjectCreationAction = <TPayload = void>(actionName: string) => {
   return createAction<TPayload>(makeProjectCreationActionType(actionName));
 };
-
-export const stepReverted = createProjectCreationAction("stepReverted");

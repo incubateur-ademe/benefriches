@@ -23,24 +23,15 @@ export type DemoAnswerStepId = (typeof ANSWER_STEP_IDS)[number];
 
 export type DemoSiteCreationStep = DemoIntroductionStep | DemoSummaryStep | DemoAnswerStepId;
 
-export const answersByStepSchemas = {
+const answersByStepSchemas = {
   DEMO_SITE_NATURE_SELECTION: siteNatureSelectionSchema,
   DEMO_SITE_ACTIVITY_SELECTION: siteActivitySelectionSchema,
   DEMO_SITE_ADDRESS: addressSelectionSchema,
   DEMO_SITE_SURFACE_AREA: siteSurfaceAreaSchema,
 } as const;
 
-export type SchematizedAnswerStepId = keyof typeof answersByStepSchemas;
+type SchematizedAnswerStepId = keyof typeof answersByStepSchemas;
 
 export type AnswersByStep = {
   [K in SchematizedAnswerStepId]: z.infer<(typeof answersByStepSchemas)[K]>;
 };
-
-const DEMO_STEP_HANDLER_STEPS_SET: ReadonlySet<string> = new Set([
-  ...INTRODUCTION_STEPS,
-  ...SUMMARY_STEPS,
-  ...ANSWER_STEP_IDS,
-]);
-
-export const isDemoStepHandlerStep = (stepId: string): stepId is DemoSiteCreationStep =>
-  DEMO_STEP_HANDLER_STEPS_SET.has(stepId);

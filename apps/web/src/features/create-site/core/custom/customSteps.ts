@@ -61,14 +61,6 @@ export type CustomAnswerStepId = (typeof CUSTOM_ANSWER_STEP_IDS)[number];
 
 export type SiteCreationCustomStep = CustomInfoStepId | CustomAnswerStepId;
 
-const CUSTOM_STEP_IDS_SET: ReadonlySet<string> = new Set([
-  ...CUSTOM_INFO_STEP_IDS,
-  ...CUSTOM_ANSWER_STEP_IDS,
-]);
-
-export const isCustomStepHandlerStep = (stepId: string): stepId is SiteCreationCustomStep =>
-  CUSTOM_STEP_IDS_SET.has(stepId);
-
 /**
  * Per-step stored answer types. Mirrors the raw payload shapes the legacy `*StepCompleted`
  * actions carried (see the deleted `steps/*.actions.ts` files) — not the `SiteCreationData`

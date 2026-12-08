@@ -44,7 +44,7 @@ export type SiteCreationStep =
 
 const FIRST_URBAN_ZONE_STEP: UrbanZoneSiteCreationStep = "URBAN_ZONE_LAND_PARCELS_SELECTION";
 
-export type UrbanZoneSiteCreationState = WizardFormSubState<
+type UrbanZoneSiteCreationState = WizardFormSubState<
   UrbanZoneSiteCreationStep,
   UrbanZoneStepsState,
   StepUpdateResult<
@@ -63,7 +63,7 @@ const INITIAL_URBAN_ZONE_STATE: UrbanZoneSiteCreationState = {
   saveState: "idle",
 };
 
-export type DemoSiteCreationState = WizardFormSubState<
+type DemoSiteCreationState = WizardFormSubState<
   DemoSiteCreationStep,
   DemoStepsState,
   StepUpdateResult<DemoSiteCreationStep, AnswersByStep, DemoAnswerStepId>
@@ -79,7 +79,7 @@ const INITIAL_DEMO_STATE: DemoSiteCreationState = {
   saveState: "idle",
 };
 
-export type CustomSiteCreationState = WizardFormSubState<
+type CustomSiteCreationState = WizardFormSubState<
   SiteCreationCustomStep,
   CustomStepsState,
   StepUpdateResult<SiteCreationCustomStep, CustomAnswersByStep, CustomAnswerStepId>

@@ -1,5 +1,3 @@
-export const CRM_GATEWAY_INJECTION_TOKEN = Symbol("CRMGateway");
-
 export type NewContactProps = {
   email: string;
   firstName: string;

@@ -1,7 +1,4 @@
-import type {
-  EconomicBalanceImpactKeyName,
-  EconomicBalanceMainImpactKeyName,
-} from "@/features/projects/core/projectImpactsEconomicBalance";
+import type { EconomicBalanceImpactKeyName } from "@/features/projects/core/projectImpactsEconomicBalance";
 import type { EnvironmentalImpactMetricKeyName } from "@/features/projects/core/projectImpactsEnvironmental";
 import type { SocialImpactMetricKeyName } from "@/features/projects/core/projectImpactsSocial";
 import type { SocioEconomicImpactImpactKeyName } from "@/features/projects/core/projectImpactsSocioEconomic";
@@ -44,17 +41,6 @@ export type DetailsCode =
   | ValueOf<typeof SOCIO_ECO_DETAILS_CODES>
   | ValueOf<typeof SOCIAL_DETAILS_CODES>
   | ValueOf<typeof ENVIRONMENTAL_DETAILS_CODES>;
-
-export const ECONOMIC_BALANCE_IMPACT_CODES = {
-  projectOperatingExpenses: "depenses-exploitation",
-  projectOperatingRevenues: "revenus-exploitation",
-  realEstateAcquisition: "transaction-fonciere",
-  projectBuildingsInstallation: "installation-batiments",
-  siteReinstatement: "remise-en-etat",
-  financialAssistanceRevenues: "aides",
-  photovoltaicProjectInstallation: "installation-pv",
-  urbanProjectInstallation: "installation-urbain",
-} as const satisfies Record<EconomicBalanceMainImpactKeyName, string>;
 
 export const ECONOMIC_BALANCE_DETAILS_CODES = {
   projectOperatingExpenses: "depenses-exploitation",
@@ -240,7 +226,6 @@ function invert<T extends Record<string, string>>(map: T): Record<string, keyof 
 }
 
 export const SECTION_CODES_REVERSE = invert(SECTION_CODES);
-export const ECONOMIC_BALANCE_IMPACT_CODES_REVERSE = invert(ECONOMIC_BALANCE_IMPACT_CODES);
 export const ECONOMIC_BALANCE_DETAILS_CODES_REVERSE = invert(ECONOMIC_BALANCE_DETAILS_CODES);
 export const SOCIO_ECO_DETAILS_CODES_REVERSE = invert(SOCIO_ECO_DETAILS_CODES);
 export const SOCIAL_DETAILS_CODES_REVERSE = invert(SOCIAL_DETAILS_CODES);

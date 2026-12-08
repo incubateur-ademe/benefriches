@@ -15,7 +15,7 @@ import {
  * update wizard's clickable stepper and creation's progress bar cannot drift. Mirrors the exact
  * French labels already shown there.
  */
-export const customStepGroupIdSchema = z.enum([
+const customStepGroupIdSchema = z.enum([
   "INTRODUCTION",
   "ADDRESS",
   "SPACES",
@@ -32,7 +32,7 @@ export type CustomStepGroupId = z.infer<typeof customStepGroupIdSchema>;
  * navigable steps reduce to a single sub-group (INTRODUCTION, ADDRESS, NAMING) has none: those
  * keep rendering as leaves, exactly as before this ticket.
  */
-export const customStepSubGroupIdSchema = z.enum([
+const customStepSubGroupIdSchema = z.enum([
   "SPACES_TOTAL_SURFACE_AREA",
   "SPACES_TYPES",
   "SPACES_SURFACE_AREAS",
@@ -46,7 +46,7 @@ export const customStepSubGroupIdSchema = z.enum([
 ]);
 export type CustomStepSubGroupId = z.infer<typeof customStepSubGroupIdSchema>;
 
-export const CUSTOM_STEP_GROUP_LABELS: Record<CustomStepGroupId | CustomStepSubGroupId, string> = {
+const CUSTOM_STEP_GROUP_LABELS: Record<CustomStepGroupId | CustomStepSubGroupId, string> = {
   INTRODUCTION: "Type de site",
   ADDRESS: "Adresse",
   SPACES: "Espaces",
@@ -120,7 +120,7 @@ export const CUSTOM_STEP_TO_GROUP: StepToGroupMapping<
  * section). Drives the "Modifier" button + incomplete-step warning on each `SiteDataSummary`
  * section (`SiteFeaturesList` / `SiteFeaturesManagementSection`).
  */
-export const customSummarySectionIdSchema = z.enum([
+const customSummarySectionIdSchema = z.enum([
   "LOCATION",
   "SOILS",
   "URBAN_ZONE",
@@ -190,7 +190,7 @@ export const isNavigableCustomStep = (stepId: SiteCreationCustomStep): boolean =
 
 const CUSTOM_STEP_GROUP_IDS = customStepGroupIdSchema.options;
 
-export type CustomStepperSubGroup = StepVariant & {
+type CustomStepperSubGroup = StepVariant & {
   subGroupId: CustomStepSubGroupId;
   title: string;
   targetStepId: SiteCreationCustomStep;

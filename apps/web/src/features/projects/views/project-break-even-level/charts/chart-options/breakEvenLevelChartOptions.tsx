@@ -177,7 +177,7 @@ const getSampleIndices = (totalYear: number, breakEvenIndex: number | undefined)
   return indices;
 };
 
-export function drawColumnDecorations(chart: Chart, bandIndex: number) {
+function drawColumnDecorations(chart: Chart, bandIndex: number) {
   columnDecorations.get(chart)?.destroy();
   columnDecorations.delete(chart);
 

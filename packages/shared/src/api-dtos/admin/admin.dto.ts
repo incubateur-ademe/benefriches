@@ -158,10 +158,7 @@ export const getAdminUserResponseDtoSchema = z.object({
 });
 export type GetAdminUserResponseDto = z.infer<typeof getAdminUserResponseDtoSchema>;
 
-export const listAdminImpactsExportersRequestDtoSchema = listAdminUsersRequestDtoSchema;
-export type ListAdminImpactsExportersRequestDto = z.infer<
-  typeof listAdminImpactsExportersRequestDtoSchema
->;
+export type ListAdminImpactsExportersRequestDto = ListAdminUsersRequestDto;
 
 export const adminImpactsExporterSchema = z.object({
   id: z.string(),

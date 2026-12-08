@@ -117,7 +117,7 @@ type ParseAdemeProjectsCsvResult = TResult<
   unknown
 >;
 
-export type RowValidationError = {
+type RowValidationError = {
   msg: string;
   rowId: string;
   errors: Record<string, string[]>;

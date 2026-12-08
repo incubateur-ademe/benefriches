@@ -51,11 +51,7 @@ import {
 } from "@/features/create-project/core/urban-project/urbanProjectSteps";
 import { buildStepGroupsFromSequence } from "@/shared/core/wizard-form/helpers/stepGroups";
 
-export type {
-  StepGroupId,
-  StepSubGroupId,
-  StepStepperConfig,
-} from "@/features/create-project/core/urban-project/step-handlers/stepGroups.types";
+export type { StepGroupId } from "@/features/create-project/core/urban-project/step-handlers/stepGroups.types";
 
 export const STEP_GROUP_LABELS: Record<InternalStepGroupId | InternalStepSubGroupId, string> = {
   CREATION_MODE: "Mode de création",

@@ -7,7 +7,7 @@ import type { UseCase } from "src/shared-kernel/usecase";
 
 type Request = { dryRun: boolean };
 
-export type SyncNewsletterSubscriptionsSummary = {
+type SyncNewsletterSubscriptionsSummary = {
   totalUsers: number;
   updated: number;
   unchanged: number;

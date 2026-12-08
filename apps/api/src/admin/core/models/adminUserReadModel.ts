@@ -27,7 +27,7 @@ export type AdminUserListItem = Omit<
   lastLoginAt: Date | null;
 };
 
-export type AdminUserSiteRecord = {
+type AdminUserSiteRecord = {
   id: string;
   name: string;
   nature: SiteNature;
@@ -37,7 +37,7 @@ export type AdminUserSiteRecord = {
   updatedAt: Date | null;
 };
 
-export type AdminUserProjectRecord = {
+type AdminUserProjectRecord = {
   id: string;
   name: string;
   siteId: string;
@@ -47,7 +47,7 @@ export type AdminUserProjectRecord = {
   updatedAt: Date | null;
 };
 
-export type AdminUserCompatibilityEvaluationRecord = {
+type AdminUserCompatibilityEvaluationRecord = {
   id: string;
   siteId: string | null;
   status: ReconversionCompatibilityEvaluationStatus | null;

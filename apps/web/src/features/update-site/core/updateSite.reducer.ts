@@ -52,7 +52,7 @@ import {
 // `createMode`, `skipUseMutability`) that are meaningless for the update flow; this is
 // deliberate — do not "clean them up", they exist only so the shared engine/selectors keep
 // working against one lens shape.
-export type SiteUpdateState = SiteCreationState & {
+type SiteUpdateState = SiteCreationState & {
   siteId?: string;
   loadingState: "idle" | "loading" | "success" | "error";
   isEditable?: boolean;

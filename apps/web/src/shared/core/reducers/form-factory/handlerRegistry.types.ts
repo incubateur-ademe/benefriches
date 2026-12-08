@@ -22,10 +22,7 @@ export type InfoStepHandler<
   readonly stepId: IntroStep | SummaryStep;
 };
 
-export type ShortcutResult<
-  Schemas extends Record<string, z.ZodTypeAny>,
-  CreationStep extends string,
-> = {
+type ShortcutResult<Schemas extends Record<string, z.ZodTypeAny>, CreationStep extends string> = {
   complete: StepCompletionPayload<Schemas>[];
   next: CreationStep;
 };

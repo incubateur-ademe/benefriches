@@ -113,8 +113,8 @@ export function createReconversionProjectSchema<T extends z.ZodTypeAny>(dateSche
   });
 }
 
-export const domainReconversionProjectSchema = createReconversionProjectSchema(z.date());
-export const httpReconversionProjectSchema = createReconversionProjectSchema(
+const domainReconversionProjectSchema = createReconversionProjectSchema(z.date());
+const httpReconversionProjectSchema = createReconversionProjectSchema(
   z.string().pipe(z.coerce.date()),
 );
 

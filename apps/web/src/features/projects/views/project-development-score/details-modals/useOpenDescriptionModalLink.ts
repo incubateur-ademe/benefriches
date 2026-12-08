@@ -34,15 +34,13 @@ function invert<T extends Record<string, string>>(map: T): Record<string, keyof 
   return Object.fromEntries(Object.entries(map).map(([k, v]) => [v, k]));
 }
 
-export const DETAILS_CODES_REVERSE = invert(DETAILS_CODES_BY_SECTION);
+const DETAILS_CODES_REVERSE = invert(DETAILS_CODES_BY_SECTION);
 
 export function parseDetails(contenu: string | undefined): DetailsName | undefined {
   if (!contenu) return undefined;
 
   return DETAILS_CODES_REVERSE[contenu];
 }
-
-export const closeModalLink = () => {};
 
 export default (getUpdateRouteDetailsFn: (details?: string) => { link: Link }) => {
   return useCallback(

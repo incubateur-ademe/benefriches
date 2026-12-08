@@ -10,9 +10,9 @@ const TOOL_NAME = "write_release_note";
 const SHORT_ID_LENGTH = 8;
 
 export const AREAS = ["Web", "API", "Tests", "Infra"] as const;
-export type Area = (typeof AREAS)[number];
+type Area = (typeof AREAS)[number];
 
-export type Feature = { title: string; description: string };
+type Feature = { title: string; description: string };
 export type OtherChange = {
   area: Area;
   userVisibleFix: boolean;
@@ -158,7 +158,7 @@ const parseOtherChange = (value: unknown, knownIds: Map<string, string>): OtherC
   };
 };
 
-export const parseReleaseSummary = (input: unknown, commits: Commit[]): ReleaseSummary => {
+const parseReleaseSummary = (input: unknown, commits: Commit[]): ReleaseSummary => {
   const knownIds = new Map(
     commits.map((commit) => [commit.id.slice(0, SHORT_ID_LENGTH), commit.id]),
   );

@@ -89,7 +89,7 @@ export const completeCustomStep = <S extends SiteCreationState>(
 };
 
 /** Advances from the current (info) step via its own `getNextStepId` — no answer to store. */
-export const advanceCustomStep = <S extends SiteCreationState>(
+const advanceCustomStep = <S extends SiteCreationState>(
   state: Draft<S>,
   definition: CustomWizardFormDefinition<S>,
 ): void => {

@@ -80,7 +80,7 @@ export const selectEconomicBalanceProjectImpacts = createSelector(
   buildEconomicBalanceListView,
 );
 
-export const selectDisplayImpactsAccuracyDisclaimer = createSelector(
+const selectDisplayImpactsAccuracyDisclaimer = createSelector(
   [selectProjectImpactsState, selectAppSettings],
   (state, appSettings): boolean => {
     const isExpressProject = !!state.contextData?.isExpressProject;

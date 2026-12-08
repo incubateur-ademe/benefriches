@@ -69,7 +69,7 @@ const FONT_STACK = "Arial, Helvetica, sans-serif";
 // Brand colour for links, matching SmtpAuthLinkMailer. Used by the unsubscribe footer, and
 // exported so templates build their own `html` fragments (e.g. paragraph links) in a
 // consistent colour.
-export const LINK_COLOR = "#000091";
+const LINK_COLOR = "#000091";
 const TEXT_COLOR = "#161616";
 // DSFR blue-france, shared with the web app: buttons and links. White on it is about 15:1.
 const BUTTON_COLOR = LINK_COLOR;

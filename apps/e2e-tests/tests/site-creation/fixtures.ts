@@ -30,5 +30,3 @@ export const test = authTest.extend<SiteCreationFixtures>({
     await use(new UrbanZoneSiteCreationPage(authenticatedPage));
   },
 });
-
-export { expect } from "@playwright/test";

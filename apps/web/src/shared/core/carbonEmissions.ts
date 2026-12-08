@@ -3,8 +3,6 @@ import {
   getCo2EqEmissionsTonsInAverageFrenchAnnualEmissionsPerPerson,
 } from "shared";
 
-export { getCo2EqEmissionsTonsInAverageFrenchAnnualEmissionsPerPerson } from "shared";
-
 export const getCarbonTonsInAverageFrenchAnnualEmissionsPerPerson = (
   carbonTons: number,
 ): number => {

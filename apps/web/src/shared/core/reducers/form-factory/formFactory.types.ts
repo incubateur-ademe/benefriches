@@ -2,7 +2,7 @@ import type { z } from "zod";
 
 import type { AnswerStepHandlerMap, NavigationHandlerRegistry } from "./handlerRegistry.types";
 
-export type StepData<T> = {
+type StepData<T> = {
   completed: boolean;
   payload?: T;
   defaultValues?: T;
@@ -21,7 +21,7 @@ export type StepCompletionPayload<
   K extends keyof Schemas = keyof Schemas,
 > = { [P in K]: { stepId: P; answers: AnswersByStep<Schemas>[P] } }[K];
 
-export type FormSlice<Schemas extends Record<string, z.ZodTypeAny>, CreationStep extends string> = {
+type FormSlice<Schemas extends Record<string, z.ZodTypeAny>, CreationStep extends string> = {
   currentStep: CreationStep;
   steps: StepsState<Schemas>;
   stepsSequence: CreationStep[];

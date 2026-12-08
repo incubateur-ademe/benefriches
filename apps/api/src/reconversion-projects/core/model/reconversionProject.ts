@@ -1,6 +1,4 @@
 import {
-  httpSaveReconversionProjectSchema,
-  httpSaveReconversionProjectPropsSchema,
   domainSaveReconversionProjectPropsSchema,
   photovoltaicPowerStationFeaturesSchema,
   BaseReconversionProjectFeaturesView,
@@ -25,8 +23,6 @@ export type Schedule = {
 export type ReconversionProjectFeaturesView = BaseReconversionProjectFeaturesView<Schedule>;
 
 export {
-  httpSaveReconversionProjectPropsSchema,
-  httpSaveReconversionProjectSchema,
   domainSaveReconversionProjectPropsSchema,
   type ReconversionProjectSaveDto,
   type ReconversionProjectSavePropsDto,

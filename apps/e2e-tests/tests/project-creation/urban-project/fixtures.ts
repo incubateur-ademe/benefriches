@@ -35,5 +35,3 @@ export const test = authTest.extend<UrbanProjectCreationFixtures>({
     await use(urbanProjectCreationPage);
   },
 });
-
-export { expect } from "@playwright/test";

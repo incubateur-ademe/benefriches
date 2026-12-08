@@ -13,7 +13,6 @@ import {
   type GetAdminDashboardStatsResponseDto,
   type GetAdminUserResponseDto,
   type ListAdminImpactsExportersRequestDto,
-  listAdminImpactsExportersRequestDtoSchema,
   type ListAdminImpactsExportersResponseDto,
   type ListAdminUsersRequestDto,
   listAdminUsersRequestDtoSchema,
@@ -89,7 +88,7 @@ export class AdminController {
 
   @Get("exports")
   async listImpactsExporters(
-    @Query({ schema: listAdminImpactsExportersRequestDtoSchema })
+    @Query({ schema: listAdminUsersRequestDtoSchema })
     query: ListAdminImpactsExportersRequestDto,
   ): Promise<ListAdminImpactsExportersResponseDto> {
     const result = await this.listAdminImpactsExportersUseCase.execute(query);

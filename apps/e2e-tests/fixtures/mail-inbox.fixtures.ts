@@ -24,5 +24,3 @@ export const test = base.extend<MailInboxFixtures, TargetEnvWorkerFixtures>({
     await use(createMailInbox(targetEnv.mail));
   },
 });
-
-export type { MailInbox } from "./mail-inbox/mail-inbox";

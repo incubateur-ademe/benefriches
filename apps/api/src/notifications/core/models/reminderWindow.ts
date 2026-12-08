@@ -5,8 +5,8 @@ import { subHours } from "date-fns";
 // signed up. The 48 h width makes the daily job self-healing: a missed run is caught up by
 // the next one instead of silently skipping a cohort. The ledger's unique indexes stop
 // the overlapping windows from sending twice.
-export const REMINDER_MIN_AGE_HOURS = 24;
-export const REMINDER_MAX_AGE_HOURS = 72;
+const REMINDER_MIN_AGE_HOURS = 24;
+const REMINDER_MAX_AGE_HOURS = 72;
 
 export type ReminderWindow = {
   // Exclusive: exactly 72 h old is out.

@@ -79,13 +79,12 @@ export const ORIGINAL_EXPECTED_ANNUAL_PRODUCTION = 374;
 // (IMPERMEABLE_SOILS 920 + MINERAL_SOIL 690 + ARTIFICIAL_GRASS_OR_BUSHES_FILLED 1150 = 2760 m²), so
 // the saved project routes through the non-suitable-soils steps and opens as a custom transformation
 // (converter fix, ticket 02). Used to exercise the soils-transformation cascade on a surface edit.
-export const NON_SUITABLE_SOILS_PROJECT_NAME =
-  "Centrale photovoltaïque sur sols non adaptés de Meylan";
-export const NON_SUITABLE_SOILS_ORIGINAL_SURFACE = 3500;
-export const NON_SUITABLE_SOILS_ELECTRICAL_POWER_KWC = 440;
-export const NON_SUITABLE_SOILS_EXPECTED_ANNUAL_PRODUCTION = 550;
+const NON_SUITABLE_SOILS_PROJECT_NAME = "Centrale photovoltaïque sur sols non adaptés de Meylan";
+const NON_SUITABLE_SOILS_ORIGINAL_SURFACE = 3500;
+const NON_SUITABLE_SOILS_ELECTRICAL_POWER_KWC = 440;
+const NON_SUITABLE_SOILS_EXPECTED_ANNUAL_PRODUCTION = 550;
 
-export const FRICHE_PHOTOVOLTAIC_PROJECT_NAME = "Centrale photovoltaïque sur friche de Meylan";
+const FRICHE_PHOTOVOLTAIC_PROJECT_NAME = "Centrale photovoltaïque sur friche de Meylan";
 
 type PhotovoltaicProjectUpdateFixtures = {
   pvProjectUpdatePage: PhotovoltaicProjectUpdatePage;

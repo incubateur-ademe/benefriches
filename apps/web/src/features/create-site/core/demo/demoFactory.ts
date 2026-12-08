@@ -11,8 +11,6 @@ const demoFormActions = createDemoFormActions("siteCreation/demo");
 
 export const {
   stepCompletionRequested,
-  stepCompletionConfirmed,
-  stepCompletionCancelled,
   previousStepRequested,
   nextStepRequested,
   stepNavigationRequested,

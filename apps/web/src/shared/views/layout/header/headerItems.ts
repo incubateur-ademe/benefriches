@@ -5,7 +5,7 @@ import type { Link } from "type-route";
 
 import { routes } from "@/app/router";
 
-export const CURRENT_HEADER_ITEM_CLASSES = "bg-blue-ultralight text-blue-ultradark";
+const CURRENT_HEADER_ITEM_CLASSES = "bg-blue-ultralight text-blue-ultradark";
 
 export const ABOUT_IMPACTS_DIALOG_ID = "fr-dialog-about-impacts-header";
 

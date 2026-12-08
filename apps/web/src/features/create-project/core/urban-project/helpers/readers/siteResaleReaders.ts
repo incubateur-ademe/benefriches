@@ -4,7 +4,7 @@ import type { UrbanProjectStepsState } from "../../urbanProject.state";
 
 type Steps = UrbanProjectStepsState;
 
-export function getSiteResaleSelection(steps: Steps) {
+function getSiteResaleSelection(steps: Steps) {
   return ReadStateHelper.getStepAnswers(steps, "URBAN_PROJECT_SITE_RESALE_SELECTION")
     ?.siteResaleSelection;
 }
