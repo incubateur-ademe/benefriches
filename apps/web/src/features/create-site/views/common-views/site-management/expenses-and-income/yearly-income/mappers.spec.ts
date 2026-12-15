@@ -10,8 +10,8 @@ describe("Site yearly incomes mappers", () => {
         other: undefined,
       }),
     ).toEqual([
-      { source: "subsidies", amount: 0 },
       { source: "product-sales", amount: 0 },
+      { source: "subsidies", amount: 0 },
       { source: "other", amount: 0 },
     ]);
   });
@@ -23,8 +23,8 @@ describe("Site yearly incomes mappers", () => {
       other: 550,
     };
     expect(mapFormDataToIncomes(formData)).toEqual([
-      { source: "subsidies", amount: 30000 },
       { source: "product-sales", amount: 40000 },
+      { source: "subsidies", amount: 30000 },
       { source: "other", amount: 550 },
     ]);
   });
