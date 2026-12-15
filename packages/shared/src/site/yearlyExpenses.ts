@@ -1,6 +1,7 @@
 import z from "zod";
 
 import { computeEstimatedPropertyTaxesAmount } from "../financial/propertyTaxes";
+import { roundEstimatedValue } from "../services";
 
 const siteManagementYearlyExpensePurpose = z.enum([
   "rent",
@@ -44,7 +45,7 @@ export const ILLEGAL_DUMPING_TON_PER_INHABITANT_PER_YEAR = 0.0047;
 export const ILLEGAL_DUMPING_ESTIMATED_RATIO = 1 / 100;
 
 export const computeIllegalDumpingDefaultCost = (population: number) => {
-  return Math.round(
+  return roundEstimatedValue(
     ILLEGAL_DUMPING_TON_PER_INHABITANT_PER_YEAR *
       population *
       ILLEGAL_DUMPING_ESTIMATED_RATIO *
@@ -53,11 +54,11 @@ export const computeIllegalDumpingDefaultCost = (population: number) => {
 };
 
 export const computeMaintenanceDefaultCost = (buildingsSurface: number) => {
-  return Math.round(MAINTENANCE_COST_BY_BUILDING_SQUARE_METER_PER_YEAR * buildingsSurface);
+  return roundEstimatedValue(MAINTENANCE_COST_BY_BUILDING_SQUARE_METER_PER_YEAR * buildingsSurface);
 };
 
 export const computeSecurityDefaultCost = (surfaceArea: number) => {
-  return Math.round(SECURITY_COST_BY_HECTARE_PER_YEAR * (surfaceArea / 10000));
+  return roundEstimatedValue(SECURITY_COST_BY_HECTARE_PER_YEAR * (surfaceArea / 10000));
 };
 
 export const computeFricheDefaultYearlyExpenses = (input: {

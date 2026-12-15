@@ -15,6 +15,8 @@ describe("Site yearly expenses mappers", () => {
           accidentsCost: {},
           illegalDumpingCost: {},
           otherSecuringCosts: {},
+          otherOperationsCosts: {},
+          taxes: {},
         },
         [
           { purpose: "rent", fixedBearer: "tenant" },
@@ -56,6 +58,8 @@ describe("Site yearly expenses mappers", () => {
       accidentsCost: {},
       illegalDumpingCost: {},
       otherSecuringCosts: {},
+      otherOperationsCosts: { amount: undefined, bearer: undefined },
+      taxes: { amount: undefined, bearer: undefined },
     };
     expect(
       mapFormDataToExpenses(formCosts, [
@@ -93,6 +97,8 @@ describe("Site yearly expenses mappers", () => {
       accidentsCost: { amount: 12 },
       illegalDumpingCost: { amount: 90 },
       otherSecuringCosts: { amount: 129 },
+      otherOperationsCosts: { amount: undefined, bearer: undefined },
+      taxes: { amount: undefined, bearer: undefined },
     };
     expect(
       mapFormDataToExpenses(formCosts, [
@@ -134,6 +140,8 @@ describe("Site yearly expenses mappers", () => {
       accidentsCost: { amount: 12 },
       illegalDumpingCost: { amount: 90 },
       otherSecuringCosts: { amount: 129 },
+      otherOperationsCosts: { amount: undefined, bearer: undefined },
+      taxes: { amount: undefined, bearer: undefined },
     };
     expect(
       mapFormDataToExpenses(formCosts, [
@@ -175,6 +183,8 @@ describe("Site yearly expenses mappers", () => {
       accidentsCost: { amount: 12, bearer: "tenant" },
       illegalDumpingCost: { amount: 90, bearer: "owner" },
       otherSecuringCosts: { amount: 129, bearer: "owner" },
+      otherOperationsCosts: { amount: undefined, bearer: undefined },
+      taxes: { amount: undefined, bearer: undefined },
     };
     expect(
       mapFormDataToExpenses(formCosts, [

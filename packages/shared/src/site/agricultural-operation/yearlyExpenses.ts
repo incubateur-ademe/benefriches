@@ -1,4 +1,4 @@
-import { roundTo2Digits } from "../../services";
+import { roundEstimatedValue } from "../../services";
 import { convertSquareMetersToHectares } from "../../surface-area";
 import type { SiteYearlyExpense } from "../yearlyExpenses";
 import type { AgriculturalOperationActivity } from "./operationActivity";
@@ -71,21 +71,21 @@ export const computeAgriculturalOperationYearlyExpenses = (
     {
       bearer,
       purpose: "rent",
-      amount: roundTo2Digits(
+      amount: roundEstimatedValue(
         EXPENSES_EURO_PER_HECTARE_PER_YEAR[operationActivity].rent * surfaceInHectare,
       ),
     },
     {
       bearer,
       purpose: "taxes",
-      amount: roundTo2Digits(
+      amount: roundEstimatedValue(
         EXPENSES_EURO_PER_HECTARE_PER_YEAR[operationActivity].taxes * surfaceInHectare,
       ),
     },
     {
       bearer,
       purpose: "otherOperationsCosts",
-      amount: roundTo2Digits(
+      amount: roundEstimatedValue(
         EXPENSES_EURO_PER_HECTARE_PER_YEAR[operationActivity].otherOperationsCosts *
           surfaceInHectare,
       ),

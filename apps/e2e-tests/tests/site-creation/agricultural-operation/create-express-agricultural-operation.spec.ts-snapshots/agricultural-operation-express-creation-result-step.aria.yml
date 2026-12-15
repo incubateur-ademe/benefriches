@@ -59,7 +59,7 @@
   - definition: Autres revenus d'exploitation
   - term: /\d+ €/
   - definition: Subventions
-  - term: /1\s\d+ €/
+  - term: /2\s\d+ €/
   - definition: Vente de produits
   - term: /\d+\s\d+ €/
   - heading "✍ Dénomination" [level=3]

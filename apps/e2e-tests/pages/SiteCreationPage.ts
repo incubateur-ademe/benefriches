@@ -473,4 +473,9 @@ export class SiteCreationPage {
       await button.click();
     }
   }
+
+  async activateSuggestedValuesSwitch(): Promise<void> {
+    const checkbox = this.page.getByTitle("Appliquer les valeurs par défaut");
+    await checkbox.click();
+  }
 }

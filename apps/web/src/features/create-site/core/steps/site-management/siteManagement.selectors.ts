@@ -6,6 +6,7 @@ import {
   computeAgriculturalOperationYearlyIncomes,
   computeEstimatedPropertyTaxesAmount,
   computeFricheDefaultYearlyExpenses,
+  typedFromEntries,
 } from "shared";
 
 import type { RootState } from "@/app/store/store";
@@ -15,7 +16,6 @@ import { selectCurrentUserStructure } from "@/features/onboarding/core/user.redu
 import type { createSiteFormRootSelectors } from "../../selectors/createSite.selectors";
 import { siteCreationRootSelectors } from "../../selectors/createSite.selectors";
 import type { Owner, Tenant } from "../../siteFoncier.types";
-import type { SiteCreationData } from "../../siteFoncier.types";
 import {
   selectAvailableLocalAuthoritiesWithoutCurrentOwner,
   selectAvailableLocalAuthoritiesWithoutCurrentUser,
@@ -57,20 +57,32 @@ type IsSiteOperatedFormViewData = {
   siteNature: SiteNature | undefined;
 };
 
-type EstimatedSiteYearlyExpensesAmounts = Partial<Record<SiteYearlyExpensePurpose, number>>;
+type SiteYearlyEstimatedExpensesValues = Record<SiteYearlyExpensePurpose, number | undefined>;
+type SiteYearlyExpensesValues = Record<
+  SiteYearlyExpensePurpose,
+  { amount: number | undefined; bearer?: "owner" | "tenant" }
+>;
 
 type SiteYearlyExpensesViewData = {
   siteNature: SiteNature;
   hasTenant: boolean;
-  estimatedAmounts: EstimatedSiteYearlyExpensesAmounts;
+  currentValues: SiteYearlyExpensesValues;
+  suggestions: { values: SiteYearlyExpensesValues };
   managementExpensesConfig: SiteManagementYearlyExpensesConfig;
   securityExpensesConfig: FricheSecurityYearlyExpensesConfig;
-  expensesInStore: SiteCreationData["yearlyExpenses"];
 };
 
 type YearlyIncomeFormViewData = {
-  incomesInStore: SiteYearlyIncome[];
-  estimatedIncomeAmounts: SiteYearlyIncome[];
+  currentValues: {
+    "product-sales": number | undefined;
+    subsidies: number | undefined;
+    other: number | undefined;
+  };
+  suggestedValues: {
+    "product-sales": number | undefined;
+    subsidies: number | undefined;
+    other: number | undefined;
+  };
 };
 
 /**
@@ -161,7 +173,7 @@ export const createSiteManagementSelectors = (
 
   const selectEstimatedYearlyExpensesForSite = createSelector(
     [selectSiteData, selectSitePopulation, selectSiteIsRural],
-    (siteData, population, isRural): EstimatedSiteYearlyExpensesAmounts => {
+    (siteData, population, isRural): SiteYearlyEstimatedExpensesValues => {
       const {
         soilsDistribution = {},
         surfaceArea,
@@ -172,44 +184,56 @@ export const createSiteManagementSelectors = (
       } = siteData;
 
       const buildingsSurface = soilsDistribution.BUILDINGS;
-      const propertyTaxesOnlyAmounts: EstimatedSiteYearlyExpensesAmounts = {
-        propertyTaxes: buildingsSurface
-          ? computeEstimatedPropertyTaxesAmount(buildingsSurface)
-          : undefined,
+
+      const amounts: SiteYearlyEstimatedExpensesValues = {
+        maintenance: 0,
+        operationsTaxes: 0,
+        otherManagementCosts: 0,
+        otherOperationsCosts: 0,
+        security: 0,
+        illegalDumpingCost: 0,
+        rent: 0,
+        taxes: 0,
+        accidentsCost: 0,
+        otherSecuringCosts: 0,
+        propertyTaxes: buildingsSurface ? computeEstimatedPropertyTaxesAmount(buildingsSurface) : 0,
       };
 
-      switch (nature) {
-        case "FRICHE": {
-          const expenses = computeFricheDefaultYearlyExpenses({
-            surfaceArea: surfaceArea ?? 0,
-            cityPopulation: population ?? 0,
-            buildingsSurface,
-            isCityInRuralZone: isRural ?? false,
-          });
+      const shouldComputeDefaultAgriculturalAmounts =
+        nature === "AGRICULTURAL_OPERATION" &&
+        agriculturalOperationActivity &&
+        surfaceArea &&
+        isSiteOperated;
 
-          return Object.fromEntries(expenses.map(({ purpose, amount }) => [purpose, amount]));
-        }
-        case "AGRICULTURAL_OPERATION": {
-          if (!agriculturalOperationActivity || !surfaceArea || !isSiteOperated) {
-            return propertyTaxesOnlyAmounts;
-          }
-          const operationsExpenses = computeAgriculturalOperationYearlyExpenses(
-            agriculturalOperationActivity,
-            surfaceArea,
-            tenant ? "tenant" : "owner",
-          );
-
-          return {
-            rent: operationsExpenses.find(({ purpose }) => purpose === "rent")?.amount,
-            otherOperationsCosts: operationsExpenses.find(
-              ({ purpose }) => purpose === "otherOperationsCosts",
-            )?.amount,
-            taxes: operationsExpenses.find(({ purpose }) => purpose === "taxes")?.amount,
-          };
-        }
-        default:
-          return propertyTaxesOnlyAmounts;
+      if (nature === "FRICHE") {
+        const defaultFricheAmounts = computeFricheDefaultYearlyExpenses({
+          surfaceArea: surfaceArea ?? 0,
+          cityPopulation: population ?? 0,
+          buildingsSurface,
+          isCityInRuralZone: isRural ?? false,
+        });
+        Object.assign(
+          amounts,
+          typedFromEntries(defaultFricheAmounts.map(({ purpose, amount }) => [purpose, amount])),
+        );
+        return amounts;
       }
+
+      if (shouldComputeDefaultAgriculturalAmounts) {
+        const agriculturalDefaultAmounts = computeAgriculturalOperationYearlyExpenses(
+          agriculturalOperationActivity,
+          surfaceArea,
+          tenant ? "tenant" : "owner",
+        );
+        Object.assign(
+          amounts,
+          typedFromEntries(
+            agriculturalDefaultAmounts.map(({ purpose, amount }) => [purpose, amount]),
+          ),
+        );
+      }
+
+      return amounts;
     },
   );
 
@@ -264,13 +288,37 @@ export const createSiteManagementSelectors = (
       managementExpensesConfig,
       securityExpensesConfig,
     ): SiteYearlyExpensesViewData => {
+      const expensesConfig = [...managementExpensesConfig, ...securityExpensesConfig];
       return {
         siteNature: siteData.nature!,
         hasTenant: !!siteData.tenant,
-        estimatedAmounts: estimatedYearlyExpenses,
+        currentValues: typedFromEntries(
+          expensesConfig.map((expense) => {
+            const expenseInStore = siteData.yearlyExpenses.find(
+              (e) => e.purpose === expense.purpose,
+            );
+            return [
+              expense.purpose,
+              {
+                amount: expenseInStore?.amount ?? 0,
+                bearer: expenseInStore?.bearer ?? expense.fixedBearer ?? undefined,
+              },
+            ];
+          }),
+        ),
+        suggestions: {
+          values: typedFromEntries(
+            expensesConfig.map((expense) => [
+              expense.purpose,
+              {
+                amount: estimatedYearlyExpenses[expense.purpose],
+                bearer: expense.fixedBearer ?? undefined,
+              },
+            ]),
+          ),
+        },
         managementExpensesConfig,
         securityExpensesConfig,
-        expensesInStore: siteData.yearlyExpenses,
       };
     },
   );
@@ -306,8 +354,20 @@ export const createSiteManagementSelectors = (
   const selectYearlyIncomeFormViewData = createSelector(
     [selectSiteData, selectEstimatedYearlyIncomesForSite],
     (siteData, estimatedIncomeAmounts): YearlyIncomeFormViewData => ({
-      incomesInStore: siteData.yearlyIncomes,
-      estimatedIncomeAmounts,
+      currentValues: typedFromEntries(
+        siteData.yearlyIncomes.map(({ source, amount }) => [source, amount]),
+      ) ?? {
+        "product-sales": undefined,
+        subsidies: undefined,
+        other: undefined,
+      },
+      suggestedValues: typedFromEntries(
+        estimatedIncomeAmounts.map(({ source, amount }) => [source, amount]),
+      ) ?? {
+        "product-sales": undefined,
+        subsidies: undefined,
+        other: undefined,
+      },
     }),
   );
 

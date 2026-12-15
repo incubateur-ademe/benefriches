@@ -126,6 +126,7 @@ test.describe("site creation - friche - custom mode", () => {
 
     await siteCreationPage.expectStepTitle("Dépenses annuelles liées à la friche");
     await siteCreationPage.expectStepperCurrentStep("Gestion du site");
+    await siteCreationPage.activateSuggestedValuesSwitch();
     await siteCreationPage.submitExpenses();
 
     await siteCreationPage.expectStepTitle(

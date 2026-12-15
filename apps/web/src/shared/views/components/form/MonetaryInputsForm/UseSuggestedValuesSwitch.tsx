@@ -9,7 +9,7 @@ import SuggestedValuesModalContent, {
 
 type Props = {
   onChange: (checked: boolean) => void;
-  defaultChecked: boolean;
+  checked: boolean;
   badge?: ReactNode;
   modalContent?:
     | {
@@ -21,12 +21,12 @@ type Props = {
 
 const DIALOG_ID = "suggested-values-modal-description";
 
-export default ({ onChange, defaultChecked, modalContent, badge }: Props) => {
+export default ({ onChange, checked, modalContent, badge }: Props) => {
   return (
     <>
       <ToggleSwitch
         classes={{ root: "my-8", label: "after:top-[unset] items-center" }}
-        defaultChecked={defaultChecked}
+        checked={checked}
         showCheckedHint={false}
         inputTitle={`Appliquer les valeurs par défaut`}
         label={

@@ -2,7 +2,7 @@ import * as Highcharts from "highcharts";
 import { HighchartsReact } from "highcharts-react-official";
 import { useEffect, useRef, type ReactElement, type ReactNode } from "react";
 import { useForm, type UseFormSetValue } from "react-hook-form";
-import { typedObjectEntries } from "shared";
+import { typedFromEntries, typedObjectEntries } from "shared";
 import { sumObjectValues } from "shared";
 
 import { formatMoney } from "@/shared/core/format-number/formatNumber";
@@ -48,9 +48,6 @@ type Props<TFieldKey extends string> = {
 
 type FormValues = Record<string, number | undefined>;
 
-const fromEntries = <K extends PropertyKey, V>(entries: Iterable<readonly [K, V]>) =>
-  Object.fromEntries(entries) as Record<K, V>;
-
 const POSITIVE_COLOR_HC_BG = "[--highcharts-color-0:#57B54B]";
 const NEGATIVE_COLOR_HC_BG = "[--highcharts-color-0:#E1301A]";
 
@@ -67,7 +64,7 @@ const MonetaryInputsFormInner = ({
   chartColor = "positive",
   chartData,
 }: Props<string>) => {
-  const emptyValues = fromEntries(fields.map(({ name }) => [name, undefined]));
+  const emptyValues = typedFromEntries(fields.map(({ name }) => [name, undefined]));
 
   const { handleSubmit, control, watch, setValue, reset, formState } = useForm<FormValues>({
     defaultValues: emptyValues,
@@ -79,8 +76,8 @@ const MonetaryInputsFormInner = ({
   const hasNoValuesFilled =
     typedObjectEntries(formValues).filter(([, value]) => typeof value === "number").length === 0;
 
-  const suggestedSwitchChecked = typedObjectEntries(formValues).every(
-    ([name, value]) => suggestions?.values?.[name] === value,
+  const suggestedSwitchChecked = fields.every(
+    ({ name }) => suggestions?.values?.[name] === formValues[name],
   );
 
   const onFieldChangeRef = useRef(onFieldChange);
@@ -217,7 +214,7 @@ const MonetaryInputsFormInner = ({
       <form onSubmit={handleSubmit(onSubmit)}>
         {suggestions?.values ? (
           <UseSuggestedValuesSwitch
-            defaultChecked={suggestedSwitchChecked}
+            checked={suggestedSwitchChecked}
             badge={<>Valeur totale estimée: {formatMoney(sumObjectValues(suggestions.values))}</>}
             modalContent={suggestions?.explanation}
             onChange={(checked: boolean) => {
@@ -245,8 +242,7 @@ const MonetaryInputsFormInner = ({
             hintInputText={
               suggestions?.values ? (
                 <DefaultValuesInputHintText
-                  name={name}
-                  defaultValues={suggestions.values}
+                  defaultValue={suggestions.values?.[name]}
                   value={formValues[name]}
                   resetField={() => {
                     setValue(name, suggestions.values?.[name]);

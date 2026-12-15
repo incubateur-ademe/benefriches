@@ -25,13 +25,21 @@ describe("expenses ViewData selectors", () => {
         .build()
         .getState();
 
-      const { estimatedAmounts } = selectSiteYearlyExpensesViewData(state);
+      const { suggestions } = selectSiteYearlyExpensesViewData(state);
 
-      expect(estimatedAmounts).toEqual({
-        illegalDumpingCost: computeIllegalDumpingDefaultCost(population),
-        security: computeSecurityDefaultCost(surfaceArea),
-        maintenance: computeMaintenanceDefaultCost(buildingsSurface),
-        propertyTaxes: computeEstimatedPropertyTaxesAmount(buildingsSurface),
+      expect(suggestions.values).toEqual({
+        illegalDumpingCost: {
+          amount: computeIllegalDumpingDefaultCost(population),
+          bearer: "owner",
+        },
+        security: { amount: computeSecurityDefaultCost(surfaceArea), bearer: "owner" },
+        maintenance: { amount: computeMaintenanceDefaultCost(buildingsSurface), bearer: "owner" },
+        propertyTaxes: {
+          amount: computeEstimatedPropertyTaxesAmount(buildingsSurface),
+          bearer: "owner",
+        },
+        otherManagementCosts: { amount: 0, bearer: "owner" },
+        otherSecuringCosts: { amount: 0, bearer: "owner" },
       });
     });
 
@@ -45,11 +53,18 @@ describe("expenses ViewData selectors", () => {
         .build()
         .getState();
 
-      const { estimatedAmounts } = selectSiteYearlyExpensesViewData(state);
+      const { suggestions } = selectSiteYearlyExpensesViewData(state);
 
-      expect(estimatedAmounts).toEqual({
-        illegalDumpingCost: computeIllegalDumpingDefaultCost(population),
-        security: computeSecurityDefaultCost(surfaceArea),
+      expect(suggestions.values).toEqual({
+        illegalDumpingCost: {
+          amount: computeIllegalDumpingDefaultCost(population),
+          bearer: "owner",
+        },
+        security: { amount: computeSecurityDefaultCost(surfaceArea), bearer: "owner" },
+        maintenance: { amount: 0, bearer: "owner" },
+        propertyTaxes: { amount: 0, bearer: "owner" },
+        otherManagementCosts: { amount: 0, bearer: "owner" },
+        otherSecuringCosts: { amount: 0, bearer: "owner" },
       });
     });
 
@@ -64,10 +79,18 @@ describe("expenses ViewData selectors", () => {
         .build()
         .getState();
 
-      const { estimatedAmounts } = selectSiteYearlyExpensesViewData(state);
+      const { suggestions } = selectSiteYearlyExpensesViewData(state);
 
-      expect(estimatedAmounts).toEqual({
-        illegalDumpingCost: computeIllegalDumpingDefaultCost(population),
+      expect(suggestions.values).toEqual({
+        illegalDumpingCost: {
+          amount: computeIllegalDumpingDefaultCost(population),
+          bearer: "owner",
+        },
+        security: { amount: 0, bearer: "owner" },
+        maintenance: { amount: 0, bearer: "owner" },
+        propertyTaxes: { amount: 0, bearer: "owner" },
+        otherManagementCosts: { amount: 0, bearer: "owner" },
+        otherSecuringCosts: { amount: 0, bearer: "owner" },
       });
     });
   });
@@ -98,10 +121,36 @@ describe("expenses ViewData selectors", () => {
 
       expect(viewData.siteNature).toBe("FRICHE");
       expect(viewData.hasTenant).toBe(true);
-      expect(viewData.expensesInStore).toEqual([
-        { purpose: "maintenance", amount: 5000, bearer: "tenant" },
-        { purpose: "security", amount: 3000, bearer: "owner" },
-      ]);
+      expect(viewData.currentValues).toEqual({
+        illegalDumpingCost: {
+          amount: 0,
+          bearer: undefined,
+        },
+        maintenance: {
+          amount: 5000,
+          bearer: "tenant",
+        },
+        otherManagementCosts: {
+          amount: 0,
+          bearer: undefined,
+        },
+        otherSecuringCosts: {
+          amount: 0,
+          bearer: undefined,
+        },
+        propertyTaxes: {
+          amount: 0,
+          bearer: "owner",
+        },
+        rent: {
+          amount: 0,
+          bearer: "tenant",
+        },
+        security: {
+          amount: 3000,
+          bearer: "owner",
+        },
+      });
       expect(viewData.managementExpensesConfig.length).toBeGreaterThan(0);
       expect(viewData.securityExpensesConfig.length).toBeGreaterThan(0);
     });
@@ -122,7 +171,16 @@ describe("expenses ViewData selectors", () => {
 
       expect(viewData.siteNature).toBe("AGRICULTURAL_OPERATION");
       expect(viewData.securityExpensesConfig).toEqual([]);
-      expect(viewData.expensesInStore).toEqual([]);
+      expect(viewData.currentValues).toEqual({
+        otherOperationsCosts: {
+          amount: 0,
+          bearer: "owner",
+        },
+        taxes: {
+          amount: 0,
+          bearer: "owner",
+        },
+      });
     });
   });
 });

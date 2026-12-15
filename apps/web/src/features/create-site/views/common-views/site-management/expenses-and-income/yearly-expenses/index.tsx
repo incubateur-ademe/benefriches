@@ -3,17 +3,17 @@ import type { SiteYearlyExpensesConfig } from "@/features/create-site/core/steps
 import { useCustomSiteForm } from "@/features/create-site/views/site-form/useCustomSiteForm";
 
 import SiteYearlyExpensesForm, { type FormValues } from "./SiteYearlyExpensesForm";
-import { getInitialValues, mapFormDataToExpenses } from "./mappers";
+import { mapFormDataToExpenses } from "./mappers";
 
 function SiteYearlyExpensesFormContainer() {
   const { onBack, onRequestStepCompletion, selectSiteYearlyExpensesViewData } = useCustomSiteForm();
   const {
     siteNature,
     hasTenant,
-    estimatedAmounts,
     managementExpensesConfig,
     securityExpensesConfig,
-    expensesInStore,
+    currentValues,
+    suggestions,
   } = useAppSelector(selectSiteYearlyExpensesViewData);
 
   const expensesBaseconfig: SiteYearlyExpensesConfig = [
@@ -25,7 +25,7 @@ function SiteYearlyExpensesFormContainer() {
     <SiteYearlyExpensesForm
       siteNature={siteNature}
       hasTenant={hasTenant}
-      initialValues={getInitialValues(expensesBaseconfig, expensesInStore, estimatedAmounts)}
+      currentValues={currentValues}
       onBack={() => {
         onBack();
       }}
@@ -33,6 +33,7 @@ function SiteYearlyExpensesFormContainer() {
         const expenses = mapFormDataToExpenses(formData, expensesBaseconfig);
         onRequestStepCompletion({ stepId: "YEARLY_EXPENSES", answers: expenses });
       }}
+      suggestions={suggestions}
       siteManagementYearlyExpensesConfig={managementExpensesConfig}
       siteSecurityExpensesConfig={securityExpensesConfig}
     />

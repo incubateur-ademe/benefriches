@@ -118,6 +118,7 @@ test.describe("site creation - agricultural operation - custom mode", () => {
 
     await siteCreationPage.expectStepTitle("Dépenses annuelles liées à l'exploitation");
     await siteCreationPage.expectStepperCurrentStep("Gestion du site");
+    await siteCreationPage.activateSuggestedValuesSwitch();
     await siteCreationPage.expectWizardAriaSnapshot(
       "agricultural-operation-custom-expenses-step.aria.yml",
     );
@@ -125,6 +126,7 @@ test.describe("site creation - agricultural operation - custom mode", () => {
 
     await siteCreationPage.expectStepTitle("Recettes annuelles liées à l'exploitation");
     await siteCreationPage.expectStepperCurrentStep("Gestion du site");
+    await siteCreationPage.activateSuggestedValuesSwitch();
     await siteCreationPage.submitIncome();
 
     await siteCreationPage.expectStepTitle(

@@ -2148,7 +2148,7 @@ describe("Sites controller", () => {
         },
         description:
           "Bénéfriches a calculé le coût de l'inaction à partir de données moyennes, de la superficie et des données communales de votre friche",
-        cout_annuel_debarras_depot_illegal: 18,
+        cout_annuel_debarras_depot_illegal: 100,
       });
     });
 

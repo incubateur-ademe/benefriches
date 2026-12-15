@@ -1,24 +1,13 @@
 import { fr } from "@codegouvfr/react-dsfr";
-import type { FieldValues } from "react-hook-form";
 
 import classNames from "@/shared/views/clsx";
 
-type Props<FieldValues> = {
+type Props = {
   resetField: () => void;
-  defaultValues: FieldValues | undefined;
+  defaultValue: number | undefined;
   value: number | undefined;
-  name: keyof FieldValues;
 };
-export default <TFieldValues extends FieldValues = FieldValues>({
-  defaultValues,
-  value,
-  name,
-  resetField,
-}: Props<TFieldValues>) => {
-  if (!defaultValues) {
-    return undefined;
-  }
-  const defaultValue = defaultValues[name];
+export default ({ defaultValue, value, resetField }: Props) => {
   if (defaultValue && value === defaultValue) {
     return (
       <span

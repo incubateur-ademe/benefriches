@@ -1,4 +1,4 @@
-import { roundTo2Digits } from "../../services";
+import { roundEstimatedValue } from "../../services";
 import { convertSquareMetersToHectares } from "../../surface-area";
 import type { SiteYearlyIncome } from "../yearlyIncome";
 import type { AgriculturalOperationActivity } from "./operationActivity";
@@ -69,19 +69,19 @@ export const computeAgriculturalOperationYearlyIncomes = (
   return [
     {
       source: "subsidies",
-      amount: roundTo2Digits(
+      amount: roundEstimatedValue(
         INCOMES_EURO_PER_HECTARE_PER_YEAR[operationActivity].subsidies * surfaceInHectare,
       ),
     },
     {
       source: "product-sales",
-      amount: roundTo2Digits(
+      amount: roundEstimatedValue(
         INCOMES_EURO_PER_HECTARE_PER_YEAR[operationActivity].productSales * surfaceInHectare,
       ),
     },
     {
       source: "other",
-      amount: roundTo2Digits(
+      amount: roundEstimatedValue(
         INCOMES_EURO_PER_HECTARE_PER_YEAR[operationActivity].other * surfaceInHectare,
       ),
     },

@@ -302,7 +302,7 @@ describe("ComputeProjectUrbanSprawlImpactsComparisonUseCase", () => {
     const rentalIncomeTotal = data.simulationSiteStatuQuoImpactsData.details.find(
       ({ name }) => name === "rentalIncome",
     )?.total;
-    assert.ok(rentalIncomeTotal !== undefined && Math.abs(rentalIncomeTotal - 1505) < 0.5);
+    assert.ok(rentalIncomeTotal !== undefined && Math.abs(rentalIncomeTotal - 1654) < 0.5);
 
     const projectedRentalIncomeTotal = data.projectOnSimulationSiteImpactsData.details.find(
       ({ name }) => name === "projectedRentalIncome",
@@ -327,7 +327,7 @@ describe("ComputeProjectUrbanSprawlImpactsComparisonUseCase", () => {
     )?.total;
     assert.ok(
       projectNewHousesTaxesIncomeTotal !== undefined &&
-        Math.abs(projectNewHousesTaxesIncomeTotal - 194032) < 0.5,
+        Math.abs(projectNewHousesTaxesIncomeTotal - 193755) < 0.5,
     );
 
     const projectNewCompanyTaxationIncomeTotal =
@@ -342,7 +342,7 @@ describe("ComputeProjectUrbanSprawlImpactsComparisonUseCase", () => {
     const taxesIncomeTotal = data.simulationSiteStatuQuoImpactsData.details.find(
       ({ name }) => name === "taxesIncome",
     )?.total;
-    assert.ok(taxesIncomeTotal !== undefined && Math.abs(taxesIncomeTotal - 258) < 0.5);
+    assert.ok(taxesIncomeTotal !== undefined && Math.abs(taxesIncomeTotal - 923) < 0.5);
 
     const waterRegulationProject = data.projectOnSimulationSiteImpactsData.details.find(
       ({ name }) => name === "waterRegulation",

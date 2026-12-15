@@ -20,11 +20,13 @@ describe("incomes ViewData selectors", () => {
 
       const viewData = selectYearlyIncomeFormViewData(state);
 
-      expect(viewData.incomesInStore).toEqual([
-        { source: "operations", amount: 10000 },
-        { source: "other", amount: 2000 },
-      ]);
-      expect(viewData.estimatedIncomeAmounts.length).toBeGreaterThan(0);
+      expect(viewData.currentValues).toEqual({
+        operations: 10000,
+        other: 2000,
+      });
+      expect(viewData.suggestedValues["product-sales"]).toBeDefined();
+      expect(viewData.suggestedValues.other).toBeDefined();
+      expect(viewData.suggestedValues.subsidies).toBeDefined();
     });
 
     it("returns empty estimated income amounts for non-agricultural sites", () => {
@@ -40,8 +42,8 @@ describe("incomes ViewData selectors", () => {
       const viewData = selectYearlyIncomeFormViewData(state);
 
       expect(viewData).toEqual({
-        incomesInStore: [],
-        estimatedIncomeAmounts: [],
+        currentValues: {},
+        suggestedValues: {},
       });
     });
   });

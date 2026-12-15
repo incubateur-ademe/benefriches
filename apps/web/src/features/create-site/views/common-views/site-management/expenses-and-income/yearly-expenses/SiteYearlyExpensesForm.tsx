@@ -3,31 +3,36 @@ import type { ReactNode } from "react";
 import React from "react";
 import { useForm } from "react-hook-form";
 import type { SiteNature, SiteYearlyExpensePurpose } from "shared";
-import { typedObjectEntries } from "shared";
+import { sumList, typedFromEntries, typedObjectEntries } from "shared";
 
 import type {
   SiteManagementYearlyExpensesConfig,
   FricheSecurityYearlyExpensesConfig,
 } from "@/features/create-site/core/steps/site-management/expenses.functions";
 import { getLabelForExpensePurpose } from "@/features/create-site/core/steps/site-management/expenses.functions";
+import { formatMoney } from "@/shared/core/format-number/formatNumber";
 import BackNextButtonsGroup from "@/shared/views/components/BackNextButtons/BackNextButtons";
 import RadioButtons from "@/shared/views/components/RadioButtons/RadioButtons";
+import DefaultValuesInputHintText from "@/shared/views/components/form/MonetaryInputsForm/UseSuggestedValueInputHintText";
+import UseSuggestedValuesSwitch from "@/shared/views/components/form/MonetaryInputsForm/UseSuggestedValuesSwitch";
 import FormRowNumericInput from "@/shared/views/components/form/NumericInput/FormRowNumericInput";
 import WizardFormLayout from "@/shared/views/layout/WizardFormLayout/WizardFormLayout";
 
-import SiteYearlyExpensesFormInstructions from "./SiteYearlyExpensesFormInstructions";
+import SiteYearlyExpensesFormSuggestionsExplanation from "./SiteYearlyExpensesFormSuggestionsExplanation";
 
 type YearlyExpenseBearer = "owner" | "tenant";
-type FormExpense =
-  { amount?: undefined; bearer?: undefined } | { amount: number; bearer?: YearlyExpenseBearer };
-export type FormValues = Partial<Record<SiteYearlyExpensePurpose, FormExpense>>;
+type FormExpense = { amount?: number | undefined; bearer?: YearlyExpenseBearer };
+export type FormValues = Record<SiteYearlyExpensePurpose, FormExpense>;
 
 type Props = {
   hasTenant: boolean;
   siteNature: SiteNature;
   siteManagementYearlyExpensesConfig: SiteManagementYearlyExpensesConfig;
   siteSecurityExpensesConfig: FricheSecurityYearlyExpensesConfig;
-  initialValues: FormValues;
+  currentValues: FormValues;
+  suggestions: {
+    values: FormValues;
+  };
   onSubmit: (data: FormValues) => void;
   onBack: () => void;
 };
@@ -149,12 +154,21 @@ export default function SiteYearlyExpensesForm({
   siteSecurityExpensesConfig,
   hasTenant,
   siteNature,
-  initialValues,
+  currentValues,
+  suggestions,
 }: Props) {
-  const { handleSubmit, watch, register, control, formState } = useForm<FormValues>({
-    shouldUnregister: true,
-    defaultValues: initialValues,
-  });
+  const emptyValues = typedFromEntries(
+    [...siteManagementYearlyExpensesConfig, ...siteSecurityExpensesConfig].map(({ purpose }) => [
+      purpose,
+      { amount: undefined, bearer: undefined },
+    ]),
+  );
+
+  const { handleSubmit, watch, register, control, formState, reset, setValue } =
+    useForm<FormValues>({
+      values: currentValues,
+      defaultValues: emptyValues,
+    });
 
   const expenseBearerOptions = [
     {
@@ -172,12 +186,37 @@ export default function SiteYearlyExpensesForm({
     typedObjectEntries(formValues).filter(([, value]) => typeof value?.amount === "number")
       .length === 0;
 
+  const suggestedSwitchChecked = typedObjectEntries(formValues).every(
+    ([name, value]) => suggestions?.values?.[name].amount === value.amount,
+  );
+
   return (
-    <WizardFormLayout
-      title={title}
-      instructions={<SiteYearlyExpensesFormInstructions siteNature={siteNature} />}
-    >
+    <WizardFormLayout title={title}>
       <form onSubmit={handleSubmit(onSubmit)}>
+        {suggestions?.values && (
+          <UseSuggestedValuesSwitch
+            checked={suggestedSwitchChecked}
+            badge={
+              <>
+                Valeur totale estimée:{" "}
+                {formatMoney(
+                  sumList(typedObjectEntries(suggestions.values).map(([, val]) => val.amount ?? 0)),
+                )}
+              </>
+            }
+            modalContent={{
+              type: "node",
+              children: <SiteYearlyExpensesFormSuggestionsExplanation siteNature={siteNature} />,
+            }}
+            onChange={(checked: boolean) => {
+              if (checked) {
+                reset(suggestions.values);
+                return;
+              }
+              reset(suggestedSwitchChecked ? emptyValues : currentValues);
+            }}
+          />
+        )}
         {siteSecurityExpensesConfig.length > 0 && (
           <h3 className="mb-0!">
             {siteNature === "AGRICULTURAL_OPERATION" ? "Exploitation du site" : "Gestion du site"}
@@ -197,6 +236,17 @@ export default function SiteYearlyExpensesForm({
                 }
                 addonText="€ / an"
                 label={getLabelForExpense(purpose)}
+                hintInputText={
+                  suggestions?.values ? (
+                    <DefaultValuesInputHintText
+                      defaultValue={suggestions.values[purpose]?.amount}
+                      value={formValues[purpose]?.amount}
+                      resetField={() => {
+                        setValue(`${purpose}.amount`, suggestions.values[purpose]?.amount);
+                      }}
+                    />
+                  ) : undefined
+                }
               />
 
               {askForBearer && (
@@ -231,6 +281,17 @@ export default function SiteYearlyExpensesForm({
                       hasTenant && fixedBearer ? getBearerLabel(fixedBearer, siteNature) : undefined
                     }
                     addonText="€ / an"
+                    hintInputText={
+                      suggestions?.values ? (
+                        <DefaultValuesInputHintText
+                          defaultValue={suggestions.values[purpose]?.amount}
+                          value={formValues[purpose]?.amount}
+                          resetField={() => {
+                            setValue(`${purpose}.amount`, suggestions.values[purpose]?.amount);
+                          }}
+                        />
+                      ) : undefined
+                    }
                   />
                   {askForBearer && (
                     <RadioButtons
