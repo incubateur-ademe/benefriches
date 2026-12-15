@@ -263,7 +263,11 @@ export class UrbanProjectCreationPage {
   }
 
   async expectOnboardingStep1(): Promise<void> {
-    await expect(this.page.getByText("Bénéfriches calcule 5 types d'impacts.")).toBeVisible();
+    await expect(
+      this.page.getByText(
+        "Pendant que Bénéfriches calcule vos impacts, découvrez comment ceux-ci vont éclairer le processus de décision dans votre projet d’aménagement.",
+      ),
+    ).toBeVisible();
   }
 
   async submitOrSkipStep(): Promise<void> {

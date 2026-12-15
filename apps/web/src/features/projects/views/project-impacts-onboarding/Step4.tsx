@@ -15,35 +15,17 @@ export default function Step4({
 }: Props) {
   return (
     <StepView
-      htmlTitle="Sauvegarde - Introduction - Impacts du projet"
-      title={
-        <>
-          Votre site et votre projet sont{" "}
-          <span className="bg-[#FBB8F6] dark:text-black">sauvegardés automatiquement</span>.
-        </>
-      }
+      htmlTitle="Analyse des coûts évités - Introduction - Impacts du projet"
+      title="Analyse des coûts évités"
+      imgSrc="/img/pictograms/project-impacts-onboarding/analyse-couts-evites.svg"
       onNextClick={onNextClick}
       nextButtonLabel="Consulter les impacts"
       onBackClick={onBackClick}
       canSkipOnboarding={canSkipOnboarding}
       skipOnboarding={skipOnboarding}
     >
-      <div className="flex flex-col md:flex-row gap-8">
-        <div className="flex-2">
-          <p className="text-xl font-bold">Ils se trouvent dans "Mes évaluations".</p>
-          <img
-            src="/img/pictograms/project-impacts-onboarding/step4-my-projects.svg"
-            aria-hidden="true"
-            alt=""
-          />
-        </div>
-        <div className="my-auto">
-          <p>
-            Avec vos identifiants Bénéfriches, connectez-vous depuis n'importe quel ordinateur et
-            retrouvez ici tous vos sites et vos projets créés.
-          </p>
-        </div>
-      </div>
+      Pour comprendre ce que coûte la friche tant qu’elle n’est pas reconvertie, ou ce que coûterait
+      le projet s’il se faisait en extension urbaine.
     </StepView>
   );
 }
