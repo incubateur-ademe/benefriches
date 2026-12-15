@@ -85,7 +85,7 @@ const FamilyScore = (props: {
       className={classNames(
         "group",
         "bg-none text-left",
-        "rounded-lg hover:bg-grey-light focus:bg-grey-light",
+        "rounded-lg hover:bg-grey-light focus:bg-grey-light dark:hover:bg-grey-dark dark:focus:bg-grey-dark",
         "px-1 py-2",
         "flex justify-between items-center",
       )}

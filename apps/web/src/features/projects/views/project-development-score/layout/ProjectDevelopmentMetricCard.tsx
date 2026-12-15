@@ -27,7 +27,7 @@ function MetricCard({
     <a
       {...linkProps}
       className={classNames(
-        "p-5 border border-border-grey hover:border-grey-dark rounded-2xl min-h-40 text-left bg-none",
+        "p-5 border border-border-grey hover:border-grey-dark dark:hover:border-border-grey dark:border-grey-dark rounded-2xl min-h-40 text-left bg-none",
         "hover:border-current focus:border-current",
         "transition ease-in-out duration-500",
         "flex flex-col group",

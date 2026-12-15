@@ -59,7 +59,7 @@ const ImpactChartCard = ({
         "dark:bg-black",
         "border",
         "border-solid",
-        "border-border-grey",
+        "border-border-grey dark:border-grey-dark",
         "cursor-pointer",
         "hover:border-current focus:border-current",
         "transition ease-in-out duration-500",
