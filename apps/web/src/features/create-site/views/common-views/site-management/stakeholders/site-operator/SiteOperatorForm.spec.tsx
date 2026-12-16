@@ -8,6 +8,7 @@ describe("SiteOperatorForm", () => {
     const onSubmit = vi.fn();
     render(
       <SiteOperatorForm
+        initialValues={undefined}
         onSubmit={onSubmit}
         onBack={vi.fn()}
         currentOwnerStructureName="Mairie de Blajan"
