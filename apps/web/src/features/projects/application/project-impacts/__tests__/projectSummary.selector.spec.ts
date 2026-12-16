@@ -101,7 +101,6 @@ describe("selectProjectSummaryDataView", () => {
       siteId: "68382abb-3a81-45e6-8af4-913767a28141",
       siteName: "Friche agricole de Blajan",
       siteAddress: { label: "Blajan", lat: 2.45, long: 45.26 },
-      projectContext: { isDemo: false, isUrban: false },
     });
   });
 
@@ -133,7 +132,6 @@ describe("selectProjectSummaryDataView", () => {
       siteId: "13958ec7-0468-4ecb-8217-0cc80a82b633",
       siteName: "Friche agricole de Blajan",
       siteAddress: { label: "Blajan", lat: 2.45, long: 45.26 },
-      projectContext: { isDemo: false, isUrban: true },
     });
   });
 
@@ -165,7 +163,6 @@ describe("selectProjectSummaryDataView", () => {
       siteId: "13958ec7-0468-4ecb-8217-0cc80a82b633",
       siteName: "Friche agricole de Blajan",
       siteAddress: { label: "Blajan", lat: 2.45, long: 45.26 },
-      projectContext: { isDemo: false, isUrban: true },
     });
   });
 });

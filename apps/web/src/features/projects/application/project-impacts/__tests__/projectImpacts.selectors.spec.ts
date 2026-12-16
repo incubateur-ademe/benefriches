@@ -34,6 +34,8 @@ describe("projectImpacts ViewData selectors", () => {
         dataLoadingState: "idle",
         evaluationPeriod: 20,
         displayImpactsAccuracyDisclaimer: false,
+        isDemo: photovoltaicProjectImpactMockMeta.isExpressProject,
+        siteId: photovoltaicProjectImpactMockMeta.relatedSiteId,
       });
     });
 

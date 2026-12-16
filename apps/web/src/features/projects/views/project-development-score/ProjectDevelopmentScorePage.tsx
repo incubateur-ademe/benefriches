@@ -6,6 +6,7 @@ import classNames from "@/shared/views/clsx";
 
 import type { DevelopmentScoreDataView } from "../../application/project-impacts/selectors/projectDevelopmentScore.selectors";
 import ProjectPageHeader from "../project-page/header";
+import TabExplanation from "../project-page/tab-explanation/TabExplanation";
 import ProjectDevelopmentEnvironmentScore from "./ProjectDevelopmentEnvironmentScore";
 import ProjectDevelopmentFullTimeJobsScore from "./ProjectDevelopmentFullTimeJobsScore";
 import ProjectDevelopmentLocalAuthorityFinancesScore from "./ProjectDevelopmentLocalAuthorityFinancesScore";
@@ -274,6 +275,23 @@ export default function ProjectDevelopmentScore({
           />
         </div>
       </div> */}
+      <div className="grid md:grid-cols-3 gap-6">
+        <div aria-hidden={true} />
+
+        <TabExplanation
+          className="md:col-span-2"
+          title="Mais au fait, le score d’impact, à quoi ça sert&nbsp;?"
+          imgSrc="/img/pictograms/project-impacts-onboarding/score-impact.svg"
+        >
+          <p>
+            Le score d'impact est une représentation simplifie des résultats du calcul des impacts
+            de la réalisation du projet au travers d’une note globale, échelonnée de A à E,
+            accompagnée d'une note pour chaque grande catégorie d’impacts : finances de la
+            collectivité locale, emploi, qualité de vie des riverains et environnement.
+          </p>
+          <a {...getLink("global")}>Comment le score est-il calculé ?</a>
+        </TabExplanation>
+      </div>
     </div>
   );
 }

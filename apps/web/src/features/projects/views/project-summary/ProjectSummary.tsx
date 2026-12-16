@@ -2,8 +2,6 @@ import { getDevelopmentScoreCardContent } from "shared";
 
 import { useAppDispatch, useAppSelector } from "@/app/hooks/store.hooks";
 import { routes } from "@/app/router";
-import { impactsExportModalOpened } from "@/features/analytics/core/analyticsEvents";
-import { eventTracked } from "@/features/analytics/core/eventTracked.action";
 import classNames from "@/shared/views/clsx";
 
 import { evaluationPeriodUpdated } from "../../application/project-impacts/actions";
@@ -11,8 +9,6 @@ import { selectImpactsPageViewData } from "../../application/project-impacts/sel
 import type { ProjectSummaryDataView } from "../../application/project-impacts/selectors/projectSummary.selector";
 import ProjectBreakEvenLevelSummary from "../project-break-even-level/ProjectBreakEvenLevelSummary";
 import { LETTER_GRADE_COLORS } from "../project-development-score/layout/colors";
-import ExportImpactsModal from "../project-page/export-impacts-modal/ExportModal";
-import ProjectImpactFooter from "../project-page/footer/ProjectImpactFooter";
 import ProjectPageHeader from "../project-page/header/";
 import BreakEvenLevelImpactsActionBar from "../shared/actions/ProjectActionBarWithEvaluationPeriod";
 import ProjectSummaryComparisonCard from "./ProjectSummaryComparisonCard";
@@ -26,7 +22,6 @@ export default function ProjectSummaryTab({
   breakEvenYear,
   developmentScore,
   avoidedCostsAnalysisData,
-  projectContext,
   siteAddress,
   siteName,
   siteId,
@@ -115,14 +110,6 @@ export default function ProjectSummaryTab({
           avoidedCostsAnalysisData={avoidedCostsAnalysisData}
         />
       </div>
-
-      <ProjectImpactFooter
-        siteId={siteId}
-        projectId={projectId}
-        isUpdateEnabled={projectContext.isUrban && !projectContext.isDemo}
-        onExportModalOpened={() => void dispatch(eventTracked(impactsExportModalOpened()))}
-      />
-      <ExportImpactsModal projectId={projectId} siteId={siteId} />
     </div>
   );
 }

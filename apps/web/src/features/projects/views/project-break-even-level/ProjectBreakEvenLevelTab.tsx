@@ -2,8 +2,8 @@ import { useContext } from "react";
 
 import type { BreakEvenLevelTabDataView } from "../../application/project-impacts/selectors/projectBreakEvenLevel.selectors";
 import { ImpactModalDescriptionContext } from "../impact-description-modals/ImpactModalDescriptionContext";
-import AboutImpactsModalButton from "../project-page/about-impacts-modal/AboutImpactsModalButton";
 import ProjectPageHeader from "../project-page/header/";
+import TabExplanation from "../project-page/tab-explanation/TabExplanation";
 import BreakEvenLevelImpactsActionBar from "../shared/actions/ProjectActionBarWithEvaluationPeriod";
 import ProjectBreakEvenLevelSection from "./ProjectBreakEvenLevelSection";
 import ProjectBreakEvenLevelSummary from "./ProjectBreakEvenLevelSummary";
@@ -101,6 +101,26 @@ export default function ProjectBreakEvenLevelTab({
           />
         }
       />
+      <div className="grid md:grid-cols-8 gap-8">
+        <div className="md:col-span-2" aria-hidden={true} />
+
+        <TabExplanation
+          className="md:col-start-3 md:col-span-6 "
+          title="Mais au fait, l’analyse coûts-bénéfices, à quoi ça sert&nbsp;?"
+          imgSrc="/img/pictograms/project-impacts-onboarding/analyse-cout-benefice.svg"
+        >
+          <p>
+            L’analyse coûts-bénéfices est une méthode de calcul d’impact différentiel entre 2
+            scénarios : la réalisation du projet et une situation de référence. Aussi, les résultats
+            présentés dans cet onglet sont un différentiel, calculé sur la durée sélectionnée, fixée
+            par défaut à 50 ans.
+          </p>
+          <p>
+            La situation de référence considérée est le maintien de la friche en l’état. Les
+            montants affichés dans cette page affichent la valeur réelle des impacts.
+          </p>
+        </TabExplanation>
+      </div>
 
       <ProjectBreakEvenLevelSection
         title="pour la collectivité locale"
@@ -136,21 +156,6 @@ export default function ProjectBreakEvenLevelTab({
           />
         }
       />
-
-      <div className="py-8">
-        💡 Comment sont calculés les indicateurs ? Qu’est-ce qu’un impact monétarisé ? Bénéfriches
-        répond à toutes vos questions dans sa
-        <AboutImpactsModalButton
-          buttonProps={{
-            className: "ml-2",
-            children: "FAQ",
-            iconId: "fr-icon-questionnaire-line",
-            size: "small",
-            priority: "tertiary",
-          }}
-        />
-        .
-      </div>
     </div>
   );
 }

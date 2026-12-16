@@ -133,6 +133,8 @@ export type ImpactsPageViewData = {
   dataLoadingState: ProjectImpactsState["dataLoadingState"]["impacts"];
   evaluationPeriod: number | undefined;
   displayImpactsAccuracyDisclaimer: boolean;
+  isDemo: boolean;
+  siteId: string;
 };
 
 export const selectImpactsPageViewData = createSelector(
@@ -145,5 +147,7 @@ export const selectImpactsPageViewData = createSelector(
     dataLoadingState: projectImpactsState.dataLoadingState.impacts,
     evaluationPeriod: projectImpactsState.evaluationPeriod,
     displayImpactsAccuracyDisclaimer: displayImpactsAccuracyDisclaimer,
+    isDemo: projectImpactsState.contextData?.isExpressProject ?? false,
+    siteId: projectImpactsState.contextData?.relatedSiteId ?? "",
   }),
 );

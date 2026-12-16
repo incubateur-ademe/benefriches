@@ -21,10 +21,6 @@ export type ProjectSummaryDataView = {
   };
   siteId: string;
   siteName: string;
-  projectContext: {
-    isUrban: boolean;
-    isDemo: boolean;
-  };
 };
 
 const selectSelf = (state: RootState) => state.projectImpacts;
@@ -44,10 +40,6 @@ export const selectProjectSummaryDataView = createSelector(
       siteId: state.contextData.relatedSiteId,
       siteName: state.contextData.relatedSiteName,
       siteAddress: state.contextData.siteAddress,
-      projectContext: {
-        isDemo: state.contextData?.isExpressProject ?? false,
-        isUrban: state.contextData?.projectDevelopmentPlan.type === "URBAN_PROJECT",
-      },
     };
   },
 );
