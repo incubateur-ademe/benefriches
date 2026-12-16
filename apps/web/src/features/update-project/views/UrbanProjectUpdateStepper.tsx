@@ -1,5 +1,3 @@
-import { useContext, useEffect } from "react";
-
 import { useAppSelector } from "@/app/hooks/store.hooks";
 import {
   STEP_GROUP_LABELS,
@@ -8,9 +6,8 @@ import {
 import type { UrbanProjectCreationStep } from "@/features/create-project/core/urban-project/urbanProjectSteps";
 import { useProjectForm } from "@/features/create-project/views/project-form/useProjectForm";
 import { useBuildStepperNavigationItems } from "@/shared/core/wizard-form/helpers/useBuildStepperNavigationItems";
-import classNames from "@/shared/views/clsx";
-import { SidebarCurrentStepContext } from "@/shared/views/layout/SidebarLayout/SidebarCurrentStepContext";
 import FormStepperWrapper from "@/shared/views/layout/WizardFormLayout/FormStepperWrapper";
+import SidebarSummaryButton from "@/shared/views/layout/WizardFormLayout/SidebarSummaryButton";
 
 import UpdateFormStepperStep from "./UpdateFormStepperStep";
 
@@ -19,43 +16,6 @@ type Props = {
 };
 
 const SUMMARY_LABEL = "Récapitulatif du projet";
-
-type SummaryButtonProps = {
-  isSelected: boolean;
-  isCurrent: boolean;
-  onClick: () => void;
-};
-
-const SummaryButton = ({ onClick, isSelected, isCurrent }: SummaryButtonProps) => {
-  const { setCurrentStepLabel } = useContext(SidebarCurrentStepContext);
-  useEffect(() => {
-    if (isCurrent) {
-      setCurrentStepLabel(SUMMARY_LABEL);
-    }
-  }, [isCurrent, setCurrentStepLabel]);
-
-  return (
-    <button
-      onClick={onClick}
-      className={classNames(
-        "flex",
-        "items-center",
-        "p-2",
-        "before:mx-4",
-        "marker:content-none",
-        "ri-file-list-line ",
-        "text-blue-ultradark dark:text-blue-ultralight",
-        isSelected
-          ? ["bg-blue-ultralight dark:bg-blue-ultradark"]
-          : "text-dsfr-greyDisabled font-medium",
-        "hover:bg-blue-ultralight hover:dark:bg-blue-ultradark",
-        "text-left font-bold w-full py-3",
-      )}
-    >
-      {SUMMARY_LABEL}
-    </button>
-  );
-};
 
 function UrbanProjectUpdateStepper({ step: currentStep }: Props) {
   const { selectStepsGroupedBySections, onNavigateToStep, onNavigateToStepperGroup } =
@@ -75,7 +35,8 @@ function UrbanProjectUpdateStepper({ step: currentStep }: Props) {
   return (
     <>
       {summary && (
-        <SummaryButton
+        <SidebarSummaryButton
+          label={SUMMARY_LABEL}
           onClick={() => {
             onNavigateToStepperGroup("SUMMARY");
           }}

@@ -97,6 +97,7 @@ type Props = {
 const NEXT_LABEL_BY_SAVE_STATE: Partial<Record<NonNullable<Props["saveState"]>, string>> = {
   loading: "Sauvegarde en cours…",
   success: "Modifications sauvegardées",
+  dirty: "Sauvegarder les modifications",
 };
 
 function SiteDataSummary({ siteData, onNext, onBack, saveState, sectionProps }: Props) {
@@ -115,7 +116,7 @@ function SiteDataSummary({ siteData, onNext, onBack, saveState, sectionProps }: 
         <BackNextButtonsGroup
           onBack={onBack}
           onNext={onNext}
-          disabled={saveState === "loading"}
+          disabled={saveState === "loading" || saveState === "success"}
           nextLabel={saveState ? NEXT_LABEL_BY_SAVE_STATE[saveState] : undefined}
         />
       </div>

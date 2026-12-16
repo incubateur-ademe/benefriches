@@ -280,10 +280,8 @@ export const computeUrbanZoneStepperGroups = ({
   const isStepCompleted = (stepId: UrbanZoneSiteCreationStep) =>
     isUrbanZoneStepCompleted(stepId, steps);
 
-  return URBAN_ZONE_STEP_GROUP_IDS.filter(
-    (groupId) =>
-      groupId !== "SUMMARY" &&
-      stepsSequence.some((stepId) => URBAN_ZONE_STEP_TO_GROUP[stepId].groupId === groupId),
+  return URBAN_ZONE_STEP_GROUP_IDS.filter((groupId) =>
+    stepsSequence.some((stepId) => URBAN_ZONE_STEP_TO_GROUP[stepId].groupId === groupId),
   ).map((groupId) => {
     const stepsInGroup = stepsSequence.filter(
       (stepId) => URBAN_ZONE_STEP_TO_GROUP[stepId].groupId === groupId,

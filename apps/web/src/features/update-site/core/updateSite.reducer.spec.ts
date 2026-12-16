@@ -615,7 +615,7 @@ describe("updateSite reducer", () => {
         {
           engine: "custom",
           key: "custom:INTRODUCTION",
-          title: "Introduction",
+          title: "Type de site",
           targetStepId: "URBAN_ZONE_TYPE",
           activity: "inactive",
           validation: "completed",
@@ -761,6 +761,15 @@ describe("updateSite reducer", () => {
           validation: "completed",
           subGroups: [],
         },
+        {
+          activity: "current",
+          engine: "urbanZone",
+          key: "urbanZone:SUMMARY",
+          subGroups: [],
+          targetStepId: "URBAN_ZONE_FINAL_SUMMARY",
+          title: "Récapitulatif",
+          validation: "empty",
+        },
       ]);
       expect(new Set(groups.map((group) => group.key)).size).toBe(groups.length);
       const lastCustomIndex = groups.findLastIndex((group) => group.engine === "custom");
@@ -870,7 +879,7 @@ describe("updateSite reducer", () => {
       {
         engine: "custom",
         key: "custom:INTRODUCTION",
-        title: "Introduction",
+        title: "Type de site",
         targetStepId: "FRICHE_ACTIVITY",
         activity: "inactive",
         validation: "completed",
@@ -979,6 +988,15 @@ describe("updateSite reducer", () => {
         activity: "inactive",
         validation: "completed",
         subGroups: [],
+      },
+      {
+        activity: "current",
+        engine: "custom",
+        key: "custom:SUMMARY",
+        subGroups: [],
+        targetStepId: "FINAL_SUMMARY",
+        title: "Récapitulatif",
+        validation: "empty",
       },
     ]);
   });

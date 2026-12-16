@@ -125,14 +125,14 @@ describe("computeCustomStepperGroups", () => {
     expect(contaminationGroup.targetStepId).toBe("SOILS_CONTAMINATION");
   });
 
-  it("excludes the SUMMARY group, since it has no navigable step of its own", () => {
+  it("allow to navigate to SUMMARY group", () => {
     const groups = computeCustomStepperGroups({
       currentStep: "FINAL_SUMMARY",
       steps: COMPLETED_STEPS,
       stepsSequence: FRICHE_SEQUENCE,
     });
 
-    expect(groups.some((g) => g.groupId === "SUMMARY")).toBe(false);
+    expect(groups.some((g) => g.groupId === "SUMMARY")).toBe(true);
   });
 
   it("includes CONTAMINATION_AND_ACCIDENTS for a friche site, since the sequence walks it", () => {

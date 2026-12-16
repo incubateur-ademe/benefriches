@@ -47,7 +47,7 @@ export const customStepSubGroupIdSchema = z.enum([
 export type CustomStepSubGroupId = z.infer<typeof customStepSubGroupIdSchema>;
 
 export const CUSTOM_STEP_GROUP_LABELS: Record<CustomStepGroupId | CustomStepSubGroupId, string> = {
-  INTRODUCTION: "Introduction",
+  INTRODUCTION: "Type de site",
   ADDRESS: "Adresse",
   SPACES: "Espaces",
   CONTAMINATION_AND_ACCIDENTS: "Pollution et accidents",
@@ -231,10 +231,8 @@ export const computeCustomStepperGroups = ({
     CUSTOM_STEP_TO_GROUP[currentStep];
   const isStepCompleted = (stepId: SiteCreationCustomStep) => isCustomStepCompleted(stepId, steps);
 
-  return CUSTOM_STEP_GROUP_IDS.filter(
-    (groupId) =>
-      groupId !== "SUMMARY" &&
-      stepsSequence.some((stepId) => CUSTOM_STEP_TO_GROUP[stepId].groupId === groupId),
+  return CUSTOM_STEP_GROUP_IDS.filter((groupId) =>
+    stepsSequence.some((stepId) => CUSTOM_STEP_TO_GROUP[stepId].groupId === groupId),
   ).map((groupId) => {
     const stepsInGroup = stepsSequence.filter(
       (stepId) => CUSTOM_STEP_TO_GROUP[stepId].groupId === groupId,

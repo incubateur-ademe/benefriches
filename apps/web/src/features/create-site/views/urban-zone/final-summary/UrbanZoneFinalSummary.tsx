@@ -26,6 +26,7 @@ type SaveState = "idle" | "dirty" | "loading" | "success" | "error";
 const NEXT_LABEL_BY_SAVE_STATE: Partial<Record<SaveState, string>> = {
   loading: "Sauvegarde en cours…",
   success: "Modifications sauvegardées",
+  dirty: "Sauvegarder les modifications",
 };
 
 export type UrbanZoneFinalSummarySectionId =
@@ -160,7 +161,7 @@ function UrbanZoneFinalSummary({
         <BackNextButtonsGroup
           onBack={onBack}
           onNext={onNext}
-          disabled={saveState === "loading"}
+          disabled={saveState === "loading" || saveState === "success"}
           nextLabel={saveState ? NEXT_LABEL_BY_SAVE_STATE[saveState] : undefined}
         />
       </div>
