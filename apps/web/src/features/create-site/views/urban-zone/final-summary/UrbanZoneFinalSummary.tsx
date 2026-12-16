@@ -26,7 +26,7 @@ type SaveState = "idle" | "dirty" | "loading" | "success" | "error";
 const NEXT_LABEL_BY_SAVE_STATE: Partial<Record<SaveState, string>> = {
   loading: "Sauvegarde en cours…",
   success: "Modifications sauvegardées",
-  dirty: "Sauvegarder les modifications",
+  dirty: "Valider",
 };
 
 export type UrbanZoneFinalSummarySectionId =

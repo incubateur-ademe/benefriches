@@ -326,7 +326,7 @@ export class UrbanZoneSiteCreationPage {
   }
 
   async createSite(): Promise<void> {
-    await this.page.getByRole("button", { name: "Suivant" }).click();
+    await this.page.getByRole("button", { name: "Valider" }).click();
   }
 
   async expectCreationSuccess(siteName: string): Promise<void> {

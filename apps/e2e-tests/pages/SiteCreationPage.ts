@@ -423,7 +423,7 @@ export class SiteCreationPage {
   }
 
   async createSite(): Promise<void> {
-    await this.goToNextStep();
+    await this.page.getByRole("button", { name: "Valider" }).click();
   }
 
   async expectStepperCurrentStep(label: string): Promise<void> {

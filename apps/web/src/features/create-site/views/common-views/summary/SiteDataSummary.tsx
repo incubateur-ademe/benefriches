@@ -97,7 +97,7 @@ type Props = {
 const NEXT_LABEL_BY_SAVE_STATE: Partial<Record<NonNullable<Props["saveState"]>, string>> = {
   loading: "Sauvegarde en cours…",
   success: "Modifications sauvegardées",
-  dirty: "Sauvegarder les modifications",
+  dirty: "Valider",
 };
 
 function SiteDataSummary({ siteData, onNext, onBack, saveState, sectionProps }: Props) {
