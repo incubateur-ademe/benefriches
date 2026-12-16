@@ -54,12 +54,14 @@ function UpdateSiteMenuItem({ siteId, isEditable, notEditableReason, from }: Pro
         event.preventDefault();
       }}
     >
-      Modifier le site
-      {notEditableReason && (
-        <span id={reasonId} className="block text-xs font-normal text-text-mention-grey">
-          {SITE_NOT_EDITABLE_REASON_LABEL[notEditableReason]}
-        </span>
-      )}
+      <span className="flex flex-col text-left">
+        Modifier le site
+        {notEditableReason && (
+          <span id={reasonId} className="block text-xs font-normal text-text-mention-grey">
+            {SITE_NOT_EDITABLE_REASON_LABEL[notEditableReason]}
+          </span>
+        )}
+      </span>
     </MenuItemButton>
   );
 }
