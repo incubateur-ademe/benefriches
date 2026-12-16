@@ -36,6 +36,43 @@ const getTenant = (
   }
 };
 
+const mapInitialValues = (tenant: Tenant | undefined): FormValues | undefined => {
+  if (!tenant)
+    return {
+      operator: "site_owner",
+      localAuthority: undefined,
+      companyName: undefined,
+      operatorName: undefined,
+    };
+
+  switch (tenant.structureType) {
+    case "region":
+    case "municipality":
+    case "department":
+    case "epci":
+      return {
+        operator: "local_or_regional_authority",
+        localAuthority: tenant.structureType,
+        operatorName: tenant.name,
+        companyName: "",
+      };
+    case "company":
+      return {
+        operator: "company",
+        localAuthority: undefined,
+        companyName: tenant.name,
+        operatorName: undefined,
+      };
+    case "private_individual":
+      return {
+        operator: "private_individual",
+        localAuthority: undefined,
+        operatorName: tenant.name,
+        companyName: undefined,
+      };
+  }
+};
+
 function SiteOperatorFormContainer() {
   const {
     onBack,
@@ -43,7 +80,9 @@ function SiteOperatorFormContainer() {
     onFetchSiteMunicipalityData,
     selectSiteOperatorFormViewData,
   } = useCustomSiteForm();
-  const { siteOwner, localAuthoritiesList } = useAppSelector(selectSiteOperatorFormViewData);
+  const { siteOwner, localAuthoritiesList, operator } = useAppSelector(
+    selectSiteOperatorFormViewData,
+  );
 
   useEffect(() => {
     void onFetchSiteMunicipalityData();
@@ -58,6 +97,7 @@ function SiteOperatorFormContainer() {
 
   return (
     <SiteOperatorForm
+      initialValues={mapInitialValues(operator)}
       onSubmit={onSubmit}
       onBack={onBack}
       localAuthoritiesList={localAuthoritiesList}

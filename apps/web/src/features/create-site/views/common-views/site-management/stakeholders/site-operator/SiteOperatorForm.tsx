@@ -12,6 +12,7 @@ import WizardFormLayout from "@/shared/views/layout/WizardFormLayout/WizardFormL
 import { stakeholderNameMaxLengthRule } from "../stakeholderNameMaxLengthRule";
 
 type Props = {
+  initialValues: FormValues | undefined;
   onSubmit: (data: FormValues) => void;
   onBack: () => void;
   currentOwnerStructureName: string;
@@ -51,10 +52,12 @@ function SiteOperatorForm({
   onBack,
   localAuthoritiesList,
   currentOwnerStructureName,
+  initialValues,
 }: Props) {
   const { register, handleSubmit, formState, watch } = useForm<FormValues>({
     mode: "onChange",
     shouldUnregister: true,
+    defaultValues: initialValues,
   });
 
   const { operator: selectedOperator } = watch();

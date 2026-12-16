@@ -50,6 +50,7 @@ type SiteTenantFormViewData = {
 type SiteOperatorFormViewData = {
   siteOwner: Owner | undefined;
   localAuthoritiesList: AvailableLocalAuthority[];
+  operator: Tenant | undefined;
 };
 
 type IsSiteOperatedFormViewData = {
@@ -118,6 +119,10 @@ export const createSiteManagementSelectors = (
     (siteData): boolean | undefined => siteData.isSiteOperated,
   );
 
+  const selectSiteOperator = createSelector(
+    selectSiteData,
+    (siteData): Tenant | undefined => siteData.tenant,
+  );
   const selectSiteOwnerFormViewData = createSelector(
     [
       selectCurrentUserStructure,
@@ -142,10 +147,11 @@ export const createSiteManagementSelectors = (
   );
 
   const selectSiteOperatorFormViewData = createSelector(
-    [selectSiteOwner, selectAvailableLocalAuthoritiesWithoutCurrentOwner],
-    (siteOwner, localAuthoritiesList): SiteOperatorFormViewData => ({
+    [selectSiteOwner, selectAvailableLocalAuthoritiesWithoutCurrentOwner, selectSiteOperator],
+    (siteOwner, localAuthoritiesList, operator): SiteOperatorFormViewData => ({
       siteOwner,
       localAuthoritiesList,
+      operator,
     }),
   );
 
