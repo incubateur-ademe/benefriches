@@ -28,6 +28,18 @@ export type DevelopmentScoreCardInput = Pick<
 > &
   Partial<Record<keyof ProjectDevelopmentScore["details"], LetterGrade>>;
 
+export const toDevelopmentScoreCardInput = ({
+  score,
+  details,
+}: ProjectDevelopmentScore): DevelopmentScoreCardInput => ({
+  letterGrade: score.letterGrade,
+  letterGradeWithModifiers: score.letterGradeWithModifiers,
+  environmentScore: details.environmentScore.score.letterGrade,
+  localAuthorityEconomicScore: details.localAuthorityEconomicScore.score.letterGrade,
+  localPeopleQualityOfLifeScore: details.localPeopleQualityOfLifeScore.score.letterGrade,
+  fullTimeJobsScore: details.fullTimeJobsScore.score.letterGrade,
+});
+
 export const getDevelopmentScoreCardContent = (
   developmentScore: DevelopmentScoreCardInput,
 ): Required<SummaryCardContent> => {
@@ -78,6 +90,11 @@ export const getBreakEvenCardContent = (
       };
   }
 };
+
+// Whether the avoided-costs card reads as a gain: the local authority's main impact when there is
+// one, otherwise the socio-economic impacts total.
+export const isAvoidedCostsAnalysisPositive = (props: AvoidedCostsAnalysisData): boolean =>
+  (props.localAuthorityMainIndirectEconomicImpact?.total ?? props.indirectEconomicImpactsTotal) > 0;
 
 // The headline is the indicator's value; the body continues the title, hence its lower-case start
 // (not the email mockup's capitalised sentence, "Grâce à la suppression de la friche…").

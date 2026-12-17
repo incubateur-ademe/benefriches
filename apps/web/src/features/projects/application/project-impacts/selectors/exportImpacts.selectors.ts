@@ -15,7 +15,7 @@ import {
   selectSocialProjectImpacts,
 } from "./projectImpacts.selectors";
 
-type LoadingState = "idle" | "loading" | "success" | "error";
+export type LoadingState = "idle" | "loading" | "success" | "error";
 
 type ExportImpactsView = {
   loadingState: LoadingState;
@@ -30,26 +30,32 @@ type ExportImpactsView = {
   };
 };
 
-const deriveLoadingState = (
-  projectFeaturesLoadingState: LoadingState,
-  siteFeaturesLoadingState: LoadingState,
-): LoadingState => {
-  if (projectFeaturesLoadingState === "idle" || siteFeaturesLoadingState === "idle") {
-    return "idle";
-  }
-  if (projectFeaturesLoadingState === "loading" || siteFeaturesLoadingState === "loading") {
-    return "loading";
-  }
-  if (projectFeaturesLoadingState === "success" && siteFeaturesLoadingState === "success") {
-    return "success";
-  }
+// Idle if any is idle, then loading if any is loading, success when all succeeded, error otherwise.
+export const combineLoadingStates = (...states: LoadingState[]): LoadingState => {
+  if (states.includes("idle")) return "idle";
+  if (states.includes("loading")) return "loading";
+  if (states.every((state) => state === "success")) return "success";
   return "error";
 };
 
+// The project and site features both export documents are built from, once both are loaded.
+export const selectExportFeatures = createSelector(
+  [(state: RootState) => state.projectFeatures, (state: RootState) => state.siteFeatures],
+  (projectFeaturesState, siteFeaturesState) => ({
+    loadingState: combineLoadingStates(
+      projectFeaturesState.dataLoadingState,
+      siteFeaturesState.dataLoadingState,
+    ),
+    projectFeatures:
+      projectFeaturesState.dataLoadingState === "success" ? projectFeaturesState.data : undefined,
+    siteFeatures:
+      siteFeaturesState.dataLoadingState === "success" ? siteFeaturesState.siteData : undefined,
+  }),
+);
+
 export const selectExportImpactsView = createSelector(
   [
-    (state: RootState) => state.projectFeatures,
-    (state: RootState) => state.siteFeatures,
+    selectExportFeatures,
     (state: RootState) => state.projectImpacts.evaluationPeriod,
     selectEconomicBalanceProjectImpacts,
     selectSocioEconomicProjectImpactsListView,
@@ -57,33 +63,22 @@ export const selectExportImpactsView = createSelector(
     selectSocialProjectImpacts,
   ],
   (
-    projectFeaturesState,
-    siteFeaturesState,
+    { loadingState, projectFeatures, siteFeatures },
     evaluationPeriod,
     economicBalance,
     socioEconomicImpacts,
     environmentImpacts,
     socialImpacts,
-  ): ExportImpactsView => {
-    const projectFeatures =
-      projectFeaturesState.dataLoadingState === "success" ? projectFeaturesState.data : undefined;
-    const siteFeatures =
-      siteFeaturesState.dataLoadingState === "success" ? siteFeaturesState.siteData : undefined;
-
-    return {
-      loadingState: deriveLoadingState(
-        projectFeaturesState.dataLoadingState,
-        siteFeaturesState.dataLoadingState,
-      ),
-      projectFeatures,
-      siteFeatures,
-      evaluationPeriodInYears: evaluationPeriod,
-      impacts: {
-        economicBalance,
-        socioEconomic: socioEconomicImpacts,
-        environment: environmentImpacts,
-        social: socialImpacts,
-      },
-    };
-  },
+  ): ExportImpactsView => ({
+    loadingState,
+    projectFeatures,
+    siteFeatures,
+    evaluationPeriodInYears: evaluationPeriod,
+    impacts: {
+      economicBalance,
+      socioEconomic: socioEconomicImpacts,
+      environment: environmentImpacts,
+      social: socialImpacts,
+    },
+  }),
 );

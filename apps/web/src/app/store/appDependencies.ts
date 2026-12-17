@@ -16,6 +16,7 @@ import { HttpCurrentUserService } from "@/features/onboarding/infrastructure/cur
 import { HttpProjectFeaturesService } from "@/features/projects/infrastructure/project-features-service/HttpProjectFeaturesService";
 import { HttpQuickUrbanProjectImpactsService } from "@/features/projects/infrastructure/quick-urban-project-impacts-service/HttpQuickUrbanProjectImpactsService";
 import { HttpReconversionProjectImpactsApi } from "@/features/projects/infrastructure/reconversion-project-impacts-service/HttpReconversionProjectImpactsService";
+import { OpenStreetMapSiteMapImageService } from "@/features/projects/infrastructure/site-map-image-service/OpenStreetMapSiteMapImageService";
 import { HttpUrbanSprawlImpactsComparisonService } from "@/features/projects/infrastructure/urban-sprawl-impacts-comparison-service/HttpUrbanSprawlImpactsComparisonService";
 import { HttpReconversionCompatibilityEvaluation } from "@/features/reconversion-compatibility/infra/reconversion-compatibility-evaluation/HttpReconversionCompatibilityEvaluation";
 import { HttpSiteService } from "@/features/sites/infra/site-service/HttpSiteService";
@@ -56,6 +57,7 @@ export const appDependencies: AppDependencies = {
     ? new CrispSupportChatService(BENEFRICHES_ENV.crispWebsiteId)
     : new NoopSupportChatService(),
   lifecycleEmailsService: new HttpLifecycleEmailsService(),
+  siteMapImageService: new OpenStreetMapSiteMapImageService(),
   analyticsService: (() => {
     const service = BENEFRICHES_ENV.matomoTrackingEnabled
       ? new MatomoAnalytics(BENEFRICHES_ENV.matomoSiteId, BENEFRICHES_ENV.matomoUrl)

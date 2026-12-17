@@ -6,6 +6,13 @@ export const impactsExportFormatSchema = z.enum(["pdf"]);
 
 export type ImpactsExportFormat = z.infer<typeof impactsExportFormatSchema>;
 
+// Documents a user can download as a PDF: the two-page synthesis, or the detailed report made of
+// the sections they pick.
+export const impactsExportDocumentSchema = z.enum(["synthesis", "detailed_report"]);
+
+export type ImpactsExportDocument = z.infer<typeof impactsExportDocumentSchema>;
+
+// Sections of the detailed report.
 export const pdfExportSectionIdSchema = z.enum([
   "siteFeatures",
   "projectFeatures",

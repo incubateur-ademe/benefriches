@@ -1,7 +1,9 @@
 import Button from "@codegouvfr/react-dsfr/Button";
 import { useState } from "react";
+import type { ImpactsExportDocument } from "shared";
 
 import PdfExportDownload from ".";
+import PdfDocumentSelector from "./PdfDocumentSelector";
 import PdfExportForm from "./PdfExportForm";
 import {
   getDefaultSectionSelection,
@@ -9,6 +11,7 @@ import {
   type PdfExportSectionId,
   type PdfExportSectionSelection,
 } from "./pdfExportSections";
+import SynthesisPdfExportDownload from "./synthesis";
 
 type Props = {
   projectId: string;
@@ -17,7 +20,7 @@ type Props = {
 };
 
 type ActionButtonProps = {
-  selectedSections: PdfExportSectionSelection;
+  canGenerate: boolean;
   shouldRenderPdf: boolean;
   isDownloadAvailable: boolean;
   onGenerateClick: () => void;
@@ -25,14 +28,12 @@ type ActionButtonProps = {
 };
 
 function ActionButton({
-  selectedSections,
+  canGenerate,
   shouldRenderPdf,
   isDownloadAvailable,
   onGenerateClick,
   downloadElement,
 }: ActionButtonProps) {
-  const canGenerate = hasAtLeastOneSectionSelected(selectedSections);
-
   if (shouldRenderPdf) {
     return (
       <Button type="submit" disabled={!isDownloadAvailable || !canGenerate}>
@@ -50,16 +51,26 @@ function ActionButton({
 
 export default function PdfExportStep({ projectId, siteId, onBack }: Props) {
   const [isDownloadAvailable, setIsDownloadAvailable] = useState(false);
+  const [selectedDocument, setSelectedDocument] = useState<ImpactsExportDocument>("synthesis");
   const [selectedSections, setSelectedSections] = useState<PdfExportSectionSelection>(
     getDefaultSectionSelection,
   );
   const [shouldRenderPdf, setShouldRenderPdf] = useState(false);
 
+  // A generated PDF no longer matches the form once the document or its sections change
+  const resetGeneratedPdf = () => {
+    setShouldRenderPdf(false);
+    setIsDownloadAvailable(false);
+  };
+
+  const handleDocumentChange = (document: ImpactsExportDocument) => {
+    setSelectedDocument(document);
+    resetGeneratedPdf();
+  };
+
   const handleSectionChange = (sectionKey: PdfExportSectionId, checked: boolean) => {
     setSelectedSections((prev) => ({ ...prev, [sectionKey]: checked }));
-
-    // Reset generated PDF when sections change
-    if (shouldRenderPdf) setShouldRenderPdf(false);
+    resetGeneratedPdf();
   };
 
   const handleGenerate = () => {
@@ -70,26 +81,41 @@ export default function PdfExportStep({ projectId, siteId, onBack }: Props) {
     setIsDownloadAvailable(true);
   };
 
+  // Sections only apply to the detailed report
+  const canGenerate =
+    selectedDocument === "synthesis" || hasAtLeastOneSectionSelected(selectedSections);
+
   return (
     <div>
-      <PdfExportForm selectedSections={selectedSections} onSectionChange={handleSectionChange} />
+      <PdfDocumentSelector value={selectedDocument} onChange={handleDocumentChange} />
+      {selectedDocument === "detailed_report" && (
+        <PdfExportForm selectedSections={selectedSections} onSectionChange={handleSectionChange} />
+      )}
       {/* we use a negative margin here to compensate Modal padding-bottom */}
       <div className="fr-btns-group fr-btns-group--right fr-btns-group--inline-lg mt-6 -mb-12">
         <Button priority="secondary" onClick={onBack}>
           Retour
         </Button>
         <ActionButton
-          selectedSections={selectedSections}
+          canGenerate={canGenerate}
           shouldRenderPdf={shouldRenderPdf}
           isDownloadAvailable={isDownloadAvailable}
           onGenerateClick={handleGenerate}
           downloadElement={
-            <PdfExportDownload
-              projectId={projectId}
-              siteId={siteId}
-              selectedSections={selectedSections}
-              onDownloadAvailable={handleDownloadAvailable}
-            />
+            selectedDocument === "synthesis" ? (
+              <SynthesisPdfExportDownload
+                projectId={projectId}
+                siteId={siteId}
+                onDownloadAvailable={handleDownloadAvailable}
+              />
+            ) : (
+              <PdfExportDownload
+                projectId={projectId}
+                siteId={siteId}
+                selectedSections={selectedSections}
+                onDownloadAvailable={handleDownloadAvailable}
+              />
+            )
           }
         />
       </div>

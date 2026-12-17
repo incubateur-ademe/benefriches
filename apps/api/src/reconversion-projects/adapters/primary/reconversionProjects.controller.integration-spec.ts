@@ -2096,7 +2096,7 @@ describe("ReconversionProjects controller", () => {
     it("gets a 401 when not authenticated", async () => {
       const response = await supertest(app.getHttpServer())
         .post(`/api/reconversion-projects/${uuid()}/report-impacts-exported`)
-        .send({ format: "pdf", sections });
+        .send({ format: "pdf", document: "detailed_report", sections });
 
       assert.strictEqual(response.status, 401);
     });
@@ -2108,7 +2108,7 @@ describe("ReconversionProjects controller", () => {
       const response = await supertest(app.getHttpServer())
         .post(`/api/reconversion-projects/${uuid()}/report-impacts-exported`)
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
-        .send({ format: "pdf", sections });
+        .send({ format: "pdf", document: "detailed_report", sections });
 
       assert.strictEqual(response.status, 404);
       assert.deepStrictEqual(
@@ -2124,7 +2124,7 @@ describe("ReconversionProjects controller", () => {
       const response = await supertest(app.getHttpServer())
         .post("/api/reconversion-projects/not-a-uuid/report-impacts-exported")
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
-        .send({ format: "pdf", sections });
+        .send({ format: "pdf", document: "detailed_report", sections });
 
       assert.strictEqual(response.status, 400);
       const { errors } = response.body as BadRequestResponseBody;
@@ -2142,13 +2142,49 @@ describe("ReconversionProjects controller", () => {
       const response = await supertest(app.getHttpServer())
         .post(`/api/reconversion-projects/${projectId}/report-impacts-exported`)
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
-        .send({ format: "xlsx", sections });
+        .send({ format: "xlsx", document: "detailed_report", sections });
 
       assert.strictEqual(response.status, 400);
       const { errors } = response.body as BadRequestResponseBody;
       assert.deepStrictEqual(
         errors.map(({ path }) => path),
         [["format"]],
+      );
+    });
+
+    it("gets a 400 when the document is not supported", async () => {
+      const user = new UserBuilder().asLocalAuthority().build();
+      const { accessToken } = await authenticateUser(app)(user);
+      const projectId = await insertProjectCreatedBy(user.id);
+
+      const response = await supertest(app.getHttpServer())
+        .post(`/api/reconversion-projects/${projectId}/report-impacts-exported`)
+        .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
+        .send({ format: "pdf", document: "summary", sections });
+
+      assert.strictEqual(response.status, 400);
+      const { errors } = response.body as BadRequestResponseBody;
+      assert.deepStrictEqual(
+        errors.map(({ path }) => path),
+        [["document"]],
+      );
+    });
+
+    it("gets a 400 when a detailed report export has no sections", async () => {
+      const user = new UserBuilder().asLocalAuthority().build();
+      const { accessToken } = await authenticateUser(app)(user);
+      const projectId = await insertProjectCreatedBy(user.id);
+
+      const response = await supertest(app.getHttpServer())
+        .post(`/api/reconversion-projects/${projectId}/report-impacts-exported`)
+        .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
+        .send({ format: "pdf", document: "detailed_report" });
+
+      assert.strictEqual(response.status, 400);
+      const { errors } = response.body as BadRequestResponseBody;
+      assert.deepStrictEqual(
+        errors.map(({ path }) => path),
+        [["sections"]],
       );
     });
 
@@ -2161,7 +2197,7 @@ describe("ReconversionProjects controller", () => {
       const response = await supertest(app.getHttpServer())
         .post(`/api/reconversion-projects/${projectId}/report-impacts-exported`)
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
-        .send({ format: "pdf", sections: incompleteSections });
+        .send({ format: "pdf", document: "detailed_report", sections: incompleteSections });
 
       assert.strictEqual(response.status, 400);
       const { errors } = response.body as BadRequestResponseBody;
@@ -2179,7 +2215,11 @@ describe("ReconversionProjects controller", () => {
       const response = await supertest(app.getHttpServer())
         .post(`/api/reconversion-projects/${projectId}/report-impacts-exported`)
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
-        .send({ format: "pdf", sections: { ...sections, siteFeatures: "yes" } });
+        .send({
+          format: "pdf",
+          document: "detailed_report",
+          sections: { ...sections, siteFeatures: "yes" },
+        });
 
       assert.strictEqual(response.status, 400);
       const { errors } = response.body as BadRequestResponseBody;
@@ -2189,7 +2229,67 @@ describe("ReconversionProjects controller", () => {
       );
     });
 
-    it("gets a 204 and records the impacts export for the authenticated user", async () => {
+    it("gets a 204 and records the detailed report export, with its sections, for the authenticated user", async () => {
+      const user = new UserBuilder().asLocalAuthority().build();
+      const { accessToken } = await authenticateUser(app)(user);
+      const projectId = await insertProjectCreatedBy(user.id);
+
+      const response = await supertest(app.getHttpServer())
+        .post(`/api/reconversion-projects/${projectId}/report-impacts-exported`)
+        .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
+        .send({ format: "pdf", document: "detailed_report", sections });
+
+      assert.strictEqual(response.status, 204);
+      assert.deepStrictEqual(
+        await sqlConnection("domain_events")
+          .select("name", "payload")
+          .where("name", "reconversion-project.impacts-exported"),
+        [
+          {
+            name: "reconversion-project.impacts-exported",
+            payload: {
+              userId: user.id,
+              reconversionProjectId: projectId,
+              format: "pdf",
+              document: "detailed_report",
+              sections,
+            },
+          },
+        ],
+      );
+    });
+
+    it("gets a 204 and records the synthesis export, without sections", async () => {
+      const user = new UserBuilder().asLocalAuthority().build();
+      const { accessToken } = await authenticateUser(app)(user);
+      const projectId = await insertProjectCreatedBy(user.id);
+
+      const response = await supertest(app.getHttpServer())
+        .post(`/api/reconversion-projects/${projectId}/report-impacts-exported`)
+        .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
+        .send({ format: "pdf", document: "synthesis" });
+
+      assert.strictEqual(response.status, 204);
+      assert.deepStrictEqual(
+        await sqlConnection("domain_events")
+          .select("name", "payload")
+          .where("name", "reconversion-project.impacts-exported"),
+        [
+          {
+            name: "reconversion-project.impacts-exported",
+            payload: {
+              userId: user.id,
+              reconversionProjectId: projectId,
+              format: "pdf",
+              document: "synthesis",
+            },
+          },
+        ],
+      );
+    });
+
+    // A web client loaded before the synthesis existed sends no document.
+    it("records an export sent without document as a detailed report", async () => {
       const user = new UserBuilder().asLocalAuthority().build();
       const { accessToken } = await authenticateUser(app)(user);
       const projectId = await insertProjectCreatedBy(user.id);
@@ -2207,7 +2307,13 @@ describe("ReconversionProjects controller", () => {
         [
           {
             name: "reconversion-project.impacts-exported",
-            payload: { userId: user.id, reconversionProjectId: projectId, format: "pdf", sections },
+            payload: {
+              userId: user.id,
+              reconversionProjectId: projectId,
+              format: "pdf",
+              document: "detailed_report",
+              sections,
+            },
           },
         ],
       );
@@ -2221,7 +2327,7 @@ describe("ReconversionProjects controller", () => {
       const response = await supertest(app.getHttpServer())
         .post(`/api/reconversion-projects/${projectId}/report-impacts-exported`)
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
-        .send({ format: "pdf", sections });
+        .send({ format: "pdf", document: "detailed_report", sections });
 
       assert.strictEqual(response.status, 204);
       assert.deepStrictEqual(
@@ -2231,7 +2337,13 @@ describe("ReconversionProjects controller", () => {
         [
           {
             name: "reconversion-project.impacts-exported",
-            payload: { userId: user.id, reconversionProjectId: projectId, format: "pdf", sections },
+            payload: {
+              userId: user.id,
+              reconversionProjectId: projectId,
+              format: "pdf",
+              document: "detailed_report",
+              sections,
+            },
           },
         ],
       );
@@ -2245,7 +2357,7 @@ describe("ReconversionProjects controller", () => {
       const response = await supertest(app.getHttpServer())
         .post(`/api/reconversion-projects/${projectId}/report-impacts-exported`)
         .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
-        .send({ format: "pdf", sections, userId: uuid() });
+        .send({ format: "pdf", document: "detailed_report", sections, userId: uuid() });
 
       assert.strictEqual(response.status, 204);
       assert.deepStrictEqual(
@@ -2255,7 +2367,42 @@ describe("ReconversionProjects controller", () => {
         [
           {
             name: "reconversion-project.impacts-exported",
-            payload: { userId: user.id, reconversionProjectId: projectId, format: "pdf", sections },
+            payload: {
+              userId: user.id,
+              reconversionProjectId: projectId,
+              format: "pdf",
+              document: "detailed_report",
+              sections,
+            },
+          },
+        ],
+      );
+    });
+
+    it("records the authenticated user for a synthesis export, ignoring a userId sent in the body", async () => {
+      const user = new UserBuilder().asLocalAuthority().build();
+      const { accessToken } = await authenticateUser(app)(user);
+      const projectId = await insertProjectCreatedBy(user.id);
+
+      const response = await supertest(app.getHttpServer())
+        .post(`/api/reconversion-projects/${projectId}/report-impacts-exported`)
+        .set("Cookie", `${ACCESS_TOKEN_COOKIE_KEY}=${accessToken}`)
+        .send({ format: "pdf", document: "synthesis", userId: uuid() });
+
+      assert.strictEqual(response.status, 204);
+      assert.deepStrictEqual(
+        await sqlConnection("domain_events")
+          .select("name", "payload")
+          .where("name", "reconversion-project.impacts-exported"),
+        [
+          {
+            name: "reconversion-project.impacts-exported",
+            payload: {
+              userId: user.id,
+              reconversionProjectId: projectId,
+              format: "pdf",
+              document: "synthesis",
+            },
           },
         ],
       );

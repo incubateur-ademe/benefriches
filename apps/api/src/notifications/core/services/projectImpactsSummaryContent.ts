@@ -1,4 +1,8 @@
-import { getAvoidedCostsAnalysisData, getBreakEvenHorizon } from "shared";
+import {
+  getAvoidedCostsAnalysisData,
+  getBreakEvenHorizon,
+  toDevelopmentScoreCardInput,
+} from "shared";
 
 import type { LifecycleEmailProjectQuery } from "src/notifications/core/gateways/LifecycleEmailProjectQuery";
 import type { LifecycleEmailRecipient } from "src/notifications/core/gateways/LifecycleEmailRecipientQuery";
@@ -63,16 +67,7 @@ export async function loadProjectImpactsSummaryContent(
 
   return success({
     project,
-    developmentScore: {
-      letterGrade: developmentScore.score.letterGrade,
-      letterGradeWithModifiers: developmentScore.score.letterGradeWithModifiers,
-      environmentScore: developmentScore.details.environmentScore.score.letterGrade,
-      localAuthorityEconomicScore:
-        developmentScore.details.localAuthorityEconomicScore.score.letterGrade,
-      localPeopleQualityOfLifeScore:
-        developmentScore.details.localPeopleQualityOfLifeScore.score.letterGrade,
-      fullTimeJobsScore: developmentScore.details.fullTimeJobsScore.score.letterGrade,
-    },
+    developmentScore: toDevelopmentScoreCardInput(developmentScore),
     breakEvenHorizon,
     avoidedCostsAnalysisData,
     evaluationPeriodInYears: impacts.projectionYears.length,

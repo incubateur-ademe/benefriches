@@ -1,4 +1,4 @@
-import { getAvoidedCostsAnalysisCardContent } from "shared";
+import { getAvoidedCostsAnalysisCardContent, isAvoidedCostsAnalysisPositive } from "shared";
 
 import { routes } from "@/app/router";
 import classNames from "@/shared/views/clsx";
@@ -13,9 +13,7 @@ export default function ProjectSummaryComparisonCard({
 }: Props) {
   const content = getAvoidedCostsAnalysisCardContent(avoidedCostsAnalysisData);
 
-  const isSuccess =
-    (avoidedCostsAnalysisData.localAuthorityMainIndirectEconomicImpact?.total ??
-      avoidedCostsAnalysisData.indirectEconomicImpactsTotal) > 0;
+  const isSuccess = isAvoidedCostsAnalysisPositive(avoidedCostsAnalysisData);
 
   return (
     <div className="border rounded-3xl p-6 flex flex-col justify-between">

@@ -18,6 +18,7 @@ import { InMemoryCurrentUserService } from "@/features/onboarding/infrastructure
 import { MockProjectFeaturesService } from "@/features/projects/infrastructure/project-features-service/MockProjectFeaturesService";
 import { MockQuickUrbanProjectImpactsService } from "@/features/projects/infrastructure/quick-urban-project-impacts-service/MockQuickUrbanProjectImpactsService";
 import { MockReconversionProjectImpactsApi } from "@/features/projects/infrastructure/reconversion-project-impacts-service/MockReconversionProjectImpactsService";
+import { InMemorySiteMapImageService } from "@/features/projects/infrastructure/site-map-image-service/InMemorySiteMapImageService";
 import { MockUrbanSprawlImpactsComparisonService } from "@/features/projects/infrastructure/urban-sprawl-impacts-comparison-service/MockUrbanSprawlImpactsComparisonService";
 import { InMemoryReconversionCompatibilityEvaluationService } from "@/features/reconversion-compatibility/infra/reconversion-compatibility-evaluation/InMemoryReconversionCompatibilityEvaluation";
 import { InMemorySiteService } from "@/features/sites/infra/site-service/InMemorySiteService";
@@ -87,6 +88,7 @@ export const getTestAppDependencies = (
     supportChatService: new InMemorySupportChatService(),
     analyticsService: new InMemoryAnalytics(),
     lifecycleEmailsService: new InMemoryLifecycleEmailsService(),
+    siteMapImageService: new InMemorySiteMapImageService(),
     ...depsOverride,
   };
 };

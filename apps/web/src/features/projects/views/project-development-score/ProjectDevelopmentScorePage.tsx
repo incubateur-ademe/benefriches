@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { getDevelopmentScoreCardContent, typedObjectEntries, type LetterGrade } from "shared";
+import { getDevelopmentScoreCardContent, toDevelopmentScoreCardInput } from "shared";
 import type { Link } from "type-route";
 
 import classNames from "@/shared/views/clsx";
 
 import type { DevelopmentScoreDataView } from "../../application/project-impacts/selectors/projectDevelopmentScore.selectors";
+import { DEVELOPMENT_SCORE_FAMILY_KEYS } from "../../core/developmentScoreFamilies";
 import ProjectPageHeader from "../project-page/header";
 import TabExplanation from "../project-page/tab-explanation/TabExplanation";
 import ProjectDevelopmentEnvironmentScore from "./ProjectDevelopmentEnvironmentScore";
@@ -13,55 +14,10 @@ import ProjectDevelopmentLocalAuthorityFinancesScore from "./ProjectDevelopmentL
 import ProjectDevelopmentLocalPeopleAndCompanyScore from "./ProjectDevelopmentLocalPeopleAndCompanyScore";
 import DevelopmentScoreModalDescription from "./details-modals/DevelopmentScoreModalDescription";
 import useOpenDescriptionModalLink from "./details-modals/useOpenDescriptionModalLink";
+import { FAMILY_CONFIG } from "./familyConfig";
 import ProjectDevelopmentGrade from "./layout/ProjectDevelopmentGrade";
 import GradeScale from "./layout/ProjectDevelopmentScoreGradeScale";
 import { LETTER_GRADE_COLORS } from "./layout/colors";
-
-const isPositive = (grade: LetterGrade) => grade === "A" || grade === "B";
-
-const FAMILY_CONFIG = {
-  localAuthorityEconomicScore: {
-    order: 1,
-    title: "Finances de la collectivité locale",
-    anchor: "finances-publiques",
-    getDescription: (grade: LetterGrade) => {
-      if (isPositive(grade)) return "Le projet a un impact économique positif pour la collectivité";
-      if (grade === "C") return "Le projet a un impact économique neutre pour la collectivité";
-      return "Le projet a un impact économique négatif pour la collectivité";
-    },
-  },
-  fullTimeJobsScore: {
-    order: 2,
-    anchor: "emploi",
-    title: "Emploi",
-    getDescription: (grade: LetterGrade) => {
-      if (grade === "D") return "Le projet supprime des emplois";
-      if (grade === "C") return "Le projet ne crée pas ou peu d'emplois";
-      return "Le projet crée des emplois";
-    },
-  },
-  localPeopleQualityOfLifeScore: {
-    order: 3,
-
-    anchor: "qualite-de-vie",
-    title: "Qualité de vie des riverains",
-    getDescription: (grade: LetterGrade) => {
-      if (isPositive(grade)) return "Le projet améliore le quotidien de nombreuses personnes";
-      if (grade === "C") return "Le projet n'a pas d'impact positif sur le quotidien des riverains";
-      return "Le projet a un impact négatif sur le quotidien des riverains";
-    },
-  },
-  environmentScore: {
-    order: 4,
-    anchor: "environnement",
-    title: "Environnement",
-    getDescription: (grade: LetterGrade) => {
-      if (isPositive(grade)) return "Le projet préserve ou améliore l'environnement";
-      if (grade === "C") return "Le projet n'a pas d'impact significatif sur l'environnement";
-      return "Le projet a un impact néfaste sur l'environnement";
-    },
-  },
-} as const;
 
 type Props = {
   projectId: string;
@@ -136,16 +92,9 @@ export default function ProjectDevelopmentScore({
 
   const getLink = useOpenDescriptionModalLink(getUpdateRouteDetailsFn);
 
-  const { title, headline, body } = getDevelopmentScoreCardContent({
-    letterGrade: developmentScore.score.letterGrade,
-    letterGradeWithModifiers: developmentScore.score.letterGradeWithModifiers,
-    environmentScore: developmentScore.details.environmentScore.score.letterGrade,
-    localAuthorityEconomicScore:
-      developmentScore.details.localAuthorityEconomicScore.score.letterGrade,
-    localPeopleQualityOfLifeScore:
-      developmentScore.details.localPeopleQualityOfLifeScore.score.letterGrade,
-    fullTimeJobsScore: developmentScore.details.fullTimeJobsScore.score.letterGrade,
-  });
+  const { title, headline, body } = getDevelopmentScoreCardContent(
+    toDevelopmentScoreCardInput(developmentScore),
+  );
 
   return (
     <div className="flex flex-col gap-14">
@@ -206,19 +155,17 @@ export default function ProjectDevelopmentScore({
           <GradeScale projectScore={score} />
 
           <ul className="list-none flex flex-col gap-2 pl-0">
-            {typedObjectEntries(details)
-              .toSorted((a, b) => FAMILY_CONFIG[a[0]].order - FAMILY_CONFIG[b[0]].order)
-              .map(([key, item]) => (
-                <li key={key}>
-                  <FamilyScore
-                    linkProps={getLink(key)}
-                    description={FAMILY_CONFIG[key].getDescription(item.score.letterGrade)}
-                    score={item.score}
-                    anchor={FAMILY_CONFIG[key].anchor}
-                    title={FAMILY_CONFIG[key].title}
-                  />
-                </li>
-              ))}
+            {DEVELOPMENT_SCORE_FAMILY_KEYS.map((key) => (
+              <li key={key}>
+                <FamilyScore
+                  linkProps={getLink(key)}
+                  description={FAMILY_CONFIG[key].getDescription(details[key].score.letterGrade)}
+                  score={details[key].score}
+                  anchor={FAMILY_CONFIG[key].anchor}
+                  title={FAMILY_CONFIG[key].title}
+                />
+              </li>
+            ))}
           </ul>
         </div>
       </div>

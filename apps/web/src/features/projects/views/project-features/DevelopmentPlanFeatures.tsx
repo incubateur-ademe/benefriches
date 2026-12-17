@@ -14,6 +14,7 @@ import {
 import DataLine from "@/shared/views/components/FeaturesList/FeaturesListDataLine";
 import Section from "@/shared/views/components/FeaturesList/FeaturesListSection";
 
+import { groupProjectSpaces } from "../../core/projectSpaces";
 import {
   getLabelForUrbanProjectCategory,
   getUrbanProjectCategoryFromFeatures,
@@ -81,35 +82,17 @@ const DevelopmentPlanFeatures = ({
         newBuildingsUsesFloorSurfaceArea !== undefined ||
         developerWillBeBuildingsConstructor !== undefined;
 
-      const livingAndActivitiesSpaces = soilsDistribution.filter(
-        ({ spaceCategory }) => spaceCategory === "LIVING_AND_ACTIVITY_SPACE",
-      );
-
-      const totalGrassPublicSpaces =
-        soilsDistribution.find(
-          ({ spaceCategory, soilType }) =>
-            spaceCategory === "PUBLIC_SPACE" && soilType === "ARTIFICIAL_GRASS_OR_BUSHES_FILLED",
-        )?.surfaceArea ?? 0;
-
-      const otherPublicSpaces = soilsDistribution.filter(
-        ({ spaceCategory, soilType }) =>
-          spaceCategory === "PUBLIC_SPACE" && soilType !== "ARTIFICIAL_GRASS_OR_BUSHES_FILLED",
-      );
-
-      const totalPublicGreenSpaces = sumListWithKey(
-        soilsDistribution.filter(({ spaceCategory }) => spaceCategory === "PUBLIC_GREEN_SPACE"),
-        "surfaceArea",
-      );
-
-      const totalLivingAndActivitiesSpaces = sumListWithKey(
-        livingAndActivitiesSpaces,
-        "surfaceArea",
-      );
+      const {
+        livingAndActivitySpaces: livingAndActivitiesSpaces,
+        livingAndActivitySpacesSurfaceArea: totalLivingAndActivitiesSpaces,
+        otherPublicSpaces,
+        otherPublicSpacesSurfaceArea: totalOtherPublicSpaces,
+        grassPublicSpacesSurfaceArea: totalGrassPublicSpaces,
+        publicGreenSpacesSurfaceArea: totalPublicGreenSpaces,
+        publicGreenAndGrassSpacesSurfaceArea: totalPublicGreenSpacesAndPublicGrassSpaces,
+      } = groupProjectSpaces(soilsDistribution);
       const projectBuildingsFootprint =
         soilsDistribution.find(({ soilType }) => soilType === "BUILDINGS")?.surfaceArea ?? 0;
-      const totalPublicGreenSpacesAndPublicGrassSpaces =
-        totalGrassPublicSpaces + totalPublicGreenSpaces;
-      const totalOtherPublicSpaces = sumListWithKey(otherPublicSpaces, "surfaceArea");
 
       const totalSurfaceArea = sumListWithKey(soilsDistribution, "surfaceArea");
 

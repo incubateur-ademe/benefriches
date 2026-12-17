@@ -1,19 +1,21 @@
-import type { ImpactsExportFormat, PdfExportSectionSelection } from "shared";
+import type { ImpactsExportFormat } from "shared";
 
 import { DomainEventPublisher } from "src/shared-kernel/domainEventPublisher";
 import { TResult, fail, success } from "src/shared-kernel/result";
 import { UidGenerator } from "src/shared-kernel/uidGenerator";
 import { UseCase } from "src/shared-kernel/usecase";
 
-import { createReconversionProjectImpactsExportedEvent } from "../events/reconversionProjectImpactsExported.event";
+import {
+  createReconversionProjectImpactsExportedEvent,
+  type ExportedImpactsDocument,
+} from "../events/reconversionProjectImpactsExported.event";
 import { ReconversionProjectRepository } from "../gateways/ReconversionProjectRepository";
 
 type Request = {
   userId: string;
   reconversionProjectId: string;
   format: ImpactsExportFormat;
-  sections: PdfExportSectionSelection;
-};
+} & ExportedImpactsDocument;
 
 type ReportImpactsExportedResult = TResult<void, "ReconversionProjectNotFound">;
 
@@ -37,7 +39,7 @@ export class ReportImpactsExportedUseCase implements UseCase<Request, ReportImpa
     userId,
     reconversionProjectId,
     format,
-    sections,
+    ...exportedDocument
   }: Request): Promise<ReportImpactsExportedResult> {
     if (!(await this.repository.existsWithId(reconversionProjectId))) {
       return fail("ReconversionProjectNotFound");
@@ -48,7 +50,7 @@ export class ReportImpactsExportedUseCase implements UseCase<Request, ReportImpa
         userId,
         reconversionProjectId,
         format,
-        sections,
+        ...exportedDocument,
       }),
     );
 

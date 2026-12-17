@@ -16,14 +16,40 @@ const sections = {
 };
 
 describe("impactsExported", () => {
-  it("reports the impacts export with the project, format and selected sections", async () => {
+  it("reports a detailed report export with the project, format and selected sections", async () => {
     const reconversionProjectImpacts = new MockReconversionProjectImpactsApi();
     const store = new StoreBuilder().withAppDependencies({ reconversionProjectImpacts }).build();
 
-    await store.dispatch(impactsExported({ projectId: "project-id", format: "pdf", sections }));
+    await store.dispatch(
+      impactsExported({
+        projectId: "project-id",
+        format: "pdf",
+        document: "detailed_report",
+        sections,
+      }),
+    );
 
     expect(reconversionProjectImpacts.reportedImpactsExports).toEqual([
-      { reconversionProjectId: "project-id", impactsExport: { format: "pdf", sections } },
+      {
+        reconversionProjectId: "project-id",
+        impactsExport: { format: "pdf", document: "detailed_report", sections },
+      },
+    ]);
+  });
+
+  it("reports a synthesis export with the project and format, without sections", async () => {
+    const reconversionProjectImpacts = new MockReconversionProjectImpactsApi();
+    const store = new StoreBuilder().withAppDependencies({ reconversionProjectImpacts }).build();
+
+    await store.dispatch(
+      impactsExported({ projectId: "project-id", format: "pdf", document: "synthesis" }),
+    );
+
+    expect(reconversionProjectImpacts.reportedImpactsExports).toEqual([
+      {
+        reconversionProjectId: "project-id",
+        impactsExport: { format: "pdf", document: "synthesis" },
+      },
     ]);
   });
 
@@ -33,7 +59,12 @@ describe("impactsExported", () => {
     const store = new StoreBuilder().withAppDependencies({ reconversionProjectImpacts }).build();
 
     const action = await store.dispatch(
-      impactsExported({ projectId: "project-id", format: "pdf", sections }),
+      impactsExported({
+        projectId: "project-id",
+        format: "pdf",
+        document: "detailed_report",
+        sections,
+      }),
     );
 
     expect(action.meta.requestStatus).toEqual("fulfilled");

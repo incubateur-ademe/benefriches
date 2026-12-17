@@ -92,8 +92,9 @@ _UI wording (FR)_: « Score d'impact » (overall: « Projet à impact très posi
 _Avoid_: « Score d'aménagement »
 
 **Impacts export**:
-A user downloading a project's impacts as a file, in a given format (`impactsExport`, format `pdf`). Opening the export window or generating the file without downloading it doesn't count; every download counts, repeats included.
-_UI wording (FR)_: « Télécharger les impacts du projet », « Télécharger le document »
+A user downloading a project's impacts as a file, in a given format (`impactsExport`, format `pdf`), as one of two documents (`impactsExportDocument`): the **synthesis**, a two-page summary of the evaluation (`synthesis`), or the **detailed report**, made of the sections the user picks (`detailed_report`). Only the detailed report has sections. Opening the export window or generating the file without downloading it doesn't count; every download counts, repeats included.
+_UI wording (FR)_: « Télécharger les impacts du projet », « Télécharger le document »; documents: « Synthèse » (title « Synthèse de l'évaluation »), « Rapport détaillé »
+_Avoid_: « summary » for the synthesis
 
 ## Relationships
 

@@ -15,6 +15,7 @@ import {
   getAvoidedCostsAnalysisCardContent,
   getBreakEvenCardContent,
   getDevelopmentScoreCardContent,
+  isAvoidedCostsAnalysisPositive,
 } from "./summaryCards";
 
 // Intl's fr-FR output: U+202F groups thousands; a U+00A0 precedes a unit.
@@ -356,4 +357,36 @@ describe("getAvoidedCostsAnalysisCardContent", () => {
       );
     });
   }
+});
+
+describe("isAvoidedCostsAnalysisPositive", () => {
+  it("reads the local authority's main impact when there is one, whatever the total", () => {
+    assert.equal(
+      isAvoidedCostsAnalysisPositive({
+        localAuthorityMainIndirectEconomicImpact: { name: "fricheCosts", total: -10_000 },
+        indirectEconomicImpactsTotal: 500_000,
+      }),
+      false,
+    );
+  });
+
+  it("falls back on the total of the socio-economic impacts", () => {
+    assert.equal(
+      isAvoidedCostsAnalysisPositive({
+        localAuthorityMainIndirectEconomicImpact: undefined,
+        indirectEconomicImpactsTotal: 500_000,
+      }),
+      true,
+    );
+  });
+
+  it("is not positive when the amount is zero", () => {
+    assert.equal(
+      isAvoidedCostsAnalysisPositive({
+        localAuthorityMainIndirectEconomicImpact: undefined,
+        indirectEconomicImpactsTotal: 0,
+      }),
+      false,
+    );
+  });
 });

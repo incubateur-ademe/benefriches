@@ -18,6 +18,7 @@ import type { ProjectFeaturesGateway } from "@/features/projects/application/pro
 import type { ReconversionProjectImpactsGateway } from "@/features/projects/application/project-impacts/actions";
 import type { QuickUrbanProjectImpactsGateway } from "@/features/projects/application/project-impacts/actions/fetchQuickImpactsForUrbanProjectOnFriche.action";
 import type { UrbanSprawlImpactsComparisonGateway } from "@/features/projects/application/project-impacts/actions/urbanSprawlImpactsComparisonRequested.action";
+import type { SiteMapImageGateway } from "@/features/projects/core/site-map/SiteMapImageGateway";
 import type { ReconversionCompatibilityEvaluationGateway } from "@/features/reconversion-compatibility/core/actions/reconversionCompatibilityEvaluationGateway";
 import type { SiteGateway } from "@/features/sites/core/gateways/SiteGateway";
 import type { SupportChatGateway } from "@/features/support/core/gateways/SupportChatGateway";
@@ -56,6 +57,7 @@ export type AppDependencies = {
   supportChatService: SupportChatGateway;
   analyticsService: AnalyticsGateway;
   lifecycleEmailsService: LifecycleEmailsGateway;
+  siteMapImageService: SiteMapImageGateway;
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -26,7 +26,7 @@ const sections = {
 };
 
 describe("ReportImpactsExported use case", () => {
-  it("publishes an impacts exported event with the user, project, format and sections", async () => {
+  it("publishes an impacts exported event with the user, project, format and selected sections for a detailed report", async () => {
     const reconversionProjectRepository = new InMemoryReconversionProjectRepository();
     reconversionProjectRepository._setReconversionProjects([
       buildReconversionProject({
@@ -48,6 +48,7 @@ describe("ReportImpactsExported use case", () => {
       userId: "another-user-id",
       reconversionProjectId: "project-id",
       format: "pdf",
+      document: "detailed_report",
       sections,
     });
 
@@ -60,7 +61,48 @@ describe("ReportImpactsExported use case", () => {
           userId: "another-user-id",
           reconversionProjectId: "project-id",
           format: "pdf",
+          document: "detailed_report",
           sections,
+        },
+      } satisfies ReconversionProjectImpactsExportedEvent,
+    ]);
+  });
+
+  it("publishes an impacts exported event without sections for a synthesis", async () => {
+    const reconversionProjectRepository = new InMemoryReconversionProjectRepository();
+    reconversionProjectRepository._setReconversionProjects([
+      buildReconversionProject({
+        ...buildMinimalReconversionProjectProps(),
+        id: "project-id",
+        createdBy: "creator-id",
+      }),
+    ]);
+    const uuidGenerator = new DeterministicUuidGenerator();
+    uuidGenerator.nextUuids("event-id");
+    const eventPublisher = new InMemoryEventPublisher();
+    const usecase = new ReportImpactsExportedUseCase(
+      reconversionProjectRepository,
+      uuidGenerator,
+      eventPublisher,
+    );
+
+    const result = await usecase.execute({
+      userId: "another-user-id",
+      reconversionProjectId: "project-id",
+      format: "pdf",
+      document: "synthesis",
+    });
+
+    assert.strictEqual(result.isSuccess(), true);
+    assert.deepStrictEqual(eventPublisher.events, [
+      {
+        id: "event-id",
+        name: RECONVERSION_PROJECT_IMPACTS_EXPORTED,
+        payload: {
+          userId: "another-user-id",
+          reconversionProjectId: "project-id",
+          format: "pdf",
+          document: "synthesis",
         },
       } satisfies ReconversionProjectImpactsExportedEvent,
     ]);
@@ -80,6 +122,7 @@ describe("ReportImpactsExported use case", () => {
       userId: "user-id",
       reconversionProjectId: "unknown-project-id",
       format: "pdf",
+      document: "detailed_report",
       sections,
     });
 

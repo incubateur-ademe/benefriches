@@ -15,6 +15,11 @@ vi.mock("./pdf-export", () => ({
   ),
 }));
 
+// Same for the synthesis download: it renders a react-pdf document
+vi.mock("./pdf-export/synthesis", () => ({
+  default: () => <span data-testid="synthesis-pdf-export-download" />,
+}));
+
 function renderWithProviders(ui: React.ReactElement) {
   const store = createStore(getTestAppDependencies());
   const Wrapper = ({ children }: PropsWithChildren) => (
@@ -53,7 +58,7 @@ describe("ExportImpactsModal", () => {
     });
   });
 
-  it("should have all checkboxes checked by default on PDF sections step", async () => {
+  it("should select 'Synthèse' by default on PDF document step", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
 
     const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
@@ -61,6 +66,45 @@ describe("ExportImpactsModal", () => {
 
     const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
     fireEvent.click(nextButton);
+
+    await waitFor(() => {
+      expect(screen.getByRole("radio", { name: /^Synthèse/, hidden: true })).toBeChecked();
+    });
+    expect(
+      screen.getByRole("radio", { name: /^Rapport détaillé/, hidden: true }),
+    ).not.toBeChecked();
+  });
+
+  it("should not show section checkboxes when 'Synthèse' is selected", async () => {
+    renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
+
+    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
+    fireEvent.click(pdfRadio);
+
+    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
+    fireEvent.click(nextButton);
+
+    await waitFor(() => {
+      expect(screen.getByRole("radio", { name: /^Synthèse/, hidden: true })).toBeChecked();
+    });
+
+    expect(screen.queryAllByRole("checkbox", { hidden: true })).toHaveLength(0);
+  });
+
+  it("should have all checkboxes checked by default when 'Rapport détaillé' is selected", async () => {
+    renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
+
+    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
+    fireEvent.click(pdfRadio);
+
+    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
+    fireEvent.click(nextButton);
+
+    const detailedReportRadio = await screen.findByRole("radio", {
+      name: /^Rapport détaillé/,
+      hidden: true,
+    });
+    fireEvent.click(detailedReportRadio);
 
     await waitFor(() => {
       expect(screen.getByText("Caractéristiques du site")).toBeInTheDocument();
@@ -74,7 +118,7 @@ describe("ExportImpactsModal", () => {
     });
   });
 
-  it("should render PdfExportDownload only after clicking 'Générer le PDF'", async () => {
+  it("should render the synthesis download only after clicking 'Générer le PDF'", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
 
     const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
@@ -82,6 +126,37 @@ describe("ExportImpactsModal", () => {
 
     const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
     fireEvent.click(nextButton);
+
+    await waitFor(() => {
+      expect(screen.getByRole("radio", { name: /^Synthèse/, hidden: true })).toBeChecked();
+    });
+
+    // The synthesis download should not be rendered yet
+    expect(screen.queryByTestId("synthesis-pdf-export-download")).not.toBeInTheDocument();
+
+    const generateButton = screen.getByRole("button", { name: "Générer le PDF", hidden: true });
+    fireEvent.click(generateButton);
+
+    await waitFor(() => {
+      expect(screen.getByTestId("synthesis-pdf-export-download")).toBeInTheDocument();
+    });
+    expect(screen.queryByTestId("pdf-export-download")).not.toBeInTheDocument();
+  });
+
+  it("should render PdfExportDownload only after clicking 'Générer le PDF' when 'Rapport détaillé' is selected", async () => {
+    renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
+
+    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
+    fireEvent.click(pdfRadio);
+
+    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
+    fireEvent.click(nextButton);
+
+    const detailedReportRadio = await screen.findByRole("radio", {
+      name: /^Rapport détaillé/,
+      hidden: true,
+    });
+    fireEvent.click(detailedReportRadio);
 
     await waitFor(() => {
       expect(screen.getByText("Caractéristiques du site")).toBeInTheDocument();
@@ -98,9 +173,10 @@ describe("ExportImpactsModal", () => {
     await waitFor(() => {
       expect(screen.getByTestId("pdf-export-download")).toBeInTheDocument();
     });
+    expect(screen.queryByTestId("synthesis-pdf-export-download")).not.toBeInTheDocument();
   });
 
-  it("should disable 'Générer le PDF' button when no sections are selected", async () => {
+  it("should disable 'Générer le PDF' button when no sections are selected for 'Rapport détaillé'", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
 
     const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
@@ -108,6 +184,12 @@ describe("ExportImpactsModal", () => {
 
     const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
     fireEvent.click(nextButton);
+
+    const detailedReportRadio = await screen.findByRole("radio", {
+      name: /^Rapport détaillé/,
+      hidden: true,
+    });
+    fireEvent.click(detailedReportRadio);
 
     await waitFor(() => {
       expect(screen.getByText("Caractéristiques du site")).toBeInTheDocument();
@@ -124,6 +206,36 @@ describe("ExportImpactsModal", () => {
     expect(generateButton).toBeDisabled();
   });
 
+  it("should keep 'Générer le PDF' button enabled for 'Synthèse' when no sections are selected", async () => {
+    renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
+
+    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
+    fireEvent.click(pdfRadio);
+
+    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
+    fireEvent.click(nextButton);
+
+    const detailedReportRadio = await screen.findByRole("radio", {
+      name: /^Rapport détaillé/,
+      hidden: true,
+    });
+    fireEvent.click(detailedReportRadio);
+
+    await waitFor(() => {
+      expect(screen.getByText("Caractéristiques du site")).toBeInTheDocument();
+    });
+
+    // Uncheck all checkboxes, then go back to the synthesis
+    const checkboxes = screen.getAllByRole("checkbox", { hidden: true });
+    checkboxes.forEach((checkbox) => {
+      fireEvent.click(checkbox);
+    });
+    fireEvent.click(screen.getByRole("radio", { name: /^Synthèse/, hidden: true }));
+
+    const generateButton = screen.getByRole("button", { name: "Générer le PDF", hidden: true });
+    expect(generateButton).toBeEnabled();
+  });
+
   it("should pass selected sections to PdfExportDownload after generation", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
 
@@ -132,6 +244,12 @@ describe("ExportImpactsModal", () => {
 
     const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
     fireEvent.click(nextButton);
+
+    const detailedReportRadio = await screen.findByRole("radio", {
+      name: /^Rapport détaillé/,
+      hidden: true,
+    });
+    fireEvent.click(detailedReportRadio);
 
     await waitFor(() => {
       expect(screen.getByText("Caractéristiques du site")).toBeInTheDocument();
@@ -161,7 +279,7 @@ describe("ExportImpactsModal", () => {
     expect(selectedSections.economicBalance).toBe(true);
   });
 
-  it("should show 'Retour' button on PDF sections step and go back to format selection", async () => {
+  it("should reset the generated PDF when the selected document changes", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
 
     const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
@@ -171,7 +289,35 @@ describe("ExportImpactsModal", () => {
     fireEvent.click(nextButton);
 
     await waitFor(() => {
-      expect(screen.getByText("Caractéristiques du site")).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: /^Synthèse/, hidden: true })).toBeChecked();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Générer le PDF", hidden: true }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId("synthesis-pdf-export-download")).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("radio", { name: /^Rapport détaillé/, hidden: true }));
+
+    await waitFor(() => {
+      expect(screen.queryByTestId("synthesis-pdf-export-download")).not.toBeInTheDocument();
+    });
+    expect(screen.queryByTestId("pdf-export-download")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Générer le PDF", hidden: true })).toBeEnabled();
+  });
+
+  it("should show 'Retour' button on PDF document step and go back to format selection", async () => {
+    renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
+
+    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
+    fireEvent.click(pdfRadio);
+
+    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
+    fireEvent.click(nextButton);
+
+    await waitFor(() => {
+      expect(screen.getByRole("radio", { name: /^Synthèse/, hidden: true })).toBeInTheDocument();
     });
 
     // Should show "Retour" button instead of "Annuler"
@@ -187,6 +333,8 @@ describe("ExportImpactsModal", () => {
       expect(screen.getByRole("radio", { name: "PDF", hidden: true })).toBeInTheDocument();
     });
 
-    expect(screen.queryByText("Caractéristiques du site")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("radio", { name: /^Synthèse/, hidden: true }),
+    ).not.toBeInTheDocument();
   });
 });

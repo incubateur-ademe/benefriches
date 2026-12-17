@@ -1,4 +1,4 @@
-import { getDevelopmentScoreCardContent } from "shared";
+import { getDevelopmentScoreCardContent, toDevelopmentScoreCardInput } from "shared";
 
 import { useAppDispatch, useAppSelector } from "@/app/hooks/store.hooks";
 import { routes } from "@/app/router";
@@ -29,16 +29,9 @@ export default function ProjectSummaryTab({
   const dispatch = useAppDispatch();
   const { evaluationPeriod = 50 } = useAppSelector(selectImpactsPageViewData);
 
-  const { title, headline, body } = getDevelopmentScoreCardContent({
-    letterGrade: developmentScore.score.letterGrade,
-    letterGradeWithModifiers: developmentScore.score.letterGradeWithModifiers,
-    environmentScore: developmentScore.details.environmentScore.score.letterGrade,
-    localAuthorityEconomicScore:
-      developmentScore.details.localAuthorityEconomicScore.score.letterGrade,
-    localPeopleQualityOfLifeScore:
-      developmentScore.details.localPeopleQualityOfLifeScore.score.letterGrade,
-    fullTimeJobsScore: developmentScore.details.fullTimeJobsScore.score.letterGrade,
-  });
+  const { title, headline, body } = getDevelopmentScoreCardContent(
+    toDevelopmentScoreCardInput(developmentScore),
+  );
 
   return (
     <div className="flex flex-col gap-10">

@@ -303,10 +303,10 @@ export class ReconversionProjectController {
     @Req() req: RequestWithAuthenticatedUser,
   ): Promise<void> {
     const result = await this.reportImpactsExportedUseCase.execute({
+      // Spread first: nothing sent in the body can replace the authenticated user or the project.
+      ...body,
       userId: req.accessTokenPayload.userId,
       reconversionProjectId,
-      format: body.format,
-      sections: body.sections,
     });
 
     if (result.isFailure()) {

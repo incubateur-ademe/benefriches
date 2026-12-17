@@ -1,4 +1,6 @@
 export {
+  impactsExportDocumentSchema,
+  type ImpactsExportDocument,
   impactsExportFormatSchema,
   type ImpactsExportFormat,
   pdfExportSectionIdSchema,
