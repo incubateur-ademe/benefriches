@@ -20,6 +20,7 @@ import { commonMdxComponents } from "../../shared/impacts/documentation/mdxCompo
 import type { UpdateModalContentArgs } from "../ImpactModalDescriptionContext";
 import type { ContentComponentType } from "../config-wizard/config.type";
 import ModalProjectFeature from "../modal-features/ModalProjectFeature";
+import ModalReferenceData from "../modal-features/ModalReferenceData";
 import ModalSiteFeature from "../modal-features/ModalSiteFeature";
 import ModalBody from "../modal-layout/ModalBody";
 import ModalGrid from "../modal-layout/ModalGrid";
@@ -140,6 +141,14 @@ export default function ({
     [impactsData, contextData, siteContaminatedSurfaceArea],
   );
 
+  const BoundReferenceData = useMemo(
+    () =>
+      bindProps(ModalReferenceData, {
+        projectDevelopmentPlan: contextData.projectDevelopmentPlan,
+      }),
+    [contextData],
+  );
+
   const dialogTitleId = `${dialogId}-title`;
 
   useLayoutEffect(() => {
@@ -195,6 +204,9 @@ export default function ({
                                     ProjectFeature: (props) => (
                                       <BoundProjectFeature isPdf {...props} />
                                     ),
+                                    ReferenceData: (props) => (
+                                      <BoundReferenceData isPdf {...props} />
+                                    ),
                                   },
                                 }
                           }
@@ -205,6 +217,7 @@ export default function ({
                       ),
                       SiteFeature: BoundSiteFeature,
                       ProjectFeature: BoundProjectFeature,
+                      ReferenceData: BoundReferenceData,
                       ModalLink: ({
                         children,
                         state,

@@ -145,6 +145,7 @@ export const ModalPdfDocument = (props: {
           <props.ContentComponent
             components={{
               Metrics: () => null,
+              ReferenceData: () => null,
               SiteFeature: () => null,
               ProjectFeature: () => null,
               ...props.mdxComponents,

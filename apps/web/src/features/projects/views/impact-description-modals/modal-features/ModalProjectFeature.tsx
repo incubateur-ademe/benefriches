@@ -1,7 +1,8 @@
 import { useMemo } from "react";
-import type { BuildingsUseDistribution } from "shared";
+import { sumObjectValues, typedObjectEntries, type BuildingsUseDistribution } from "shared";
 
 import { formatNumberFr, formatSurfaceArea } from "@/shared/core/format-number/formatNumber";
+import { getLabelForBuildingsUse } from "@/shared/core/urbanProject";
 
 import { formatSurfaceAreaPdf } from "../../pdf-impacts-export/pdf-export/format";
 import ModalFeature from "./ModalFeature";
@@ -22,7 +23,8 @@ type Props = {
     | "residentialBuildingsFloorArea"
     | "publicFacilitiesBuildingsFloorArea"
     | "officesBuildingsFloorArea"
-    | "groundFloorRetailSurface";
+    | "groundFloorRetailSurface"
+    | "buildingsFloorAreaDistribution";
 
   soilsSubset?: ModalSoilsDistributionProps["soilsSubset"];
   soilsDistribution: ModalSoilsDistributionProps["soilsDistribution"];
@@ -95,6 +97,49 @@ const getSiteFeatureValue = ({
   }
 };
 
+const ModalBuildingsDistribution = (
+  props: Pick<Props, "projectDevelopmentPlan" | "isPdf" | "label">,
+) => {
+  if (props.projectDevelopmentPlan.type !== "URBAN_PROJECT") {
+    return undefined;
+  }
+  const list = typedObjectEntries(props.projectDevelopmentPlan.buildingsFloorAreaDistribution);
+  const total = sumObjectValues(props.projectDevelopmentPlan.buildingsFloorAreaDistribution);
+  if (props.isPdf) {
+    return (
+      <ModalFeaturePdf>
+        <ModalFeaturePdfLine
+          isTotal
+          label={props.label}
+          value={formatSurfaceAreaPdf(total)}
+          style={{ paddingTop: 8 }}
+        />
+        {list.map(([name, surface = 0], index) => (
+          <ModalFeaturePdfLine
+            key={name}
+            label={getLabelForBuildingsUse(name)}
+            value={formatSurfaceAreaPdf(surface)}
+            style={index === list.length - 1 ? { paddingBottom: 8 } : undefined}
+          />
+        ))}
+      </ModalFeaturePdf>
+    );
+  }
+
+  return (
+    <ModalFeature>
+      <ModalFeatureLine isTotal label={props.label} value={`${formatNumberFr(total)} m²`} />
+      {list.map(([name, surface = 0]) => (
+        <ModalFeatureLine
+          key={name}
+          label={getLabelForBuildingsUse(name)}
+          value={formatSurfaceArea(surface)}
+        />
+      ))}
+    </ModalFeature>
+  );
+};
+
 const ModalProjectFeature = (props: Props) => {
   const formattedValue = useMemo(() => getSiteFeatureValue(props), [props]);
 
@@ -104,6 +149,15 @@ const ModalProjectFeature = (props: Props) => {
         label={props.label}
         soilsDistribution={props.soilsDistribution}
         soilsSubset={props.soilsSubset}
+        isPdf={props.isPdf ?? false}
+      />
+    );
+  }
+  if (props.value === "buildingsFloorAreaDistribution") {
+    return (
+      <ModalBuildingsDistribution
+        label={props.label}
+        projectDevelopmentPlan={props.projectDevelopmentPlan}
         isPdf={props.isPdf ?? false}
       />
     );

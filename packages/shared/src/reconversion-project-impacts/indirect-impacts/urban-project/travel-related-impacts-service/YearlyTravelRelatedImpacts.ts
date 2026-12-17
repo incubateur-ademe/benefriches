@@ -13,8 +13,8 @@ const AVERAGE_TIME_SAVED_IN_HOURS = 2 / 60;
 const DAYS_IMPACTED_PER_YEAR_FOR_INHABITANTS = 365;
 const DAYS_IMPACTED_PER_YEAR_FOR_WORKERS = 220;
 
-const NB_OF_WORKERS_PER_OFFICE_SQUARE_METERS = 15;
-const NB_OF_WORKERS_PER_OTHER_ECONOMIC_ACTIVITY_SQUARE_METERS = 70;
+const OFFICE_SQUARE_METERS_PER_WORKER = 15;
+const OTHER_ECONOMIC_ACTIVITY_SQUARE_METERS_PER_WORKER = 70;
 
 const NB_OF_ACCIDENTS_PER_100000000_VEHICULES = 4.77;
 
@@ -111,13 +111,12 @@ export class YearlyTravelRelatedImpacts extends InfluenceAreaService {
   }
 
   protected get impactedTertiaryActivityEmployees() {
-    return this.projectOfficesSurface / NB_OF_WORKERS_PER_OFFICE_SQUARE_METERS;
+    return this.projectOfficesSurface / OFFICE_SQUARE_METERS_PER_WORKER;
   }
 
   protected get impactedOtherActivityEmployees() {
     return (
-      this.projectOtherEconomicActivitySurface /
-      NB_OF_WORKERS_PER_OTHER_ECONOMIC_ACTIVITY_SQUARE_METERS
+      this.projectOtherEconomicActivitySurface / OTHER_ECONOMIC_ACTIVITY_SQUARE_METERS_PER_WORKER
     );
   }
 

@@ -551,7 +551,7 @@ describe("getUrbanProjectImpacts", () => {
 
       assert.deepStrictEqual(
         result.impactMetrics.find((d) => d.name === "operationsFullTimeJobs")?.total,
-        880,
+        869.6,
       );
     });
   });

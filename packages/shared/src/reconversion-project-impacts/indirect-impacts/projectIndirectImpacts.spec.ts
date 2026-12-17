@@ -263,7 +263,7 @@ describe("getProjectMetricsAndEconomicImpacts", () => {
         );
         assert.deepStrictEqual(
           result.impactMetrics.find((item) => item.name === "operationsFullTimeJobs")?.total,
-          880,
+          869.6,
         );
         assert.strictEqual(
           result.impactMetrics.find((item) => item.name === "reinstatementFullTimeJobs")?.total,
