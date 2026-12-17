@@ -22,6 +22,7 @@ export type SiteCreationData = {
   // soils
   surfaceArea?: number;
   soils: SoilType[];
+  spacesKnowledge?: boolean;
   spacesDistributionKnowledge?: boolean;
   soilsDistribution?: SoilsDistribution;
   // contamination

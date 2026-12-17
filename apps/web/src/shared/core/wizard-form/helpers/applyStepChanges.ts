@@ -76,7 +76,7 @@ export function applyStepChanges<StepId extends string, TContext, TAnswers>(
       case "recompute": {
         const handler = answerRegistry[stepId];
         const params = { context, answers: form.steps };
-        const newValue = handler.getRecomputedStepAnswers?.(params);
+        const newValue = handler.getRecomputedStepAnswers?.(params, payload);
         if (newValue) {
           MutateStateHelper.recomputeStep(
             form,

@@ -10,6 +10,7 @@ type Props = {
   onBack: () => void;
   onSubmit: (data: FormValues) => void;
   siteNature?: SiteNature;
+  initialKnowsSpaces: boolean | undefined;
 };
 
 type FormValues = {
@@ -30,8 +31,12 @@ const getTitle = (siteNature: SiteNature | undefined) => {
   }
 };
 
-export function SpacesKnowledgeForm({ onSubmit, onBack, siteNature }: Props) {
-  const { handleSubmit, register, formState } = useForm<FormValues>();
+export function SpacesKnowledgeForm({ onSubmit, onBack, siteNature, initialKnowsSpaces }: Props) {
+  const { handleSubmit, register, formState } = useForm<FormValues>({
+    defaultValues: {
+      knowsSpaces: initialKnowsSpaces === undefined ? undefined : initialKnowsSpaces ? "yes" : "no",
+    },
+  });
   const _onSubmit = handleSubmit(onSubmit);
 
   const error = formState.errors.knowsSpaces;

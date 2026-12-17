@@ -62,6 +62,11 @@ type SpacesSelectionFormViewData = {
   soils: SoilType[];
 };
 
+type SpacesKnowledgeFormViewData = {
+  siteNature: SiteNature | undefined;
+  currentAnswer: boolean | undefined;
+};
+
 export const createSpacesSelectors = (
   rootSelectors: ReturnType<typeof createSiteFormRootSelectors>,
 ) => {
@@ -113,11 +118,20 @@ export const createSpacesSelectors = (
     }),
   );
 
+  const selectSpacesKnowledgeViewData = createSelector(
+    [rootSelectors.selectSiteNature, rootSelectors.selectDerivedSiteData],
+    (siteNature, siteData): SpacesKnowledgeFormViewData => ({
+      siteNature,
+      currentAnswer: siteData.spacesKnowledge,
+    }),
+  );
+
   return {
     selectSiteSoilsDistributionViewData,
     selectSiteSoilsSummaryViewData,
     selectSiteSurfaceAreaFormViewData,
     selectSpacesSelectionFormViewData,
+    selectSpacesKnowledgeViewData,
   };
 };
 
@@ -126,4 +140,5 @@ export const {
   selectSiteSoilsSummaryViewData,
   selectSiteSurfaceAreaFormViewData,
   selectSpacesSelectionFormViewData,
+  selectSpacesKnowledgeViewData,
 } = createSpacesSelectors(siteCreationRootSelectors);

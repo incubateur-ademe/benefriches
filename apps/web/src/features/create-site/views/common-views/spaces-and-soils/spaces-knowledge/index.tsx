@@ -4,11 +4,12 @@ import { useCustomSiteForm } from "@/features/create-site/views/site-form/useCus
 import { SpacesKnowledgeForm } from "./SpacesKnowledgeForm";
 
 export default function SpacesKnowledgeFormContainer() {
-  const { onBack, onRequestStepCompletion, selectSiteNature } = useCustomSiteForm();
-  const siteNature = useAppSelector(selectSiteNature);
+  const { onBack, onRequestStepCompletion, selectSpacesKnowledgeViewData } = useCustomSiteForm();
+  const { currentAnswer, siteNature } = useAppSelector(selectSpacesKnowledgeViewData);
 
   return (
     <SpacesKnowledgeForm
+      initialKnowsSpaces={currentAnswer}
       onSubmit={(data) => {
         onRequestStepCompletion({
           stepId: "SPACES_KNOWLEDGE",

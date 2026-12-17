@@ -44,7 +44,10 @@ export interface AnswerStepHandler<StepId, TContext, TAnswers, K extends keyof T
   getNextStepId(params: StepHandlerParams<TContext, TAnswers>, answers?: TAnswers[K]): StepId;
   getPreviousStepId?(params: StepHandlerParams<TContext, TAnswers>): StepId;
   getDefaultAnswers?(params: StepHandlerParams<TContext, TAnswers>): TAnswers[K] | undefined;
-  getRecomputedStepAnswers?(params: StepHandlerParams<TContext, TAnswers>): TAnswers[K] | undefined;
+  getRecomputedStepAnswers?(
+    params: StepHandlerParams<TContext, TAnswers>,
+    triggerPayload?: StepAnswerPayload<TAnswers, keyof TAnswers>,
+  ): TAnswers[K] | undefined;
   getDependencyRules?(
     params: StepHandlerParams<TContext, TAnswers>,
     answers: TAnswers[K],

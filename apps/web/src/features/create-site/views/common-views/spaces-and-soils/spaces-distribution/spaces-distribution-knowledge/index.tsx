@@ -6,8 +6,8 @@ import SiteSpacesDistributionKnowledgeForm, {
 } from "./SiteSpacesDistributionKnowledgeForm";
 
 function SiteSpacesDistributionKnowledgeFormContainer() {
-  const { onBack, onRequestStepCompletion, selectSiteNature } = useCustomSiteForm();
-  const siteNature = useAppSelector(selectSiteNature);
+  const { onBack, onRequestStepCompletion, selectDerivedSiteData } = useCustomSiteForm();
+  const { nature: siteNature, spacesDistributionKnowledge } = useAppSelector(selectDerivedSiteData);
 
   const onSubmit = ({ knowsSurfaceAreas }: FormValues) => {
     onRequestStepCompletion({
@@ -21,6 +21,7 @@ function SiteSpacesDistributionKnowledgeFormContainer() {
       onSubmit={onSubmit}
       onBack={onBack}
       siteNature={siteNature}
+      initialValue={spacesDistributionKnowledge}
     />
   );
 }

@@ -174,7 +174,7 @@ export const deriveSiteDataFromCustomSteps = (
   if (spacesKnowledge?.completed && spacesKnowledge.payload) {
     siteData = {
       ...siteData,
-      spacesDistributionKnowledge: spacesKnowledge.payload.knowsSpaces,
+      spacesKnowledge: spacesKnowledge.payload.knowsSpaces,
       ...(spacesKnowledge.payload.soilsDistribution !== undefined && {
         soilsDistribution: spacesKnowledge.payload.soilsDistribution,
       }),

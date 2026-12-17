@@ -10,6 +10,7 @@ type Props = {
   onBack: () => void;
   onSubmit: (data: FormValues) => void;
   siteNature?: SiteNature;
+  initialValue: boolean | undefined;
 };
 
 export type FormValues = {
@@ -30,8 +31,17 @@ const getTitle = (siteNature: SiteNature | undefined) => {
   }
 };
 
-function SiteSpacesDistributionKnowledgeForm({ onSubmit, onBack, siteNature }: Props) {
-  const { handleSubmit, register, formState } = useForm<FormValues>();
+function SiteSpacesDistributionKnowledgeForm({
+  onSubmit,
+  onBack,
+  siteNature,
+  initialValue,
+}: Props) {
+  const { handleSubmit, register, formState } = useForm<FormValues>({
+    defaultValues: {
+      knowsSurfaceAreas: initialValue === undefined ? undefined : initialValue ? "yes" : "no",
+    },
+  });
   const _onSubmit = handleSubmit(onSubmit);
 
   const error = formState.errors.knowsSurfaceAreas;

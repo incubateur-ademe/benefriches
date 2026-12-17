@@ -50,6 +50,7 @@ export const createCustomFormSelectors = (lens: SiteFormLens) => {
     selectSiteSoilsSummaryViewData,
     selectSiteSurfaceAreaFormViewData,
     selectSpacesSelectionFormViewData,
+    selectSpacesKnowledgeViewData,
   } = createSpacesSelectors(rootSelectors);
   const { selectUrbanZoneTypeViewData } = createUrbanZoneTypeSelectors(rootSelectors);
 
@@ -116,6 +117,7 @@ export const createCustomFormSelectors = (lens: SiteFormLens) => {
     selectYearlyIncomeFormViewData,
     selectSiteSoilsDistributionViewData,
     selectSiteSoilsSummaryViewData,
+    selectSpacesKnowledgeViewData,
     selectSiteSurfaceAreaFormViewData,
     selectSpacesSelectionFormViewData,
     selectUrbanZoneTypeViewData,
