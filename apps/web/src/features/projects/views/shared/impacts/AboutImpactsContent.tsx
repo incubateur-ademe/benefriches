@@ -28,7 +28,7 @@ const renderListItem = (item: ListItem, index: number) => {
   return <li key={index}>{item.segments.map(renderTextSegment)}</li>;
 };
 
-export const SectionContent = ({ section }: { section: AboutSection }) => {
+const SectionContent = ({ section }: { section: AboutSection }) => {
   return (
     <>
       {section.content.map((block, blockIndex) => {

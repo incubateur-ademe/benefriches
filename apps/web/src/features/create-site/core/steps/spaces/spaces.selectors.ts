@@ -135,10 +135,5 @@ export const createSpacesSelectors = (
   };
 };
 
-export const {
-  selectSiteSoilsDistributionViewData,
-  selectSiteSoilsSummaryViewData,
-  selectSiteSurfaceAreaFormViewData,
-  selectSpacesSelectionFormViewData,
-  selectSpacesKnowledgeViewData,
-} = createSpacesSelectors(siteCreationRootSelectors);
+export const { selectSiteSurfaceAreaFormViewData, selectSpacesSelectionFormViewData } =
+  createSpacesSelectors(siteCreationRootSelectors);
