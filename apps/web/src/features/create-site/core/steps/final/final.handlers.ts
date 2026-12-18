@@ -2,7 +2,7 @@ import type { ActionReducerMapBuilder } from "@reduxjs/toolkit";
 
 import type { SiteCreationState } from "../../createSite.reducer";
 import { urbanZoneSiteSaved } from "../../urban-zone/urbanZoneSiteSaved.action";
-import { customSiteSaved, legacyDemoSiteSaved } from "./final.actions";
+import { customSiteSaved } from "./final.actions";
 
 export const registerFinalHandlers = (
   builder: ActionReducerMapBuilder<SiteCreationState>,
@@ -35,16 +35,6 @@ export const registerFinalHandlers = (
     })
     .addCase(urbanZoneSiteSaved.rejected, (state) => {
       state.urbanZone.saveState = "error";
-      state.saveLoadingState = "error";
-    })
-    .addCase(legacyDemoSiteSaved.pending, (state) => {
-      state.stepsHistory.push("CREATION_RESULT");
-      state.saveLoadingState = "loading";
-    })
-    .addCase(legacyDemoSiteSaved.fulfilled, (state) => {
-      state.saveLoadingState = "success";
-    })
-    .addCase(legacyDemoSiteSaved.rejected, (state) => {
       state.saveLoadingState = "error";
     });
 };
