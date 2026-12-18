@@ -103,6 +103,6 @@ export const getPictogramForUrbanProjectCategory = (category: UrbanProjectCatego
     case "RENATURATION":
       return "/img/pictograms/mutability-usages/renaturation.svg";
     case "OTHER":
-      return "/img/pictograms/demo-urban-categories/projet-urbain.svg";
+      return "/img/pictograms/development-plans/urban-project.svg";
   }
 };
