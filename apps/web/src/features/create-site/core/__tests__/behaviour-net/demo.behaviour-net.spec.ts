@@ -10,13 +10,10 @@ import { demoSiteSaved } from "../../demo/demoSiteSaved.action";
 import { siteCreationInitiated } from "../../steps/introduction/introduction.actions";
 import { buildBehaviourNetStore, demoSiteId } from "./testHelpers";
 
-// Demo creation is, in the running app, exclusively the demo/DEMO_* engine: the site-creation
-// wizard routes createMode "demo" straight to the demo step content and stepper
-// (SiteCreationWizard.tsx). The legacy
-// createModeSelectionCompleted + legacyDemoSiteSaved pair (covered separately by
-// core/steps/final/__tests__/saveSite.spec.ts) is exercised by unit tests but is not reachable
-// through the wizard's own UI, so this behaviour net covers the demo engine — the path a user
-// actually walks.
+// Demo creation runs exclusively on the demo/DEMO_* engine: the site-creation wizard routes
+// createMode "demo" straight to the demo step content and stepper (SiteCreationWizard.tsx), and
+// saves through demoSiteSaved (its failure paths and per-nature payloads are covered in
+// demo/demoSiteSaved.action.spec.ts). This behaviour net walks the path a user actually takes.
 const ADDRESS: Address = {
   banId: "31070_p4ur8e",
   value: "Sendere 31350 Blajan",

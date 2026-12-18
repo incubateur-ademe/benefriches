@@ -47,16 +47,5 @@ export type SiteCreationData = {
   urbanZoneType?: UrbanZoneType;
 };
 
-export type SiteDemoCreationData = {
-  id: string;
-  isFriche: boolean;
-  nature: SiteNature;
-  address: Address;
-  surfaceArea: number;
-  agriculturalOperationActivity?: AgriculturalOperationActivity;
-  naturalAreaType?: NaturalAreaType;
-  fricheActivity?: FricheActivity;
-};
-
 export type Tenant = { structureType: TenantStructureType; name: string };
 export type Owner = { structureType: OwnerStructureType; name: string };

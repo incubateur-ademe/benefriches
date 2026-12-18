@@ -1,4 +1,4 @@
-import type { SiteCreationData, SiteDemoCreationData } from "../core/siteFoncier.types";
+import type { SiteCreationData } from "../core/siteFoncier.types";
 
 const siteWithExhaustiveData = {
   id: "28b53918-a6f6-43f2-9554-7b5434428f8b",
@@ -125,19 +125,3 @@ export const fricheWithMinimalData = {
   fricheActivity: "RAILWAY",
   agriculturalOperationActivity: undefined,
 } as const satisfies SiteCreationData;
-
-export const demoFricheCreationData = {
-  id: "28b53918-a6f6-43f2-9554-7b5434428f8b",
-  isFriche: true,
-  nature: "FRICHE",
-  address: {
-    banId: "31070_p4ur8e",
-    value: "Blajan",
-    city: "Blajan",
-    cityCode: "31070",
-    postCode: "31350",
-    long: 0.664699,
-    lat: 43.260859,
-  },
-  surfaceArea: 15000,
-} as const satisfies SiteDemoCreationData;

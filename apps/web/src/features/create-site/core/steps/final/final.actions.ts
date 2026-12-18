@@ -1,6 +1,3 @@
-import type { CreateDemoSiteDto } from "shared";
-import { createDemoSiteDtoSchema } from "shared";
-
 import { createAppAsyncThunk } from "@/app/store/appAsyncThunk";
 import { siteCreated } from "@/features/analytics/core/analyticsEvents";
 import { eventTracked } from "@/features/analytics/core/eventTracked.action";
@@ -30,33 +27,5 @@ export const customSiteSaved = createAppAsyncThunk(
 
     await extra.createSiteService.saveCustom(siteToCreate);
     void dispatch(eventTracked(siteCreated("custom")));
-  },
-);
-
-export const legacyDemoSiteSaved = createAppAsyncThunk(
-  "siteCreation/legacyDemoSiteSaved",
-  async (_, { getState, extra, dispatch }) => {
-    const { siteCreation, currentUser } = getState();
-    const siteData = deriveSiteDataFromCustomSteps(
-      {
-        ...siteCreation.initialSiteData,
-        isFriche: siteCreation.isFriche,
-        nature: siteCreation.nature,
-      },
-      siteCreation.custom.steps,
-    );
-
-    if (!currentUser.currentUser) {
-      throw new Error("Current user is missing");
-    }
-
-    const siteToCreate: CreateDemoSiteDto = createDemoSiteDtoSchema.parse({
-      ...siteData,
-      activity: siteData.agriculturalOperationActivity,
-      type: siteData.naturalAreaType,
-    });
-
-    await extra.createSiteService.saveDemo(siteToCreate);
-    void dispatch(eventTracked(siteCreated("demo")));
   },
 );
