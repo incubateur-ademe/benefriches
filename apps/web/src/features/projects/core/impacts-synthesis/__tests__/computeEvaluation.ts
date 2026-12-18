@@ -37,8 +37,8 @@ export const computeEvaluation = ({
     projectName: reconversionProject.name,
     relatedSiteId: reconversionProject.relatedSiteId,
     relatedSiteName: relatedSite.name,
-    isExpressSite: relatedSite.isExpressSite,
-    isExpressProject: reconversionProject.isExpressProject,
+    isDemoSite: relatedSite.isDemoSite,
+    isDemoProject: reconversionProject.isDemoProject,
     projectDevelopmentPlan:
       developmentPlan.type === "PHOTOVOLTAIC_POWER_PLANT"
         ? {

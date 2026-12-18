@@ -30,7 +30,7 @@ export default function ImpactsSynthesisPdfDocument({
 }: Props) {
   const [exportDate] = useState(() => formatDate(new Date()));
   // same rule as the detailed export
-  const withDemoWatermark = siteFeatures.isExpressSite || projectFeatures.isExpress;
+  const withDemoWatermark = siteFeatures.isDemoSite || projectFeatures.isDemo;
 
   return (
     <Document

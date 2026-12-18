@@ -147,7 +147,7 @@ export const selectImpactsPageViewData = createSelector(
     dataLoadingState: projectImpactsState.dataLoadingState.impacts,
     evaluationPeriod: projectImpactsState.evaluationPeriod,
     displayImpactsAccuracyDisclaimer: displayImpactsAccuracyDisclaimer,
-    isDemo: projectImpactsState.contextData?.isExpressProject ?? false,
+    isDemo: projectImpactsState.contextData?.isDemoProject ?? false,
     siteId: projectImpactsState.contextData?.relatedSiteId ?? "",
   }),
 );

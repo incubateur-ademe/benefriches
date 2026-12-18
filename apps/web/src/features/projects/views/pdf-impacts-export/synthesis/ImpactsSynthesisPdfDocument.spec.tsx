@@ -245,23 +245,23 @@ describe("ImpactsSynthesisPdfDocument", () => {
 
   describe("demo watermark", () => {
     const watermarkCases = [
-      { case: "an express site", isExpressSite: true, isExpress: false, expected: 2 },
-      { case: "an express project", isExpressSite: false, isExpress: true, expected: 2 },
+      { case: "a demo site", isDemoSite: true, isDemo: false, expected: 2 },
+      { case: "a demo project", isDemoSite: false, isDemo: true, expected: 2 },
       {
         case: "a custom project on a custom site",
-        isExpressSite: false,
-        isExpress: false,
+        isDemoSite: false,
+        isDemo: false,
         expected: 0,
       },
     ];
 
-    for (const { case: name, isExpressSite, isExpress, expected } of watermarkCases) {
+    for (const { case: name, isDemoSite, isDemo, expected } of watermarkCases) {
       it(`marks ${expected} pages as a demo evaluation for ${name}`, () => {
         const document = (
           <ImpactsSynthesisPdfDocument
             synthesis={urbanProjectOnRailwayFriche.synthesis}
-            siteFeatures={{ ...urbanProjectOnRailwayFriche.siteFeatures, isExpressSite }}
-            projectFeatures={{ ...urbanProjectOnRailwayFriche.projectFeatures, isExpress }}
+            siteFeatures={{ ...urbanProjectOnRailwayFriche.siteFeatures, isDemoSite }}
+            projectFeatures={{ ...urbanProjectOnRailwayFriche.projectFeatures, isDemo }}
           />
         );
 
@@ -813,7 +813,7 @@ describe("ImpactsSynthesisPdfDocument", () => {
             id: "d3f6a8b0-4c57-4e91-8a24-8f6c3d5e7a05",
             nature: "URBAN_ZONE",
             urbanZoneType: "ECONOMIC_ACTIVITY_ZONE",
-            isExpressSite: false,
+            isDemoSite: false,
             name: "Ancienne zone d'activités des Trois Rivières",
             address: "",
             ownerName: "Communauté d'agglomération",
@@ -825,7 +825,7 @@ describe("ImpactsSynthesisPdfDocument", () => {
           projectFeatures={{
             id: "e5a7b9c1-6d68-4fa2-9b35-9a7d4e6f8b06",
             name: "Parc des Trois Rivières",
-            isExpress: false,
+            isDemo: false,
             developmentPlan: {
               type: "URBAN_PROJECT",
               buildingsFloorAreaDistribution: {},

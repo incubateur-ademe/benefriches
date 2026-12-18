@@ -8,7 +8,7 @@ export const photovoltaicProjectOnFricheEvaluation = computeEvaluation({
     id: "1b521325-ee61-40fb-8462-e01669ac767b",
     name: "Centrale solaire des Forges",
     relatedSiteId: "68382abb-3a81-45e6-8af4-913767a28141",
-    isExpressProject: false,
+    isDemoProject: false,
     involvesReinstatement: false,
     reinstatementExpenses: [],
     financialAssistanceRevenues: [],
@@ -40,7 +40,7 @@ export const photovoltaicProjectOnFricheEvaluation = computeEvaluation({
     name: "Friche des Forges",
     nature: "FRICHE",
     fricheActivity: "INDUSTRY",
-    isExpressSite: false,
+    isDemoSite: false,
     surfaceArea: 14000,
     soilsDistribution: {
       MINERAL_SOIL: 1000,

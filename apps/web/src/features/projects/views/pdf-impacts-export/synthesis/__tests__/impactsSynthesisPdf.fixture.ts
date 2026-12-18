@@ -129,7 +129,7 @@ export const urbanProjectOnRailwayFriche: ImpactsSynthesisPdfFixture = {
     id: "8f4a3c1e-6b0d-4f6a-9d57-2f1f7c1c7a01",
     nature: "FRICHE",
     fricheActivity: "RAILWAY",
-    isExpressSite: false,
+    isDemoSite: false,
     name: "Friche ferroviaire de Segré",
     address: "Segré-en-Anjou Bleu",
     ownerName: "SNCF Réseau",
@@ -142,7 +142,7 @@ export const urbanProjectOnRailwayFriche: ImpactsSynthesisPdfFixture = {
   projectFeatures: {
     id: "3d2b8a47-91c5-4e0b-8a6f-5c2d9e7b1f02",
     name: "Quartier de la gare",
-    isExpress: false,
+    isDemo: false,
     developmentPlan: {
       type: "URBAN_PROJECT",
       developerName: "Segré Aménagement",
@@ -250,7 +250,7 @@ export const photovoltaicProjectOnFarmland: ImpactsSynthesisPdfFixture = {
     id: "b7c9d2e4-0a13-4c58-8e2f-6d4a1b3c5e03",
     nature: "AGRICULTURAL_OPERATION",
     agriculturalOperationActivity: "CEREALS_AND_OILSEEDS_CULTIVATION",
-    isExpressSite: true,
+    isDemoSite: true,
     name: "Exploitation agricole des Grands Champs",
     address: "Chemin des Grands Champs, 36100 Issoudun",
     ownerName: "Commune d'Issoudun",
@@ -267,7 +267,7 @@ export const photovoltaicProjectOnFarmland: ImpactsSynthesisPdfFixture = {
   projectFeatures: {
     id: "c1e5f7a9-2b46-4d80-9f13-7e5b2c4d6f04",
     name: "Centrale photovoltaïque",
-    isExpress: true,
+    isDemo: true,
     developmentPlan: {
       type: "PHOTOVOLTAIC_POWER_PLANT",
       electricalPowerKWc: 4500,
@@ -364,7 +364,7 @@ export const photovoltaicProjectOnIndustrialFriche: ImpactsSynthesisPdfFixture =
     id: "f2a4c6e8-1b35-4d79-8c02-4e6a8c0e2a07",
     nature: "FRICHE",
     fricheActivity: "INDUSTRY",
-    isExpressSite: false,
+    isDemoSite: false,
     name: "Friche industrielle des Forges",
     address: "Rue des Forges, 18100 Vierzon",
     ownerName: "Commune de Vierzon",
@@ -383,7 +383,7 @@ export const photovoltaicProjectOnIndustrialFriche: ImpactsSynthesisPdfFixture =
   projectFeatures: {
     id: "a9c1e3f5-7b24-4c68-9d03-5f7b9d1f3b08",
     name: "Centrale solaire des Forges",
-    isExpress: false,
+    isDemo: false,
     developmentPlan: {
       type: "PHOTOVOLTAIC_POWER_PLANT",
       developerName: "Solaire du Berry",
@@ -462,7 +462,7 @@ export const sparseEvaluation: ImpactsSynthesisPdfFixture = {
   siteFeatures: {
     id: "d3f6a8b0-4c57-4e91-8a24-8f6c3d5e7a05",
     nature: "URBAN_ZONE",
-    isExpressSite: false,
+    isDemoSite: false,
     name: "Ancienne zone d'activités des Trois Rivières",
     address: "",
     ownerName: "Communauté d'agglomération",
@@ -474,7 +474,7 @@ export const sparseEvaluation: ImpactsSynthesisPdfFixture = {
   projectFeatures: {
     id: "e5a7b9c1-6d68-4fa2-9b35-9a7d4e6f8b06",
     name: "Renaturation et création d'un parc urbain sur l'ancienne zone d'activités des Trois Rivières",
-    isExpress: false,
+    isDemo: false,
     developmentPlan: {
       type: "URBAN_PROJECT",
       buildingsFloorAreaDistribution: {},
