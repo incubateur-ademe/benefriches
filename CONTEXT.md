@@ -34,6 +34,11 @@ _UI wording (FR)_: « Sols » ; types « Bâtiments », « Sols imperméabilisé
 An estimate of how well the site suits each possible project type, ranking them from most to least suitable (`mutability`, `compatibilityScore`).
 _UI wording (FR)_: « évaluation de la mutabilité du site » ; levels « Très favorable », « Favorable », « Correct », « Défavorable »
 
+**Demo site**:
+A site whose characteristics Bénéfriches fills in automatically, from values typical of its nature and location, instead of the user entering them.
+_UI wording (FR)_: « Site démo »
+_Avoid_: Express site
+
 ### Projects
 
 **Reconversion project**:
@@ -48,13 +53,40 @@ _UI wording (FR)_: « Projet urbain » ; categories « Centralité urbaine », �
 A project that produces solar electricity on the site (`PHOTOVOLTAIC_POWER_PLANT`).
 _UI wording (FR)_: « Centrale photovoltaïque »
 
+**Demo project**:
+A reconversion project whose characteristics Bénéfriches fills in automatically from typical values, instead of the user entering them; it cannot be edited.
+_UI wording (FR)_: « Projet démo »
+_Avoid_: Express project
+
 **Project phase**:
 The stage the project has reached: setup, planning, design, construction or completed (`projectPhase`).
 _UI wording (FR)_: « Montage / Développement », « Programmation », « Conception / Ingénierie », « Réalisation / Construction », « Projet achevé », « Autre/Ne sait pas »
 
+**Reinstatement**:
+The works that make a friche fit for its project: demolition, asbestos removal, waste collection, remediation, deimpermeabilization and sustainable soils reinstatement. Its costs are the main expense of a friche project's economic balance (`reinstatement`).
+_UI wording (FR)_: « remise en état de la friche »
+
 **Economic balance**:
 The difference between the revenues (resale, subsidies, rents…) and the expenses (site purchase, reinstatement, works, operation) needed to carry out the project, in euros (`economicBalance`).
 _UI wording (FR)_: « bilan de l'opération » ; view « Analyse coût-bénéfices »
+
+### Stakeholders
+
+**Developer**:
+The organization carrying out the project, who prepares the site and hands it over; in a demo project, the local authority that currently owns the site (`projectDeveloper`).
+_UI wording (FR)_: « Aménageur »
+
+**Site owner**:
+The current owner of the site; the future site owner is whoever the developer transfers the land to for the project (`siteOwner`, `futureSiteOwner`).
+_UI wording (FR)_: « Propriétaire actuel », « Futur propriétaire du site »
+
+**Future operator**:
+The organization that operates the site once the project is built, when different from the owner (`futureOperator`).
+_UI wording (FR)_: « Futur exploitant »
+
+**Reinstatement contract owner**:
+The organization that commissions the reinstatement works; in a demo project, the developer (`reinstatementContractOwner`).
+_UI wording (FR)_: « Maître d'ouvrage des travaux de remise en état de la friche »
 
 ### Impacts
 
@@ -71,12 +103,20 @@ The number of years over which impacts are calculated (`evaluationPeriod`).
 _UI wording (FR)_: « durée d'évaluation »
 
 **Impact family**:
-One of the six groupings of impacts: economic for the local authority, economic for residents, monetized social and environmental for society, then non-monetized social and environmental.
+One of the six groupings of impacts: economic for the local authority, economic for residents and monetized social and environmental for society (together the **socio-economic impacts**), then non-monetized social and environmental.
 _UI wording (FR)_: « Impacts économiques », « Impacts sociaux », « Impacts environnementaux »
 
 **Monetization**:
 Converting a non-market effect (avoided CO₂, services provided by soils…) into a euro value so it can be compared with other costs and benefits.
 _UI wording (FR)_: « impact monétarisé », « monétarisation »
+
+**Socio-economic impacts**:
+The monetized impacts, shown in three groups by who bears them: the local authority, local residents, and society as a whole. They are the first three **impact families**; the non-monetized social and environmental families are not socio-economic impacts (`socioEconomicImpacts`).
+_UI wording (FR)_: « Impacts socio-économiques » ; groups « pour la collectivité locale », « pour les riverains », « pour la société française et mondiale »
+
+**Ecosystem services**:
+The benefits society draws from the site's soils, monetized as a socio-economic impact for society: pollination, water cycle, soil erosion regulation, CO₂ storage, leisure in nature… (`ecosystemServices`).
+_UI wording (FR)_: « Services écosystémiques »
 
 **Cost-benefit analysis**:
 The comparison, in euros and over the evaluation period, of the project against the statu quo for each stakeholder concerned.
@@ -100,5 +140,6 @@ _Avoid_: « summary » for the synthesis
 
 - A **site** has a nature: **Friche**, **Agricultural operation**, **Natural area** or **Urban zone**.
 - A **reconversion project** is carried out on a **site** and compared with its **statu quo**.
+- A **reconversion project** involves **stakeholders**; **reinstatement** applies to a **friche** and feeds the **economic balance**.
 - **Impacts** come from the difference between the project's **soils distribution** and the site's.
 - The **development score** is computed from the **impacts** and the data entered in the forms.
