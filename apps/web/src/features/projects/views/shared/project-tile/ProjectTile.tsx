@@ -7,8 +7,8 @@ import classNames from "@/shared/views/clsx";
 import useDuplicateProject from "@/shared/views/project/useDuplicateProject";
 
 import DemoProjectTooltipBadge from "../project-badge/DemoProjectBadge";
+import { getProjectTypePictogram } from "../projectTypePictogram";
 import ProjectTileMenu from "./ProjectTileMenu";
-import { getProjectTypePictogram } from "./projectTypePictogram";
 import { TILE_SHELL_CLASSES } from "./tileShell";
 
 type Props = {

@@ -4,10 +4,10 @@ import { sumListWithKey } from "shared";
 import type { AvoidedInactionCostsAnalysisDataView } from "@/features/projects/application/project-impacts/selectors/projectAvoidedCostsAnalysis.selectors";
 import type { ProjectDevelopmentPlanType } from "@/features/projects/core/projects.types";
 import Badge from "@/shared/views/components/Badge/Badge";
-import { getScenarioPictoUrl } from "@/shared/views/components/ProjectTile/scenarioType";
 import { getPictogramUrlForSiteNature } from "@/shared/views/siteNature";
 
 import TabExplanation from "../../project-page/tab-explanation/TabExplanation";
+import { getProjectTypePictogram } from "../../shared/projectTypePictogram";
 import ComparisionDetailsMonetaryRow from "../layout/ComparisionDetailsMonetaryRow";
 import ComparisonCell from "../layout/ComparisonCell";
 import ComparisonGrid from "../layout/ComparisonGrid";
@@ -59,7 +59,7 @@ export default function ProjectAvoidedInactionCosts({
       <ComparisonGrid>
         <ComparisonCell />
         <ScenarioHeader
-          pictoUrl={getScenarioPictoUrl(projectType)}
+          pictoUrl={getProjectTypePictogram(projectType).src}
           label={`Projet sur ${getTextForSiteNature(siteNature)}`}
         />
         <ScenarioHeader

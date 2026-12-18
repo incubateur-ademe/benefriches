@@ -1,7 +1,7 @@
 import classNames from "@/shared/views/clsx";
-import { getScenarioPictoUrl } from "@/shared/views/components/ProjectTile/scenarioType";
 
 import DemoProjectTooltipBadge from "../shared/project-badge/DemoProjectBadge";
+import { getProjectTypePictogram } from "../shared/projectTypePictogram";
 
 type Props = {
   siteCity: string;
@@ -27,7 +27,7 @@ export default function QuickImpactsEmbedViewTitle({ siteCity }: Props) {
           "sm:row-span-2",
           "w-[60px] h-[60px]",
         )}
-        src={getScenarioPictoUrl("URBAN_PROJECT")}
+        src={getProjectTypePictogram("URBAN_PROJECT").src}
         aria-hidden={true}
         alt=""
         width="60"

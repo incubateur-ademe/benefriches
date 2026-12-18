@@ -2,9 +2,9 @@ import type { SiteNature } from "shared";
 
 import type { ProjectDevelopmentPlanType } from "@/features/projects/core/projects.types";
 import DsfrDialogTitle from "@/shared/views/components/Dialog/DsfrDialogTitle";
-import { getScenarioPictoUrl } from "@/shared/views/components/ProjectTile/scenarioType";
 import { getPictogramUrlForSiteNature } from "@/shared/views/siteNature";
 
+import { getProjectTypePictogram } from "../../../shared/projectTypePictogram";
 // oxlint-disable-next-line no-unassigned-import
 import "./IntroModalSecondStepContent.css";
 
@@ -58,7 +58,7 @@ export default function Step1({ baseSiteNature, comparisonSiteNature, projectTyp
               className="text-5xl md:text-8xl gap-4 flex justify-center items-center"
             >
               <img
-                src={getScenarioPictoUrl(projectType)}
+                src={getProjectTypePictogram(projectType).src}
                 aria-hidden={true}
                 alt=""
                 width="92"
@@ -90,7 +90,7 @@ export default function Step1({ baseSiteNature, comparisonSiteNature, projectTyp
               className="text-5xl md:text-8xl gap-4 flex justify-center items-center"
             >
               <img
-                src={getScenarioPictoUrl(projectType)}
+                src={getProjectTypePictogram(projectType).src}
                 aria-hidden={true}
                 alt=""
                 width="92"

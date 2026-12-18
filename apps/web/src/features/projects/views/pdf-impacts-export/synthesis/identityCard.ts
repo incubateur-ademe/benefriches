@@ -9,7 +9,7 @@ import { getSiteNatureLabel } from "@/shared/core/label-mapping/siteNatureLabelM
 import { getLabelForSoilType } from "@/shared/core/label-mapping/soilTypeLabelMapping";
 import { getLabelForBuildingsUse } from "@/shared/core/urbanProject";
 
-import { getProjectTypePictogram } from "../../shared/project-tile/projectTypePictogram";
+import { getProjectTypePictogram } from "../../shared/projectTypePictogram";
 import { formatQuantity, formatSurfaceArea } from "./format";
 
 export type IdentityRow = { label: string; value: string };
