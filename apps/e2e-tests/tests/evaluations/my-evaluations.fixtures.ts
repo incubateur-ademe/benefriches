@@ -34,6 +34,7 @@ const CUSTOM_SITE_DATA: Omit<FricheCustomSiteDto, "id"> = {
   },
   yearlyExpenses: [],
   yearlyIncomes: [],
+  owner: { structureType: "municipality", name: "Mairie de Segré-en-Anjou Bleu" },
   name: "Friche ferroviaire de Segré",
 };
 
