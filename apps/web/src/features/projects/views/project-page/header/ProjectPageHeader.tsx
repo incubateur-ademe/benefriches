@@ -10,10 +10,10 @@ import type { ClassValue } from "@/shared/views/clsx";
 import classNames from "@/shared/views/clsx";
 import MenuItemButton from "@/shared/views/components/Menu/MenuItemButton";
 import { MENU_ITEMS_CLASSES } from "@/shared/views/components/Menu/classes";
-import { getScenarioPictoUrl } from "@/shared/views/components/ProjectTile/scenarioType";
 import { useIsSmallScreen } from "@/shared/views/hooks/useIsSmallScreen";
 
 import DemoProjectTooltipBadge from "../../shared/project-badge/DemoProjectBadge";
+import { getProjectTypePictogram } from "../../shared/projectTypePictogram";
 import ExportImpactsModal from "../export-impacts-modal/ExportModal";
 import { exportImpactsModal } from "../export-impacts-modal/createExportModal";
 
@@ -81,7 +81,7 @@ const ProjectPageHeader = ({
             "sm:row-start-1 sm:row-span-2",
             isSmallSize ? "w-15 h-15" : "md:w-18 md:h-18",
           )}
-          src={getScenarioPictoUrl(projectType)}
+          src={getProjectTypePictogram(projectType).src}
           aria-hidden={true}
           alt=""
           width="60"

@@ -3,12 +3,12 @@ import { sumListWithKey } from "shared";
 
 import type { AvoidedCostsUrbanSprawlAnalysisDataView } from "@/features/projects/application/project-impacts/selectors/projectAvoidedCostsAnalysis.selectors";
 import Badge from "@/shared/views/components/Badge/Badge";
-import { getScenarioPictoUrl } from "@/shared/views/components/ProjectTile/scenarioType";
 import LoadingSpinner from "@/shared/views/components/Spinner/LoadingSpinner";
 import { getPictogramUrlForSiteNature } from "@/shared/views/siteNature";
 
 import type { ProjectDevelopmentPlanType } from "../../../core/projects.types";
 import TabExplanation from "../../project-page/tab-explanation/TabExplanation";
+import { getProjectTypePictogram } from "../../shared/projectTypePictogram";
 import ComparisionDetailsMonetaryRow from "../layout/ComparisionDetailsMonetaryRow";
 import ComparisonCell from "../layout/ComparisonCell";
 import ComparisonGrid from "../layout/ComparisonGrid";
@@ -86,7 +86,7 @@ export default function ProjectAvoidedUrbanSprawlCosts({
         <ComparisonCell />
 
         <ScenarioHeader
-          pictoUrl={getScenarioPictoUrl(projectType)}
+          pictoUrl={getProjectTypePictogram(projectType).src}
           badge={!isFriche ? <UrbanSprawlBadge /> : undefined}
           label={
             <div>
