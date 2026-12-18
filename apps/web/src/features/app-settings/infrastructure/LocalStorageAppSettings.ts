@@ -15,13 +15,22 @@ const fromStoredAppSettings = ({
     ? appSettings
     : { ...appSettings, displayDemoSiteDisclaimer: displayExpressSiteDisclaimer };
 
+// A corrupt stored value must not prevent the app from booting: it is read when the store is created.
+const parseStoredAppSettings = (rawValue: string | null): StoredAppSettings => {
+  if (!rawValue) return {};
+  try {
+    const parsed: unknown = JSON.parse(rawValue);
+    return typeof parsed === "object" && parsed !== null ? (parsed as StoredAppSettings) : {};
+  } catch {
+    return {};
+  }
+};
+
 export class LocalStorageAppSettings implements AppSettingsGateway {
   getAll(): AppSettings {
-    const fromLocalStorage = localStorage.getItem(APP_SETTINGS_STORAGE_KEY);
-
-    const appSettings = fromLocalStorage
-      ? fromStoredAppSettings(JSON.parse(fromLocalStorage) as StoredAppSettings)
-      : {};
+    const appSettings = fromStoredAppSettings(
+      parseStoredAppSettings(localStorage.getItem(APP_SETTINGS_STORAGE_KEY)),
+    );
     return { ...DEFAULT_APP_SETTINGS, ...appSettings };
   }
 
