@@ -30,42 +30,8 @@ function renderWithProviders(ui: React.ReactElement) {
 
 describe("ExportImpactsModal", () => {
   // DSFR dialog renders content as hidden, so we need to use { hidden: true } option
-  it("should have 'Télécharger' button disabled when no format is selected", () => {
-    renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
-
-    const downloadButton = screen.getByRole("button", { name: "Télécharger", hidden: true });
-    expect(downloadButton).toBeDisabled();
-  });
-
-  it("should have Excel and Share link options disabled", async () => {
-    renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
-
-    const excelRadio = screen.getByRole("radio", { name: /Tableur Excel/, hidden: true });
-    expect(excelRadio).toBeDisabled();
-
-    const shareLinkRadio = screen.getByRole("radio", { name: /Lien à partager/, hidden: true });
-    expect(shareLinkRadio).toBeDisabled();
-  });
-
-  it("should show 'Suivant' button when PDF is selected on format selection step", async () => {
-    renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
-
-    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
-    fireEvent.click(pdfRadio);
-
-    await waitFor(() => {
-      expect(screen.getByRole("button", { name: "Suivant", hidden: true })).toBeInTheDocument();
-    });
-  });
-
   it("should select 'Synthèse' by default on PDF document step", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
-
-    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
-    fireEvent.click(pdfRadio);
-
-    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
-    fireEvent.click(nextButton);
 
     await waitFor(() => {
       expect(screen.getByRole("radio", { name: /^Synthèse/, hidden: true })).toBeChecked();
@@ -78,12 +44,6 @@ describe("ExportImpactsModal", () => {
   it("should not show section checkboxes when 'Synthèse' is selected", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
 
-    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
-    fireEvent.click(pdfRadio);
-
-    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
-    fireEvent.click(nextButton);
-
     await waitFor(() => {
       expect(screen.getByRole("radio", { name: /^Synthèse/, hidden: true })).toBeChecked();
     });
@@ -93,12 +53,6 @@ describe("ExportImpactsModal", () => {
 
   it("should have all checkboxes checked by default when 'Rapport détaillé' is selected", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
-
-    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
-    fireEvent.click(pdfRadio);
-
-    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
-    fireEvent.click(nextButton);
 
     const detailedReportRadio = await screen.findByRole("radio", {
       name: /^Rapport détaillé/,
@@ -121,12 +75,6 @@ describe("ExportImpactsModal", () => {
   it("should render the synthesis download only after clicking 'Générer le PDF'", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
 
-    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
-    fireEvent.click(pdfRadio);
-
-    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
-    fireEvent.click(nextButton);
-
     await waitFor(() => {
       expect(screen.getByRole("radio", { name: /^Synthèse/, hidden: true })).toBeChecked();
     });
@@ -145,12 +93,6 @@ describe("ExportImpactsModal", () => {
 
   it("should render PdfExportDownload only after clicking 'Générer le PDF' when 'Rapport détaillé' is selected", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
-
-    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
-    fireEvent.click(pdfRadio);
-
-    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
-    fireEvent.click(nextButton);
 
     const detailedReportRadio = await screen.findByRole("radio", {
       name: /^Rapport détaillé/,
@@ -179,12 +121,6 @@ describe("ExportImpactsModal", () => {
   it("should disable 'Générer le PDF' button when no sections are selected for 'Rapport détaillé'", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
 
-    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
-    fireEvent.click(pdfRadio);
-
-    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
-    fireEvent.click(nextButton);
-
     const detailedReportRadio = await screen.findByRole("radio", {
       name: /^Rapport détaillé/,
       hidden: true,
@@ -209,12 +145,6 @@ describe("ExportImpactsModal", () => {
   it("should keep 'Générer le PDF' button enabled for 'Synthèse' when no sections are selected", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
 
-    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
-    fireEvent.click(pdfRadio);
-
-    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
-    fireEvent.click(nextButton);
-
     const detailedReportRadio = await screen.findByRole("radio", {
       name: /^Rapport détaillé/,
       hidden: true,
@@ -238,12 +168,6 @@ describe("ExportImpactsModal", () => {
 
   it("should pass selected sections to PdfExportDownload after generation", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
-
-    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
-    fireEvent.click(pdfRadio);
-
-    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
-    fireEvent.click(nextButton);
 
     const detailedReportRadio = await screen.findByRole("radio", {
       name: /^Rapport détaillé/,
@@ -282,12 +206,6 @@ describe("ExportImpactsModal", () => {
   it("should reset the generated PDF when the selected document changes", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
 
-    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
-    fireEvent.click(pdfRadio);
-
-    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
-    fireEvent.click(nextButton);
-
     await waitFor(() => {
       expect(screen.getByRole("radio", { name: /^Synthèse/, hidden: true })).toBeChecked();
     });
@@ -307,34 +225,11 @@ describe("ExportImpactsModal", () => {
     expect(screen.getByRole("button", { name: "Générer le PDF", hidden: true })).toBeEnabled();
   });
 
-  it("should show 'Retour' button on PDF document step and go back to format selection", async () => {
+  it("should open directly on the PDF document choice with a cancel button", async () => {
     renderWithProviders(<ExportImpactsModal projectId="project-1" siteId="site-1" />);
 
-    const pdfRadio = screen.getByRole("radio", { name: "PDF", hidden: true });
-    fireEvent.click(pdfRadio);
-
-    const nextButton = screen.getByRole("button", { name: "Suivant", hidden: true });
-    fireEvent.click(nextButton);
-
-    await waitFor(() => {
-      expect(screen.getByRole("radio", { name: /^Synthèse/, hidden: true })).toBeInTheDocument();
-    });
-
-    // Should show "Retour" button instead of "Annuler"
-    expect(screen.getByRole("button", { name: "Retour", hidden: true })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Annuler", hidden: true })).not.toBeInTheDocument();
-
-    // Click "Retour" button
-    const backButton = screen.getByRole("button", { name: "Retour", hidden: true });
-    fireEvent.click(backButton);
-
-    // Should be back to format selection step
-    await waitFor(() => {
-      expect(screen.getByRole("radio", { name: "PDF", hidden: true })).toBeInTheDocument();
-    });
-
-    expect(
-      screen.queryByRole("radio", { name: /^Synthèse/, hidden: true }),
-    ).not.toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: /^Synthèse/, hidden: true })).toBeChecked();
+    expect(screen.getByRole("button", { name: "Annuler", hidden: true })).toBeInTheDocument();
+    expect(screen.queryByRole("radio", { name: "PDF", hidden: true })).not.toBeInTheDocument();
   });
 });

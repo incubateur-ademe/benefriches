@@ -16,7 +16,7 @@ import SynthesisPdfExportDownload from "./synthesis";
 type Props = {
   projectId: string;
   siteId: string;
-  onBack: () => void;
+  onCancel: () => void;
 };
 
 type ActionButtonProps = {
@@ -49,7 +49,7 @@ function ActionButton({
   );
 }
 
-export default function PdfExportStep({ projectId, siteId, onBack }: Props) {
+export default function PdfExportStep({ projectId, siteId, onCancel }: Props) {
   const [isDownloadAvailable, setIsDownloadAvailable] = useState(false);
   const [selectedDocument, setSelectedDocument] = useState<ImpactsExportDocument>("synthesis");
   const [selectedSections, setSelectedSections] = useState<PdfExportSectionSelection>(
@@ -93,8 +93,8 @@ export default function PdfExportStep({ projectId, siteId, onBack }: Props) {
       )}
       {/* we use a negative margin here to compensate Modal padding-bottom */}
       <div className="fr-btns-group fr-btns-group--right fr-btns-group--inline-lg mt-6 -mb-12">
-        <Button priority="secondary" onClick={onBack}>
-          Retour
+        <Button priority="secondary" onClick={onCancel}>
+          Annuler
         </Button>
         <ActionButton
           canGenerate={canGenerate}
