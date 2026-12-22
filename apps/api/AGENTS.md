@@ -16,7 +16,7 @@ The details live in path-scoped rules in `.claude/rules/api/`, which Claude load
 - Don't use `import type` for a class Nest injects by its type (a use case or adapter in a constructor): Nest reads constructor types from decorator metadata, a type-only import erases them, and DI fails at boot. That's why `typescript/consistent-type-imports` is off in api.
 - Logging: core code depends on the `AppLogger` port ([src/shared-kernel/logger.ts](src/shared-kernel/logger.ts)), wired in the module with `new NestJsAppLogger(SomeUseCase.name)`; adapters use Nest's `Logger`.
 - Name controllers `<feature>.controller.ts` and modules `<feature>.module.ts`: rules attach to these suffixes. Lint enforces the use case, event, `Sql*` and `InMemory*` file names.
-- Seed reference datasets (ALDO carbon storage, DVF commune stats, France Ruralités): [data/README.md](data/README.md).
+- Seed reference datasets (ALDO carbon storage, DVF commune stats, France Ruralités): [packages/reference-data/data/seeds/README.md](/packages/reference-data/data/seeds/README.md).
 
 ## Commands
 

@@ -20,8 +20,8 @@
     "test:integration": "node --import ./test/swc-esm-loader.mjs --import ./test/integration-per-test-hooks.ts --test-global-setup=./test/integration-global-setup.mts --test-concurrency=1 --test 'src/**/*.integration-spec.ts'",
     "test:integration:file": "node --import ./test/swc-esm-loader.mjs --import ./test/integration-per-test-hooks.ts --test-global-setup=./test/integration-global-setup.mts --test-concurrency=1 --test",
     "lint": "oxlint",
-    "format": "prettier --write --cache \"./**/*.{js,jsx,ts,tsx,css,md,json}\" src/ test/ data/",
-    "format:check": "prettier --check --cache  \"./**/*.{js,jsx,ts,tsx,css,md,json}\" src/ test/ data/",
+    "format": "prettier --write --cache \"./**/*.{js,jsx,ts,tsx,css,md,json}\" src/ test/",
+    "format:check": "prettier --check --cache  \"./**/*.{js,jsx,ts,tsx,css,md,json}\" src/ test/",
     "knex": "tsx node_modules/knex/bin/cli.js",
     "knex:new-migration": "pnpm knex migrate:make -x ts --knexfile=src/shared-kernel/adapters/sql-knex/knexfile.ts",
     "knex:migrate-latest": "pnpm knex migrate:latest --knexfile=src/shared-kernel/adapters/sql-knex/knexfile.ts",
@@ -72,6 +72,7 @@
     "reflect-metadata": "~0.2.2",
     "rxjs": "~7.8.2",
     "shared": "workspace:^",
+    "@benefriches/reference-data": "workspace:*",
     "uuid": "~14.0.3",
     "zod": "~4.6.7"
   }

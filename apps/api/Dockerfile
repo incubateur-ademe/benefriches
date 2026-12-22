@@ -29,6 +29,7 @@ COPY pnpm-lock.yaml pnpm-workspace.yaml ./
 # .tooling holds tsconfig.base.json, extended by packages/shared during its build.
 COPY .tooling ./.tooling/
 COPY packages/shared/package.json ./packages/shared/package.json
+COPY packages/reference-data/package.json ./packages/reference-data/package.json
 COPY apps/api/package.json ./apps/api/package.json
 # Install only the projects present on disk (root + shared + api). Absent
 # importer dirs (apps/web, apps/e2e-tests) are simply not enumerated by pnpm,
@@ -42,12 +43,13 @@ COPY apps/api/package.json ./apps/api/package.json
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --frozen-lockfile --filter=api...
 
-# Build stage - build shared package and API from source.
+# Build stage - build shared, reference data packages and API from source.
 FROM dev-deps AS build
 COPY packages/shared ./packages/shared
+COPY packages/reference-data ./packages/reference-data
 COPY apps/api ./apps/api
 # Build shared first (api depends on packages/shared/dist), then the API.
-RUN pnpm --filter shared build && pnpm --filter=api build
+RUN pnpm --filter shared build && pnpm --filter reference-data build && pnpm --filter=api build
 
 # Runtime stage
 FROM base AS runtime
@@ -63,11 +65,14 @@ COPY --from=dev-deps /app/apps/api/node_modules ./apps/api/node_modules
 COPY --from=build /app/packages/shared/dist ./packages/shared/dist
 COPY --from=build /app/packages/shared/package.json ./packages/shared/
 
+# Built reference-data package
+COPY --from=build /app/packages/reference-data/dist ./packages/reference-data/dist
+COPY --from=build /app/packages/reference-data/package.json ./packages/reference-data/
+# Data files (CSV) consumed by seeds + carbon-storage/city-stats features.
+COPY --from=build /app/packages/reference-data/data/seeds ./packages/reference-data/data/seeds
+
 # Built API.
 COPY --from=build /app/apps/api/dist ./apps/api/dist
-
-# Data files (CSV) consumed by seeds + carbon-storage/city-stats features.
-COPY apps/api/data ./apps/api/dist/data
 
 # API package.json for workspace + script (pnpm knex:migrate-latest:js) resolution.
 COPY --from=build /app/apps/api/package.json ./apps/api/

@@ -156,7 +156,7 @@ export class SqlCarbonStorageQuery implements CarbonStorageQuery {
 
     // There is several value in db for forest_biomass with different level
     // of precision. We want to use the best value we can found.
-    // See data/README.md
+    // See packages/reference-data/seeds/aldo/README.md
     const deadForestBiomass = filterCarbonStorageByLocalisationPriority(
       result.filter(({ reservoir }) => reservoir === "dead_forest_biomass"),
     );
@@ -165,7 +165,7 @@ export class SqlCarbonStorageQuery implements CarbonStorageQuery {
     );
 
     // Litter biomass for forest is a constant value standing for the average value in France
-    // See data/README.md
+    // See packages/reference-data/seeds/aldo/README.md
     const litterBiomass = getForestLitterCarbonStorage(soilCategories);
 
     return [

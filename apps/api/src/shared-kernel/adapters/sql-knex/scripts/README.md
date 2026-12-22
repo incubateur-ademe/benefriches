@@ -34,7 +34,7 @@ npx tsx src/shared-kernel/adapters/sql-knex/scripts/initialize-or-update-city-st
 scalingo --region osc-secnum-fr1 --app benefriches-api-production run "node apps/api/dist/src/shared-kernel/adapters/sql-knex/scripts/initialize-or-update-city-stats.js"
 ```
 
-Les données sont issues du fichier [/data/city-stats/cityStats.csv](./../../../../../data/city-stats/cityStats.csv), généré grâce au script [/data/city-stats/build-city-stats-csv.ts](./../../../../../data/city-stats/build-city-stats-csv.ts)
+Les données sont issues du fichier [/packages/reference-data/city-stats/cityStats.csv](/packages/reference-data/data/seeds/city-stats/cityStats.csv), généré grâce au script [/packages/reference-data/data/seeds/city-stats/build-city-stats-csv.ts](/packages/reference-data/data/seeds/city-stats/build-city-stats-csv.ts)
 
 ## initialize-or-update-cities
 

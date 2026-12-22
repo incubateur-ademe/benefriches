@@ -1,14 +1,12 @@
 import fs from "node:fs";
-import path from "node:path";
 import readline from "node:readline";
+import { fileURLToPath } from "node:url";
 
 import { SqlCity } from "../tableTypes";
 
-const currentFileDir = import.meta.dirname;
-const apiRootDir =
-  currentFileDir.split(`${path.sep}apps${path.sep}api${path.sep}`)[0] +
-  `${path.sep}apps${path.sep}api`;
-const CITIES_CSV_PATH = path.resolve(apiRootDir, "data/cities/sqlCities.csv");
+const CITIES_CSV_PATH = fileURLToPath(
+  import.meta.resolve("@benefriches/reference-data/seeds/cities/sqlCities.csv"),
+);
 
 const HEADER = [
   "city_code",

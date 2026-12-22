@@ -19,7 +19,6 @@
         "src/**/ademe-csv-import/scripts/*.ts",
         "src/shared-kernel/adapters/sql-knex/{migrations,seeds,scripts}/*.ts",
         "src/shared-kernel/adapters/sql-knex/knexfile.ts",
-        "data/**/*.ts",
         "src/main.ts"
       ],
       "ignoreDependencies": [
@@ -38,6 +37,7 @@
       ]
     },
     "packages/shared": {},
+    "packages/reference-data": {},
     "packages/release-notes": {}
   },
   "ignoreIssues": {

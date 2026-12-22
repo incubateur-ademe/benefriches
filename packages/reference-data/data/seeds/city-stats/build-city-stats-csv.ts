@@ -46,7 +46,17 @@ export type Commune = {
 
 export const CITY_ARRONDISSEMENTS: Record<string, string[]> = {
   // Lyon
-  "69123": ["69381", "69382", "69383", "69384", "69385", "69386", "69387", "69388", "69389"],
+  "69123": [
+    "69381",
+    "69382",
+    "69383",
+    "69384",
+    "69385",
+    "69386",
+    "69387",
+    "69388",
+    "69389",
+  ],
   // Paris
   "75056": [
     "75101",
@@ -91,9 +101,14 @@ export const CITY_ARRONDISSEMENTS: Record<string, string[]> = {
   ],
 } as const;
 
-export const ARRONDISSEMENTS_CITY_CODES = new Set(Object.values(CITY_ARRONDISSEMENTS).flat());
+export const ARRONDISSEMENTS_CITY_CODES = new Set(
+  Object.values(CITY_ARRONDISSEMENTS).flat(),
+);
 
-const exportResults = (stats: CommuneStats[], filename = "cityStats.csv"): string => {
+const exportResults = (
+  stats: CommuneStats[],
+  filename = "cityStats.csv",
+): string => {
   const outputPath = path.join(import.meta.dirname, filename);
 
   // Créer le contenu CSV
@@ -156,7 +171,9 @@ const fetchArrondissement = (codeInsee: string): Promise<Commune> => {
 };
 
 const addArrondissements = async (communes: Commune[]): Promise<Commune[]> => {
-  console.log(" 🏙️ Récupération des arrondissements de Paris, Marseille et Lyon...");
+  console.log(
+    " 🏙️ Récupération des arrondissements de Paris, Marseille et Lyon...",
+  );
 
   const arrondissements: Commune[] = [];
   let addedCount = 0;
@@ -186,7 +203,8 @@ const addArrondissements = async (communes: Commune[]): Promise<Commune[]> => {
 const fetchCommunes = (): Promise<Commune[]> => {
   console.log(" 📍 Récupération de la liste des communes depuis l'API Géo...");
 
-  const url = "https://geo.api.gouv.fr/communes?fields=nom,code,population,surface&format=json";
+  const url =
+    "https://geo.api.gouv.fr/communes?fields=nom,code,population,surface&format=json";
 
   return new Promise((resolve, reject) => {
     https
@@ -233,7 +251,9 @@ const generateAboutFile = (
   const readmePath = path.join(import.meta.dirname, "README.md");
 
   // Compter les arrondissements
-  const arrondissements = stats.filter((s) => ARRONDISSEMENTS_CITY_CODES.has(s.city_code));
+  const arrondissements = stats.filter((s) =>
+    ARRONDISSEMENTS_CITY_CODES.has(s.city_code),
+  );
 
   const readmeContent = `# Génération des statistiques communales françaises
 
@@ -365,7 +385,9 @@ const main = async () => {
 
     const anctStats = await readAnctRawRows();
 
-    const stats = dvfStats.map((item) => Object.assign(item, anctStats.get(item.city_code)));
+    const stats = dvfStats.map((item) =>
+      Object.assign(item, anctStats.get(item.city_code)),
+    );
 
     const missingAnctPopulation = stats.filter(
       (item) => item.anct_taux_annuel_evol_population_2016_2022 === undefined,

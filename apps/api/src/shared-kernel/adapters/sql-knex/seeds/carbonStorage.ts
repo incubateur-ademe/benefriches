@@ -1,14 +1,16 @@
 import type { Knex } from "knex";
 import fs from "node:fs";
-import path from "node:path";
 import readline from "node:readline";
+import { fileURLToPath } from "node:url";
 
 import {
   CarbonStorage,
   CarbonStorageProps,
 } from "./../../../../carbon-storage/core/models/carbonStorage";
 
-const dataPath = path.resolve(import.meta.dirname, "./../../../../../data/aldo/carbonStorage.csv");
+const dataPath = fileURLToPath(
+  import.meta.resolve("@benefriches/reference-data/seeds/aldo/carbonStorage.csv"),
+);
 const HEADER = "reservoir,soil_category,stock_tC_by_ha,localisation_category,localisation_code";
 
 const readCsvData = () => {

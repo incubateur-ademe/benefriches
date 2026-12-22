@@ -1,14 +1,12 @@
 import fs from "node:fs";
-import path from "node:path";
 import readline from "node:readline";
+import { fileURLToPath } from "node:url";
 
 import { CityStats } from "../tableTypes";
 
-const currentFileDir = import.meta.dirname;
-const apiRootDir =
-  currentFileDir.split(`${path.sep}apps${path.sep}api${path.sep}`)[0] +
-  `${path.sep}apps${path.sep}api`;
-const CSV_PATH = path.resolve(apiRootDir, "data/city-stats/cityStats.csv");
+const CSV_PATH = fileURLToPath(
+  import.meta.resolve("@benefriches/reference-data/seeds/city-stats/cityStats.csv"),
+);
 
 export const readCityStatsCsvData = () => {
   const HEADER =

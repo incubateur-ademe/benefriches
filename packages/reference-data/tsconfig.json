@@ -1,0 +1,17 @@
+{
+  "extends": "../../.tooling/tsconfig.base.json",
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "preserve",
+    "lib": ["es2024"],
+    "moduleDetection": "force",
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true,
+    "declarationMap": true,
+    "removeComments": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["node"]
+  },
+  "include": ["src"]
+}

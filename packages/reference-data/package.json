@@ -1,0 +1,43 @@
+{
+  "name": "@benefriches/reference-data",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "files": [
+    "dist",
+    "data/seeds"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./seeds/*": "./data/seeds/*"
+  },
+  "main": "./dist/index.cjs",
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "node --import=tsx --test 'src/**/*.spec.ts'",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "format": "prettier --write --cache \"./**/*.{js,ts,md,json}\" src/",
+    "format:check": "prettier --check --cache  \"./**/*.{js,ts,md,json}\" src/"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "zod": "~4.6.7"
+  },
+  "devDependencies": {
+    "tsdown": "^0.23.7",
+    "@types/node": "^26.6.6",
+    "tsx": "~4.23.13"
+  }
+}

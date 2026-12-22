@@ -71,7 +71,7 @@ pnpm --filter api knex:migrate-latest # lancement des migrations
 pnpm --filter api knex:seed-run # chargement des données nécessaires à l'application
 ```
 
-Les jeux de données de référence chargés par les seeds sont documentés dans [`apps/api/data/`](./apps/api/data/README.md).
+Les jeux de données de référence chargés par les seeds sont documentés dans [`packages/reference-data/data/seeds`](/packages/reference-data/data/seeds/README.md).
 
 ### Lancement de l'application en mode développement
 

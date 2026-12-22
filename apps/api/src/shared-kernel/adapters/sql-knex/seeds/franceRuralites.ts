@@ -3,7 +3,7 @@ import type { Knex } from "knex";
 import { readFranceRuralitesCsvData } from "../scripts/read-france-ruralites-csv";
 
 // Imports the rural communes from the official France Ruralités Revitalisation
-// list. Data source + format: see apps/api/data/france-ruralites/README.md
+// list. Data source + format: see packages/reference-data/seeds/france-ruralites/README.md
 export async function seed(knex: Knex): Promise<void> {
   // Deletes ALL existing entries
   await knex("france_ruralites").del();

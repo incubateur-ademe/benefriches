@@ -4,7 +4,10 @@ import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
 
-const ALDO_CITIES_PATH = path.resolve(import.meta.dirname, "../aldo/cities.csv");
+const ALDO_CITIES_PATH = path.resolve(
+  import.meta.dirname,
+  "../aldo/cities.csv",
+);
 
 const ADEME_COMMUNES__DIRECT_URL = `https://data-interne.ademe.fr/data-fair/api/v1/datasets/geo-communes/data-files/GEO06_COMMUNES.csv`;
 
@@ -13,27 +16,29 @@ const ZONAGE_ABC_TABULAR_API_URL = `https://tabular-api.data.gouv.fr/api/resourc
 
 // Arrondissements municipaux de Paris / Lyon / Marseille
 // Absents de ZONAGE_ABC_TABULAR_API_URL
-const PARIS_LYON_MARSEILLE_ARRONDISSEMENTS: { mainCode: string; arrondissementCodes: string[] }[] =
-  [
-    {
-      mainCode: "75056", // Paris
-      arrondissementCodes: Array.from(
-        { length: 20 },
-        (_, i) => `751${String(i + 1).padStart(2, "0")}`,
-      ),
-    },
-    {
-      mainCode: "69123", // Lyon
-      arrondissementCodes: Array.from({ length: 9 }, (_, i) => `6938${i + 1}`),
-    },
-    {
-      mainCode: "13055", // Marseille
-      arrondissementCodes: Array.from(
-        { length: 16 },
-        (_, i) => `132${String(i + 1).padStart(2, "0")}`,
-      ),
-    },
-  ];
+const PARIS_LYON_MARSEILLE_ARRONDISSEMENTS: {
+  mainCode: string;
+  arrondissementCodes: string[];
+}[] = [
+  {
+    mainCode: "75056", // Paris
+    arrondissementCodes: Array.from(
+      { length: 20 },
+      (_, i) => `751${String(i + 1).padStart(2, "0")}`,
+    ),
+  },
+  {
+    mainCode: "69123", // Lyon
+    arrondissementCodes: Array.from({ length: 9 }, (_, i) => `6938${i + 1}`),
+  },
+  {
+    mainCode: "13055", // Marseille
+    arrondissementCodes: Array.from(
+      { length: 16 },
+      (_, i) => `132${String(i + 1).padStart(2, "0")}`,
+    ),
+  },
+];
 
 const OUTPUT_PATH = path.resolve(import.meta.dirname, "./sqlCities.csv");
 
@@ -79,7 +84,9 @@ type MergedRecord = {
 export const readLines = (filePath: string): Promise<string[]> => {
   return new Promise((resolve, reject) => {
     const lines: string[] = [];
-    const rl = readline.createInterface({ input: fs.createReadStream(filePath, "utf-8") });
+    const rl = readline.createInterface({
+      input: fs.createReadStream(filePath, "utf-8"),
+    });
     rl.on("line", (line) => lines.push(line));
     rl.on("error", reject);
     rl.on("close", () => {
@@ -96,9 +103,11 @@ const splitCommaList = (value: string | undefined): string[] => {
     .filter((v) => v !== "");
 };
 
-const stripBom = (text: string): string => (text.charCodeAt(0) === 0xfeff ? text.slice(1) : text);
+const stripBom = (text: string): string =>
+  text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
 
-const splitLines = (text: string): string[] => text.split(/\r\n|\n|\r/).filter((l) => l.length > 0);
+const splitLines = (text: string): string[] =>
+  text.split(/\r\n|\n|\r/).filter((l) => l.length > 0);
 
 const detectDelimiter = (headerLine: string): "," | ";" => {
   const commaCount = (headerLine.match(/,/g) ?? []).length;
@@ -150,8 +159,12 @@ const fetchCsv = async (url: string, label: string): Promise<string> => {
   try {
     return await fetchCsvText(url, label);
   } catch (err) {
-    console.warn(`⚠️  ${label} : échec via ${url} (${(err as Error).message ?? err})...`);
-    throw err instanceof Error ? err : new Error(`Impossible de récupérer ${label}`);
+    console.warn(
+      `⚠️  ${label} : échec via ${url} (${(err as Error).message ?? err})...`,
+    );
+    throw err instanceof Error
+      ? err
+      : new Error(`Impossible de récupérer ${label}`);
   }
 };
 
@@ -232,7 +245,10 @@ const COMMUNES_FALLBACK_COLUMN_INDEXES = {
 
 const readCommunesVilles = async (): Promise<{
   communesOuArrondissementActifsMap: Map<string, CommuneRecord>;
-  communesDeleguesOrInactivesRefMap: Map<string, { name: string; cityCode: string }[]>;
+  communesDeleguesOrInactivesRefMap: Map<
+    string,
+    { name: string; cityCode: string }[]
+  >;
 }> => {
   const rawText = await fetchCsv(
     ADEME_COMMUNES__DIRECT_URL,
@@ -240,14 +256,22 @@ const readCommunesVilles = async (): Promise<{
   );
   const lines = splitLines(rawText);
   if (lines.length === 0)
-    throw new Error("Référentiel communes et arrondissements de France : fichier vide");
+    throw new Error(
+      "Référentiel communes et arrondissements de France : fichier vide",
+    );
 
   const delimiter = detectDelimiter(lines[0]!);
-  const header = parseCsvLine(lines[0]!, delimiter).map((h) => h.trim().toLowerCase());
+  const header = parseCsvLine(lines[0]!, delimiter).map((h) =>
+    h.trim().toLowerCase(),
+  );
 
-  const columnIndex = (name: keyof typeof COMMUNES_FALLBACK_COLUMN_INDEXES): number => {
+  const columnIndex = (
+    name: keyof typeof COMMUNES_FALLBACK_COLUMN_INDEXES,
+  ): number => {
     const foundIndex = header.indexOf(name);
-    return foundIndex >= 0 ? foundIndex : COMMUNES_FALLBACK_COLUMN_INDEXES[name];
+    return foundIndex >= 0
+      ? foundIndex
+      : COMMUNES_FALLBACK_COLUMN_INDEXES[name];
   };
 
   const col = {
@@ -261,7 +285,10 @@ const readCommunesVilles = async (): Promise<{
   };
 
   const communesOuArrondissementActifsMap = new Map<string, CommuneRecord>();
-  const communesDeleguesOrInactivesRefMap = new Map<string, { name: string; cityCode: string }[]>();
+  const communesDeleguesOrInactivesRefMap = new Map<
+    string,
+    { name: string; cityCode: string }[]
+  >();
 
   for (const line of lines.slice(1)) {
     const fields = parseCsvLine(line, delimiter);
@@ -274,7 +301,8 @@ const readCommunesVilles = async (): Promise<{
       const cityCodeRef = fields[col.dcoe_c_code_pole]?.trim();
 
       if (cityCodeRef) {
-        const existing = communesDeleguesOrInactivesRefMap.get(cityCodeRef) ?? [];
+        const existing =
+          communesDeleguesOrInactivesRefMap.get(cityCodeRef) ?? [];
         communesDeleguesOrInactivesRefMap.set(
           cityCodeRef,
           existing.concat({
@@ -296,13 +324,19 @@ const readCommunesVilles = async (): Promise<{
   console.log(
     `--- Communes et arrondissements de France (ademe, avec DOM TOM) : ${communesOuArrondissementActifsMap.size} communes actives trouvées et ${communesDeleguesOrInactivesRefMap.size} communes avec communes déléguées ou inactives`,
   );
-  return { communesOuArrondissementActifsMap, communesDeleguesOrInactivesRefMap };
+  return {
+    communesOuArrondissementActifsMap,
+    communesDeleguesOrInactivesRefMap,
+  };
 };
 
 const ZONAGE_ABC_FALLBACK_COLUMN_INDEXES = { codgeo: 0, libgeo: 2, zonage: 3 };
 
 const readZonageAbc = async (): Promise<Map<string, ZonageAbcRecord>> => {
-  const rawText = await fetchCsv(ZONAGE_ABC_TABULAR_API_URL, "zonage ABC (data.gouv.fr)");
+  const rawText = await fetchCsv(
+    ZONAGE_ABC_TABULAR_API_URL,
+    "zonage ABC (data.gouv.fr)",
+  );
   const lines = splitLines(rawText);
   if (lines.length === 0) throw new Error("Zonage ABC : fichier vide");
 
@@ -311,12 +345,23 @@ const readZonageAbc = async (): Promise<Map<string, ZonageAbcRecord>> => {
 
   const codgeoIndex = header.findIndex((h) => h.toLowerCase() === "codgeo");
   const libgeoIndex = header.findIndex((h) => h.toLowerCase() === "libgeo");
-  const zonageIndex = header.findIndex((h) => h.toLowerCase().startsWith("zonage"));
+  const zonageIndex = header.findIndex((h) =>
+    h.toLowerCase().startsWith("zonage"),
+  );
 
   const col = {
-    codgeo: codgeoIndex >= 0 ? codgeoIndex : ZONAGE_ABC_FALLBACK_COLUMN_INDEXES.codgeo,
-    libgeo: libgeoIndex >= 0 ? libgeoIndex : ZONAGE_ABC_FALLBACK_COLUMN_INDEXES.libgeo,
-    zonage: zonageIndex >= 0 ? zonageIndex : ZONAGE_ABC_FALLBACK_COLUMN_INDEXES.zonage,
+    codgeo:
+      codgeoIndex >= 0
+        ? codgeoIndex
+        : ZONAGE_ABC_FALLBACK_COLUMN_INDEXES.codgeo,
+    libgeo:
+      libgeoIndex >= 0
+        ? libgeoIndex
+        : ZONAGE_ABC_FALLBACK_COLUMN_INDEXES.libgeo,
+    zonage:
+      zonageIndex >= 0
+        ? zonageIndex
+        : ZONAGE_ABC_FALLBACK_COLUMN_INDEXES.zonage,
   };
 
   const map = new Map<string, ZonageAbcRecord>();
@@ -338,17 +383,25 @@ const readZonageAbc = async (): Promise<Map<string, ZonageAbcRecord>> => {
   return map;
 };
 
-const propagateZonageAbcToArrondissements = (zonageMap: Map<string, ZonageAbcRecord>): void => {
+const propagateZonageAbcToArrondissements = (
+  zonageMap: Map<string, ZonageAbcRecord>,
+): void => {
   let propagatedCount = 0;
 
-  for (const { mainCode, arrondissementCodes } of PARIS_LYON_MARSEILLE_ARRONDISSEMENTS) {
+  for (const {
+    mainCode,
+    arrondissementCodes,
+  } of PARIS_LYON_MARSEILLE_ARRONDISSEMENTS) {
     const mainZonage = zonageMap.get(mainCode);
     if (!mainZonage || mainZonage.zonage_abc === "") continue;
 
     for (const code of arrondissementCodes) {
       if (zonageMap.has(code)) continue;
 
-      zonageMap.set(code, { name: mainZonage.name, zonage_abc: mainZonage.zonage_abc });
+      zonageMap.set(code, {
+        name: mainZonage.name,
+        zonage_abc: mainZonage.zonage_abc,
+      });
       propagatedCount += 1;
     }
   }
@@ -368,12 +421,16 @@ const mergeAldoRecords = (records: (AldoRawRow | undefined)[]) =>
   records.reduce<AldoRawRow | undefined>((value, match) => {
     if (match && value) {
       const isEqual =
-        match.zpc === value.zpc && match.code_bassin_populicole === value.code_bassin_populicole;
+        match.zpc === value.zpc &&
+        match.code_bassin_populicole === value.code_bassin_populicole;
       if (isEqual) {
         return {
           ...value,
           code_greco: concatAndClean(value.code_greco, match.code_greco),
-          code_groupeser: concatAndClean(value.code_groupeser, match.code_groupeser),
+          code_groupeser: concatAndClean(
+            value.code_groupeser,
+            match.code_groupeser,
+          ),
           code_ser: concatAndClean(value.code_ser, match.code_ser),
         };
       } else {
@@ -404,7 +461,10 @@ const ALDO_EXCEPTIONS = new Map([
 
 const buildRecords = (
   communesOuArrondissementActifsMap: Map<string, CommuneRecord>,
-  communesDeleguesOrInactivesRefMap: Map<string, { name: string; cityCode: string }[]>,
+  communesDeleguesOrInactivesRefMap: Map<
+    string,
+    { name: string; cityCode: string }[]
+  >,
   aldoMap: Map<string, AldoRawRow>,
   zonageMap: Map<string, ZonageAbcRecord>,
 ): MergedRecord[] => {
@@ -420,7 +480,8 @@ const buildRecords = (
   let exceptionHandled: string[] = [];
 
   for (const [cityCode, commune] of communesOuArrondissementActifsMap) {
-    const communesDeleguesOrInactives = communesDeleguesOrInactivesRefMap.get(cityCode) ?? [];
+    const communesDeleguesOrInactives =
+      communesDeleguesOrInactivesRefMap.get(cityCode) ?? [];
 
     let aldoMatch = aldoMap.get(cityCode);
 
@@ -443,7 +504,8 @@ const buildRecords = (
         aldoMatch &&
         othersMatches.length > 0 &&
         (aldoMatch.zpc !== otherMatch?.zpc ||
-          aldoMatch?.code_bassin_populicole !== otherMatch?.code_bassin_populicole)
+          aldoMatch?.code_bassin_populicole !==
+            otherMatch?.code_bassin_populicole)
       ) {
         formerRecords.push({
           cityCode,
@@ -452,10 +514,18 @@ const buildRecords = (
           othersMatches: othersMatches,
         });
       } else if (aldoMatch && othersMatches.length > 0) {
-        mergedAldo.push(...othersMatches.map((i) => i.originalCode).filter((i) => i !== cityCode));
+        mergedAldo.push(
+          ...othersMatches
+            .map((i) => i.originalCode)
+            .filter((i) => i !== cityCode),
+        );
       } else if (!aldoMatch) {
         aldoMatch = otherMatch;
-        mergedAldo.push(...othersMatches.map((i) => i.originalCode).filter((i) => i !== cityCode));
+        mergedAldo.push(
+          ...othersMatches
+            .map((i) => i.originalCode)
+            .filter((i) => i !== cityCode),
+        );
       }
     }
 
@@ -505,7 +575,9 @@ const writeCsv = (records: MergedRecord[]): void => {
     "mte_zonage_abc",
   ].join(";");
 
-  const sorted = [...records].toSorted((a, b) => a.city_code.localeCompare(b.city_code));
+  const sorted = [...records].toSorted((a, b) =>
+    a.city_code.localeCompare(b.city_code),
+  );
 
   const rows = sorted.map((r) =>
     [
@@ -528,13 +600,17 @@ const writeCsv = (records: MergedRecord[]): void => {
 
 const printSummary = (activeRecords: MergedRecord[]): void => {
   const missingAldo = activeRecords.filter((r) => r.aldo_zpc === "").length;
-  const missingZonage = activeRecords.filter((r) => r.mte_zonage_abc === "").length;
+  const missingZonage = activeRecords.filter(
+    (r) => r.mte_zonage_abc === "",
+  ).length;
 
   console.log("\n📈 Récapitulatif de la fusion :");
   console.log(
     `   - Communes actives                                             : ${activeRecords.length}`,
   );
-  console.log(`   - aldo manquant (zpc vide)                                     : ${missingAldo}`);
+  console.log(
+    `   - aldo manquant (zpc vide)                                     : ${missingAldo}`,
+  );
   console.log(
     `   - mte_zonage_abc manquant                                      : ${missingZonage}`,
   );
