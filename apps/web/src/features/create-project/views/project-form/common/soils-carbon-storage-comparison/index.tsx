@@ -2,6 +2,7 @@ import { Alert } from "@codegouvfr/react-dsfr/Alert";
 
 import type { SoilsCarbonStorageResult } from "@/features/create-project/core/project-form/soilsCarbonStorage.types";
 import BackNextButtonsGroup from "@/shared/views/components/BackNextButtons/BackNextButtons";
+import CarbonStorageUnavailableNotice from "@/shared/views/components/CarbonStorageUnavailableNotice/CarbonStorageUnavailableNotice";
 import LoadingSpinner from "@/shared/views/components/Spinner/LoadingSpinner";
 import WizardFormLayout from "@/shared/views/layout/WizardFormLayout/WizardFormLayout";
 
@@ -9,7 +10,7 @@ import SoilsCarbonStorageComparison from "./SoilsCarbonStorageComparison";
 
 type DataProps =
   | {
-      loadingState: "loading" | "error" | "idle";
+      loadingState: "loading" | "error" | "unavailable" | "idle";
       currentCarbonStorage: undefined;
       projectedCarbonStorage: undefined;
     }
@@ -48,6 +49,13 @@ export default function SoilsCarbonStorageComparisonWrapper({
             title="Erreur"
             className="my-7"
           />
+          <BackNextButtonsGroup onBack={onBack} onNext={onNext} />
+        </WizardFormLayout>
+      );
+    case "unavailable":
+      return (
+        <WizardFormLayout title="Stockage du carbone par les sols">
+          <CarbonStorageUnavailableNotice />
           <BackNextButtonsGroup onBack={onBack} onNext={onNext} />
         </WizardFormLayout>
       );

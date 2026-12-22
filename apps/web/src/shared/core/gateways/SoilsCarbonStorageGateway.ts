@@ -15,6 +15,16 @@ export type SoilsCarbonStorageResult = {
   }[];
 };
 
+// Matched on `name`, the part of a thrown error that survives a rejected thunk's serialization
+const CARBON_STORAGE_DATA_UNAVAILABLE_ERROR = "CarbonStorageDataUnavailableError";
+
+export class CarbonStorageDataUnavailableError extends Error {
+  override name = CARBON_STORAGE_DATA_UNAVAILABLE_ERROR;
+}
+
+export const getCarbonStorageFailureState = (error: { name?: string }) =>
+  error.name === CARBON_STORAGE_DATA_UNAVAILABLE_ERROR ? "unavailable" : "error";
+
 export interface SoilsCarbonStorageGateway {
   getForCityCodeAndSoils(payload: GetSoilsCarbonStoragePayload): Promise<SoilsCarbonStorageResult>;
 }

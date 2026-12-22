@@ -1,5 +1,6 @@
 import type { Address } from "shared";
 
+import { CarbonStorageDataUnavailableError } from "@/shared/core/gateways/SoilsCarbonStorageGateway";
 import { SoilsCarbonStorageMock } from "@/shared/infrastructure/soils-carbon-storage-service/soilsCarbonStorageMock";
 
 import type { SiteSoilsCarbonStorageResult } from "../actions/siteSoilsCarbonStorage.actions";
@@ -78,6 +79,39 @@ describe("Site carbon sequestration reducer", () => {
     const state = store.getState();
     expect(state.siteCarbonStorage).toEqual({
       loadingState: "error",
+      carbonStorage: undefined,
+      cityCode: undefined,
+    });
+  });
+
+  it("should return unavailable state when there is no data for the city", async () => {
+    const store = new StoreBuilder()
+      .withAppDependencies({
+        soilsCarbonStorageService: new SoilsCarbonStorageMock(
+          // @ts-expect-error intended failure
+          null,
+          true,
+          new CarbonStorageDataUnavailableError(),
+        ),
+      })
+      .withCreationData({
+        address: {
+          lat: -20.8789,
+          long: 55.4481,
+          city: "Saint-Denis",
+          banId: "97411",
+          cityCode: "97411",
+          postCode: "97400",
+          value: "Saint-Denis",
+        },
+        soilsDistribution: { BUILDINGS: 1400 },
+      })
+      .build();
+
+    await store.dispatch(fetchSiteSoilsCarbonStorage());
+
+    expect(store.getState().siteCarbonStorage).toEqual({
+      loadingState: "unavailable",
       carbonStorage: undefined,
       cityCode: undefined,
     });

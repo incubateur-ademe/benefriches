@@ -2,11 +2,12 @@ import { createReducer, createSelector } from "@reduxjs/toolkit";
 import type { SoilType } from "shared";
 
 import type { RootState } from "@/app/store/store";
+import { getCarbonStorageFailureState } from "@/shared/core/gateways/SoilsCarbonStorageGateway";
 
 import type { fetchSiteSoilsCarbonStorage } from "./actions/siteSoilsCarbonStorage.actions";
 import { selectSiteAddress } from "./selectors/createSite.selectors";
 
-type LoadingState = "idle" | "loading" | "success" | "error";
+type LoadingState = "idle" | "loading" | "success" | "error" | "unavailable";
 
 export type SiteCarbonStorage = {
   total: number;
@@ -59,10 +60,13 @@ const siteCarbonStorageReducer = createReducer(initialState, (builder) => {
       state.cityCode = action.payload.cityCode;
     },
   );
-  builder.addMatcher(isFetchSiteSoilsCarbonStorageAction("rejected"), (state) => {
-    state.loadingState = "error";
-    state.cityCode = undefined;
-  });
+  builder.addMatcher(
+    isFetchSiteSoilsCarbonStorageAction("rejected"),
+    (state, action: ReturnType<typeof fetchSiteSoilsCarbonStorage.rejected>) => {
+      state.loadingState = getCarbonStorageFailureState(action.error);
+      state.cityCode = undefined;
+    },
+  );
 });
 
 export type SiteSoilsCarbonStorageViewData = {

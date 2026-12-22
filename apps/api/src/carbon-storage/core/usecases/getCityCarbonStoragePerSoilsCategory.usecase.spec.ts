@@ -3,7 +3,7 @@ import { describe, it, beforeEach } from "node:test";
 import { roundTo2Digits } from "shared";
 
 import { LocalCarbonStorageQuery } from "src/carbon-storage/adapters/secondary/carbon-storage-query/LocalCarbonStorageQuery.mock";
-import { SuccessResult } from "src/shared-kernel/result";
+import { FailureResult, SuccessResult } from "src/shared-kernel/result";
 
 import { CarbonStorageQuery } from "../gateways/CarbonStorageQuery";
 import { GetCityCarbonStoragePerSoilsCategoryUseCase } from "./getCityCarbonStoragePerSoilsCategory.usecase";
@@ -13,6 +13,20 @@ describe("GetCityCarbonStocksPerSoilsCategoryUseCase", () => {
 
   beforeEach(() => {
     carbonStorageQuery = new LocalCarbonStorageQuery();
+  });
+
+  it("fails when there is no reliable data for the city", async () => {
+    const usecase = new GetCityCarbonStoragePerSoilsCategoryUseCase(carbonStorageQuery);
+    const result = await usecase.execute({
+      cityCode: "97411",
+      soils: [{ surfaceArea: 1500, type: "CULTIVATION" }],
+    });
+
+    assert.strictEqual(result.isFailure(), true);
+    assert.strictEqual(
+      (result as FailureResult<"CarbonStorageDataUnavailable">).getError(),
+      "CarbonStorageDataUnavailable",
+    );
   });
 
   it("it should compute the right total: simple example without forest", async () => {

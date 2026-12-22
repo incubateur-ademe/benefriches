@@ -29,6 +29,14 @@ describe("SiteSoilsCarbonStorage", () => {
     expect(screen.getByRole("button", { name: "Précédent" })).toBeInTheDocument();
   });
 
+  it("should explain there is no data for the city, without reporting an error", () => {
+    render(<SiteSoilsCarbonStorage {...defaultProps} loadingState="unavailable" />);
+
+    expect(screen.getByText("Données non disponibles")).toBeInTheDocument();
+    expect(screen.queryByText("Erreur")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Suivant" })).toBeInTheDocument();
+  });
+
   it("should render carbon storage data when loaded successfully", () => {
     render(
       <SiteSoilsCarbonStorage

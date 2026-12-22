@@ -4,6 +4,7 @@ import { useAppSelector } from "@/app/hooks/store.hooks";
 import SoilsCarbonStorageComparison from "@/features/create-project/views/project-form/common/soils-carbon-storage-comparison/SoilsCarbonStorageComparison";
 import { useProjectForm } from "@/features/create-project/views/project-form/useProjectForm";
 import BackNextButtonsGroup from "@/shared/views/components/BackNextButtons/BackNextButtons";
+import CarbonStorageUnavailableNotice from "@/shared/views/components/CarbonStorageUnavailableNotice/CarbonStorageUnavailableNotice";
 import LoadingSpinner from "@/shared/views/components/Spinner/LoadingSpinner";
 import WizardFormLayout from "@/shared/views/layout/WizardFormLayout/WizardFormLayout";
 
@@ -33,12 +34,17 @@ export default function UrbanProjectSoilsCarbonStorageContainer() {
           Des données nécessaires au calcul de stockage du carbone sont manquantes&nbsp;:
           <ol>
             <li>Veuillez remplir la répartition des espaces si ce n'est pas fait.</li>
-            <li>
-              Bénéfriches n'a pas les données nécessaires pour calculer le stockage du carbone sur
-              des terrains hors France Métropolitaine
-            </li>
           </ol>
         </section>
+        <BackNextButtonsGroup onBack={onBack} onNext={onNext} />
+      </WizardFormLayout>
+    );
+  }
+
+  if (loadingState === "unavailable") {
+    return (
+      <WizardFormLayout title="Stockage du carbone par les sols après aménagement">
+        <CarbonStorageUnavailableNotice />
         <BackNextButtonsGroup onBack={onBack} onNext={onNext} />
       </WizardFormLayout>
     );

@@ -21,6 +21,7 @@ import type { UrbanProjectState } from "@/features/create-project/core/urban-pro
 import { getUrbanProjectInitialState } from "@/features/create-project/core/urban-project/urbanProject.state";
 import { addUrbanProjectFormCasesToBuilder } from "@/features/create-project/core/urban-project/urbanProjectForm.reducer";
 import type { UrbanProjectCreationStep } from "@/features/create-project/core/urban-project/urbanProjectSteps";
+import { getCarbonStorageFailureState } from "@/shared/core/gateways/SoilsCarbonStorageGateway";
 import { computeStepsSequence } from "@/shared/core/wizard-form/helpers/stepsSequence";
 
 import { convertPhotovoltaicProjectDataToSteps } from "./helpers/convertPhotovoltaicProjectDataToSteps";
@@ -238,8 +239,10 @@ const projectUpdateReducer = createReducer(getInitialState(), (builder) => {
   );
   builder.addCase(
     updateProjectFormRenewableEnergyActions.fetchCurrentAndProjectedSoilsCarbonStorage.rejected,
-    (state) => {
-      state.renewableEnergyProject.soilsCarbonStorage.loadingState = "error";
+    (state, action) => {
+      state.renewableEnergyProject.soilsCarbonStorage.loadingState = getCarbonStorageFailureState(
+        action.error,
+      );
     },
   );
 });

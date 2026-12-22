@@ -2,6 +2,7 @@ import type { ActionReducerMapBuilder, Draft } from "@reduxjs/toolkit";
 
 import type { answerStepHandlers } from "@/features/create-project/core/urban-project/step-handlers/stepHandlerRegistry";
 import { stepHandlerRegistry } from "@/features/create-project/core/urban-project/step-handlers/stepHandlerRegistry";
+import { getCarbonStorageFailureState } from "@/shared/core/gateways/SoilsCarbonStorageGateway";
 import { applyStepChanges } from "@/shared/core/wizard-form/helpers/applyStepChanges";
 import type { StepUpdateResult } from "@/shared/core/wizard-form/helpers/computeStepChanges";
 import { computeStepChanges } from "@/shared/core/wizard-form/helpers/computeStepChanges";
@@ -160,11 +161,13 @@ export const addUrbanProjectFormCasesToBuilder = <S extends UrbanProjectHostStat
       projected: action.payload.projected,
     };
   });
-  builder.addCase(actions.fetchSoilsCarbonStorageDifference.rejected, (state) => {
+  builder.addCase(actions.fetchSoilsCarbonStorageDifference.rejected, (state, action) => {
     const form = selectForm(state);
     if (!form.steps.URBAN_PROJECT_SOILS_CARBON_SUMMARY) {
       form.steps.URBAN_PROJECT_SOILS_CARBON_SUMMARY = { completed: false };
     }
-    form.steps.URBAN_PROJECT_SOILS_CARBON_SUMMARY.loadingState = "error";
+    form.steps.URBAN_PROJECT_SOILS_CARBON_SUMMARY.loadingState = getCarbonStorageFailureState(
+      action.error,
+    );
   });
 };

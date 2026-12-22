@@ -55,6 +55,18 @@ describe("CarbonStorage controller", () => {
       }
     });
 
+    it("returns 422 for an overseas city, for which there is no reliable data", async () => {
+      const response = await supertest(app.getHttpServer()).get(
+        "/api/carbon-storage/site-soils?cityCode=97411&soils[0][surfaceArea]=1500&soils[0][type]=CULTIVATION",
+      );
+
+      assert.strictEqual(response.status, 422);
+      assert.deepStrictEqual(response.body, {
+        error: "CARBON_STORAGE_DATA_UNAVAILABLE",
+        message: "No reliable carbon storage data for this city",
+      });
+    });
+
     it("returns an object with totalCarbonStorage and soilsCarbonStorage", async () => {
       const response = await supertest(app.getHttpServer()).get(
         "/api/carbon-storage/site-soils?cityCode=01081&soils[0][surfaceArea]=1500&soils[0][type]=CULTIVATION&soils[1][surfaceArea]=3000&soils[1][type]=FOREST_DECIDUOUS",

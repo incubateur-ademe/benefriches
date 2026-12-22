@@ -1,3 +1,4 @@
+import { CarbonStorageDataUnavailableError } from "@/shared/core/gateways/SoilsCarbonStorageGateway";
 import type {
   GetSoilsCarbonStoragePayload,
   SoilsCarbonStorageGateway,
@@ -19,6 +20,8 @@ export class SoilsCarbonStorageApi implements SoilsCarbonStorageGateway {
     const queryString = objectToQueryParams({ cityCode, soils: soilsDistributionAsArray });
     const response = await fetch(`/api/carbon-storage/site-soils?${queryString}`);
 
+    // 422: the API has no reliable data for this city (overseas)
+    if (response.status === 422) throw new CarbonStorageDataUnavailableError();
     if (!response.ok) throw new Error("Error while computing carbon storage");
 
     const jsonResponse = (await response.json()) as SoilsCarbonStorageResult;

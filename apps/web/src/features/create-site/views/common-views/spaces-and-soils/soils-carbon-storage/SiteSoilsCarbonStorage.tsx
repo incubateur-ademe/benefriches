@@ -6,6 +6,7 @@ import { getCarbonTonsInAverageFrenchAnnualEmissionsPerPerson } from "@/shared/c
 import { formatCarbonStorage } from "@/shared/core/format-number/formatCarbonStorage";
 import { formatNumberFr } from "@/shared/core/format-number/formatNumber";
 import BackNextButtonsGroup from "@/shared/views/components/BackNextButtons/BackNextButtons";
+import CarbonStorageUnavailableNotice from "@/shared/views/components/CarbonStorageUnavailableNotice/CarbonStorageUnavailableNotice";
 import SoilsCarbonStorageChart from "@/shared/views/components/Charts/SoilsCarbonStorageChart";
 import ExternalLink from "@/shared/views/components/ExternalLink/ExternalLink";
 import LoadingSpinner from "@/shared/views/components/Spinner/LoadingSpinner";
@@ -15,7 +16,7 @@ import WizardFormLayout from "@/shared/views/layout/WizardFormLayout/WizardFormL
 type Props = {
   onNext: () => void;
   onBack: () => void;
-  loadingState: "idle" | "loading" | "success" | "error";
+  loadingState: "idle" | "loading" | "success" | "error" | "unavailable";
   siteCarbonStorage?: SiteCarbonStorage;
   fetchSiteCarbonStorage: () => void;
 };
@@ -86,6 +87,7 @@ const SiteSoilsCarbonStorage = ({
           className="my-7"
         />
       )}
+      {loadingState === "unavailable" && <CarbonStorageUnavailableNotice />}
       {siteCarbonStorage && (
         <>
           <p>

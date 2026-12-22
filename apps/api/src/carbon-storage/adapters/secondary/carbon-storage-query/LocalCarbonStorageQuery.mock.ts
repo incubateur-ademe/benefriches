@@ -1,4 +1,7 @@
-import { CarbonStorageQuery } from "src/carbon-storage/core/gateways/CarbonStorageQuery";
+import {
+  CarbonStorageDataUnavailableError,
+  CarbonStorageQuery,
+} from "src/carbon-storage/core/gateways/CarbonStorageQuery";
 import {
   CarbonStorage,
   RepositorySoilCategoryType,
@@ -277,6 +280,10 @@ export class LocalCarbonStorageQuery implements CarbonStorageQuery {
     cityCode: string,
     soils: RepositorySoilCategoryType[],
   ): Promise<CarbonStorage[]> {
+    // Saint-Denis (La Réunion): overseas
+    if (cityCode === "97411") {
+      throw new CarbonStorageDataUnavailableError(cityCode);
+    }
     if (cityCode !== "01026" && cityCode !== "01027") {
       throw new Error(`City with code ${cityCode} not found`);
     }

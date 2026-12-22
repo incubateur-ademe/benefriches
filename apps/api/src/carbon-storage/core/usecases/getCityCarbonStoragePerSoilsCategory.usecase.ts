@@ -1,9 +1,12 @@
 import { roundTo2Digits, SoilType } from "shared";
 
-import { success } from "../../../shared-kernel/result";
+import { fail, success } from "../../../shared-kernel/result";
 import type { TResult } from "../../../shared-kernel/result";
 import { UseCase } from "../../../shared-kernel/usecase";
-import { CarbonStorageQuery } from "../gateways/CarbonStorageQuery";
+import {
+  CarbonStorageDataUnavailableError,
+  CarbonStorageQuery,
+} from "../gateways/CarbonStorageQuery";
 import { mapSoilTypeToRepositorySoilCategory } from "../models/soilCategory";
 
 type Request = {
@@ -14,15 +17,18 @@ type Request = {
   }[];
 };
 
-export type GetCityCarbonStoragePerSoilsCategoryResult = TResult<{
-  totalCarbonStorage: number;
-  soilsCarbonStorage: {
-    surfaceArea: number; // m²
-    carbonStorage: number;
-    carbonStorageInTonPerSquareMeters: number;
-    type: SoilType;
-  }[];
-}>;
+export type GetCityCarbonStoragePerSoilsCategoryResult = TResult<
+  {
+    totalCarbonStorage: number;
+    soilsCarbonStorage: {
+      surfaceArea: number; // m²
+      carbonStorage: number;
+      carbonStorageInTonPerSquareMeters: number;
+      type: SoilType;
+    }[];
+  },
+  "CarbonStorageDataUnavailable"
+>;
 
 export class GetCityCarbonStoragePerSoilsCategoryUseCase implements UseCase<
   Request,
@@ -34,10 +40,18 @@ export class GetCityCarbonStoragePerSoilsCategoryUseCase implements UseCase<
   }
 
   async execute({ cityCode, soils }: Request): Promise<GetCityCarbonStoragePerSoilsCategoryResult> {
-    const carbonStorage = await this.carbonStorageQuery.getCarbonStorageForCity(
-      cityCode,
-      soils.map(({ type }) => mapSoilTypeToRepositorySoilCategory(type)),
-    );
+    let carbonStorage;
+    try {
+      carbonStorage = await this.carbonStorageQuery.getCarbonStorageForCity(
+        cityCode,
+        soils.map(({ type }) => mapSoilTypeToRepositorySoilCategory(type)),
+      );
+    } catch (error) {
+      if (error instanceof CarbonStorageDataUnavailableError) {
+        return fail("CarbonStorageDataUnavailable");
+      }
+      throw error;
+    }
 
     const soilsCarbonStorage = soils.map(({ type, surfaceArea }) => {
       const entriesForCategory = carbonStorage.filter(

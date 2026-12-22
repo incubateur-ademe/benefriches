@@ -17,7 +17,7 @@ type LoadingState = "idle" | "loading" | "success" | "error";
 
 type SummaryStepState<T_Data> = {
   completed: boolean;
-  loadingState?: LoadingState;
+  loadingState?: LoadingState | "unavailable";
   data?: T_Data;
 };
 

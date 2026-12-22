@@ -1,6 +1,7 @@
 import type { ActionReducerMapBuilder } from "@reduxjs/toolkit";
 import { createReducer } from "@reduxjs/toolkit";
 
+import { getCarbonStorageFailureState } from "@/shared/core/gateways/SoilsCarbonStorageGateway";
 import type { StepUpdateResult } from "@/shared/core/wizard-form/helpers/computeStepChanges";
 
 import type { ProjectCreationState } from "../createProject.reducer";
@@ -33,7 +34,7 @@ export type RenewableEnergyProjectState = {
   };
   soilsCarbonStorage:
     | {
-        loadingState: "idle" | "loading" | "error";
+        loadingState: "idle" | "loading" | "error" | "unavailable";
         current: undefined;
         projected: undefined;
       }
@@ -114,8 +115,10 @@ const addAsyncThunkCases = (builder: ActionReducerMapBuilder<ProjectCreationStat
       projected: action.payload.projected,
     };
   });
-  builder.addCase(fetchCurrentAndProjectedSoilsCarbonStorage.rejected, (state) => {
-    state.renewableEnergyProject.soilsCarbonStorage.loadingState = "error";
+  builder.addCase(fetchCurrentAndProjectedSoilsCarbonStorage.rejected, (state, action) => {
+    state.renewableEnergyProject.soilsCarbonStorage.loadingState = getCarbonStorageFailureState(
+      action.error,
+    );
   });
 };
 

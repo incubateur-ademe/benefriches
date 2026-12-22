@@ -1,7 +1,10 @@
 import { Inject } from "@nestjs/common";
 import type { Knex } from "knex";
 
-import { CarbonStorageQuery } from "src/carbon-storage/core/gateways/CarbonStorageQuery";
+import {
+  CarbonStorageDataUnavailableError,
+  CarbonStorageQuery,
+} from "src/carbon-storage/core/gateways/CarbonStorageQuery";
 import {
   CarbonStorage,
   RepositorySoilCategoryType,
@@ -78,12 +81,13 @@ export class SqlCarbonStorageQuery implements CarbonStorageQuery {
       .where({ city_code: cityCode })
       .first();
 
-    if (!sqlCity?.aldo_zpc) {
-      throw new Error(`City with code ${cityCode} not found in database`);
+    // Checked first: overseas cities have no ALDO zone either
+    if (sqlCity && DOM_TOM_REGIONS.has(sqlCity.region)) {
+      throw new CarbonStorageDataUnavailableError(cityCode);
     }
 
-    if (DOM_TOM_REGIONS.has(sqlCity.region)) {
-      throw new Error(`No reliable data for DOM TOM cities`);
+    if (!sqlCity?.aldo_zpc) {
+      throw new Error(`City with code ${cityCode} not found in database`);
     }
 
     const city = City.create(sqlCity);
