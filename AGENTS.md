@@ -19,7 +19,7 @@ pnpm monorepo; each workspace has its own AGENTS.md:
 - `apps/web`: React SPA, Vite + Redux, Clean Architecture — [apps/web/AGENTS.md](apps/web/AGENTS.md)
 - `apps/e2e-tests`: Playwright end-to-end tests — [apps/e2e-tests/AGENTS.md](apps/e2e-tests/AGENTS.md)
 - `packages/shared`: framework-free TypeScript used by api and web — [packages/shared/AGENTS.md](packages/shared/AGENTS.md)
-- `packages/release-notes`: posts the French release note to Teams after a production deploy (`notify-release` job in `.github/workflows/deploy-production.yml`); run directly by Node (type stripping, no build step) — [packages/release-notes/AGENTS.md](packages/release-notes/AGENTS.md)
+- `packages/release-notes`: publishes the French release note (GitHub Release and Teams) after a production deploy (`notify-release` job in `.github/workflows/deploy-production.yml`); run directly by Node (type stripping, no build step) — [packages/release-notes/AGENTS.md](packages/release-notes/AGENTS.md)
 
 Full-stack feature walkthrough: [docs/feature-example.md](docs/feature-example.md).
 
@@ -88,4 +88,4 @@ Single file (paths are relative to the app directory):
 
 ## Git
 
-Trunk-based: every push to `main` runs CI and deploys to staging; production deploy is manual, and a successful production deploy posts a release note to Teams. Don't bypass the pre-commit hook with `--no-verify`: a hook blocks it in Claude and trusted Codex sessions, not in other agents or untrusted Codex sessions.
+Trunk-based: every push to `main` runs CI and deploys to staging; production deploy is manual, and a successful production deploy creates a `production-v<run number>` tag and publishes a release note (GitHub Release and Teams). Don't bypass the pre-commit hook with `--no-verify`: a hook blocks it in Claude and trusted Codex sessions, not in other agents or untrusted Codex sessions.

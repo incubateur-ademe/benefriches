@@ -50,36 +50,42 @@ jobs:
     continue-on-error: true
     environment: production
     permissions:
-      contents: write # move the production-latest tag
+      contents: write # create the tag and the GitHub Release
+    env:
+      RELEASE_TAG: production-v${{ github.run_number }}
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      # First, so that a failing release note never leaves a production deploy without its tag.
+      # Never forced: on a re-run the tag already points to this commit and the push does nothing.
+      - name: Tag the deployed commit
+        run: |
+          git push origin "$GITHUB_SHA:refs/tags/$RELEASE_TAG" ||
+            echo "::warning::Could not create tag $RELEASE_TAG on $GITHUB_SHA"
       - uses: actions/setup-node@v6
         with:
           node-version-file: package.json
-      # A git tag, not the run history: Actions deletes old runs after the retention period.
+      # Highest run number below this one, whatever the commit order (rollback) or later deploys (re-run).
       - name: Find previous production deploy
         id: previous
         run: |
-          previous_commit=$(git rev-parse --verify --quiet "refs/tags/production-latest^{commit}" || true)
-          if [ -z "$previous_commit" ]; then
-            echo "::warning::Tag production-latest not found: no release note posted"
+          previous_run=$(git tag --list "production-v*" |
+            sed -n 's/^production-v\([0-9][0-9]*\)$/\1/p' |
+            awk -v current="$GITHUB_RUN_NUMBER" '$1 + 0 < current + 0' |
+            sort -n | tail -n 1)
+          if [ -n "$previous_run" ]; then
+            previous_commit=$(git rev-parse "refs/tags/production-v$previous_run^{commit}")
+            echo "commit=$previous_commit" >> "$GITHUB_OUTPUT"
           fi
-          echo "commit=$previous_commit" >> "$GITHUB_OUTPUT"
-      # before posting, so that a failing release note never leaves the tag behind production
-      - name: Tag the deployed commit
-        run: |
-          git push --force origin "$GITHUB_SHA:refs/tags/production-latest" ||
-            { echo "::warning::Could not move tag production-latest to $GITHUB_SHA"; }
-      - name: Post release note
-        if: steps.previous.outputs.commit != ''
+      - name: Publish release note
         working-directory: packages/release-notes
         env:
           PREVIOUS_COMMIT: ${{ steps.previous.outputs.commit }}
           CURRENT_COMMIT: ${{ github.sha }}
           RUN_NUMBER: ${{ github.run_number }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
           RELEASE_NOTES_ANTHROPIC_API_KEY: ${{ secrets.RELEASE_NOTES_ANTHROPIC_API_KEY }}
           TEAMS_RELEASES_WEBHOOK_URL: ${{ secrets.TEAMS_RELEASES_WEBHOOK_URL }}
         run: node src/main.ts
