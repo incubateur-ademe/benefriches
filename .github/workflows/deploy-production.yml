@@ -50,8 +50,7 @@ jobs:
     continue-on-error: true
     environment: production
     permissions:
-      contents: read
-      actions: read # gh run list
+      contents: write # move the production-latest tag
     steps:
       - uses: actions/checkout@v6
         with:
@@ -59,21 +58,20 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version-file: package.json
-      - name: Find previous successful deploy
+      # A git tag, not the run history: Actions deletes old runs after the retention period.
+      - name: Find previous production deploy
         id: previous
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          previous_commit=$(gh run list \
-            --workflow "Deploy production" \
-            --status success \
-            --limit 1 \
-            --json headSha \
-            --jq '.[0].headSha // empty')
+          previous_commit=$(git rev-parse --verify --quiet "refs/tags/production-latest^{commit}" || true)
           if [ -z "$previous_commit" ]; then
-            echo "::warning::No previous successful run of Deploy production: no release note posted"
+            echo "::warning::Tag production-latest not found: no release note posted"
           fi
           echo "commit=$previous_commit" >> "$GITHUB_OUTPUT"
+      # before posting, so that a failing release note never leaves the tag behind production
+      - name: Tag the deployed commit
+        run: |
+          git push --force origin "$GITHUB_SHA:refs/tags/production-latest" ||
+            { echo "::warning::Could not move tag production-latest to $GITHUB_SHA"; }
       - name: Post release note
         if: steps.previous.outputs.commit != ''
         working-directory: packages/release-notes

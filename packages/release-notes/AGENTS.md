@@ -1,6 +1,6 @@
 # Release notes
 
-Posts a French release note (Adaptive Card) to Microsoft Teams after a production deploy: summarises the commits since the previous successful deploy with Claude. Run in CI by the `notify-release` job of [deploy-production.yml](../../.github/workflows/deploy-production.yml); it never fails the workflow.
+Posts a French release note (Adaptive Card) to Microsoft Teams after a production deploy: summarises the commits since the previous successful deploy with Claude. That deploy is the `production-latest` git tag, which the job moves after each production deploy. Run in CI by the `notify-release` job of [deploy-production.yml](../../.github/workflows/deploy-production.yml); it never fails the workflow.
 
 - Run by Node directly (type stripping, no build step): `pnpm --filter release-notes start`.
 - `pnpm --filter release-notes dry-run` (`--dry-run`) prints the card JSON and posts nothing to Teams, but still calls the LLM, so it needs `RELEASE_NOTES_ANTHROPIC_API_KEY`.
