@@ -1,5 +1,6 @@
 import type { DevelopmentPlanCategory, ReconversionProjectTemplate } from "shared";
 
+import { getProjectTypePictogram } from "@/features/projects/views/shared/projectTypePictogram";
 import {
   getLabelForUrbanProjectCategory,
   getPictogramForUrbanProjectCategory,
@@ -90,8 +91,7 @@ export const getLabelForReconversionProjectTemplate = (
 export const getPictogramSrcForReconversionProjectTemplate = (
   usage: ReconversionProjectTemplate,
 ): string => {
-  if (usage === "PHOTOVOLTAIC_POWER_PLANT")
-    return "/img/pictograms/development-plans/renewable-energy-production.svg";
+  if (usage === "PHOTOVOLTAIC_POWER_PLANT") return getProjectTypePictogram(usage).src;
 
   return getPictogramForUrbanProjectCategory(usage);
 };
