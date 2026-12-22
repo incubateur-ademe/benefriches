@@ -19,66 +19,35 @@ type Props = {
   onCancel: () => void;
 };
 
-type ActionButtonProps = {
-  canGenerate: boolean;
-  shouldRenderPdf: boolean;
-  isDownloadAvailable: boolean;
-  onGenerateClick: () => void;
-  downloadElement: React.ReactNode;
-};
-
-function ActionButton({
-  canGenerate,
-  shouldRenderPdf,
-  isDownloadAvailable,
-  onGenerateClick,
-  downloadElement,
-}: ActionButtonProps) {
-  if (shouldRenderPdf) {
-    return (
-      <Button type="submit" disabled={!isDownloadAvailable || !canGenerate}>
-        {downloadElement}
-      </Button>
-    );
-  }
-
-  return (
-    <Button disabled={!canGenerate} onClick={onGenerateClick}>
-      Générer le PDF
-    </Button>
-  );
-}
-
 export default function PdfExportStep({ projectId, siteId, onCancel }: Props) {
-  const [isDownloadAvailable, setIsDownloadAvailable] = useState(false);
   const [selectedDocument, setSelectedDocument] = useState<ImpactsExportDocument>("synthesis");
   const [selectedSections, setSelectedSections] = useState<PdfExportSectionSelection>(
     getDefaultSectionSelection,
   );
-  const [shouldRenderPdf, setShouldRenderPdf] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
 
-  // A generated PDF no longer matches the form once the document or its sections change
-  const resetGeneratedPdf = () => {
-    setShouldRenderPdf(false);
-    setIsDownloadAvailable(false);
+  // A PDF being generated no longer matches the form once the document or its sections change
+  const cancelGeneration = () => {
+    setIsGenerating(false);
   };
 
   const handleDocumentChange = (document: ImpactsExportDocument) => {
     setSelectedDocument(document);
-    resetGeneratedPdf();
+    cancelGeneration();
   };
 
   const handleSectionChange = (sectionKey: PdfExportSectionId, checked: boolean) => {
     setSelectedSections((prev) => ({ ...prev, [sectionKey]: checked }));
-    resetGeneratedPdf();
+    cancelGeneration();
   };
 
   const handleGenerate = () => {
-    setShouldRenderPdf(true);
+    setIsGenerating(true);
   };
 
-  const handleDownloadAvailable = () => {
-    setIsDownloadAvailable(true);
+  // Unmounting the download gets the button ready for another export
+  const handleDownloaded = () => {
+    setIsGenerating(false);
   };
 
   // Sections only apply to the detailed report
@@ -96,28 +65,28 @@ export default function PdfExportStep({ projectId, siteId, onCancel }: Props) {
         <Button priority="secondary" onClick={onCancel}>
           Annuler
         </Button>
-        <ActionButton
-          canGenerate={canGenerate}
-          shouldRenderPdf={shouldRenderPdf}
-          isDownloadAvailable={isDownloadAvailable}
-          onGenerateClick={handleGenerate}
-          downloadElement={
-            selectedDocument === "synthesis" ? (
+        {isGenerating ? (
+          <Button disabled>
+            {selectedDocument === "synthesis" ? (
               <SynthesisPdfExportDownload
                 projectId={projectId}
                 siteId={siteId}
-                onDownloadAvailable={handleDownloadAvailable}
+                onDownloaded={handleDownloaded}
               />
             ) : (
               <PdfExportDownload
                 projectId={projectId}
                 siteId={siteId}
                 selectedSections={selectedSections}
-                onDownloadAvailable={handleDownloadAvailable}
+                onDownloaded={handleDownloaded}
               />
-            )
-          }
-        />
+            )}
+          </Button>
+        ) : (
+          <Button disabled={!canGenerate} onClick={handleGenerate}>
+            Télécharger le PDF
+          </Button>
+        )}
       </div>
     </div>
   );

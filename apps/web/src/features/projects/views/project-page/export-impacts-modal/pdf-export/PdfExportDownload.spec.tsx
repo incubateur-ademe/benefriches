@@ -1,11 +1,11 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { render, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
 import {
   urbanProjectDevelopmentScoreMock,
   urbanProjectImpactMockMeta,
   urbanProjectImpactsResultDto,
 } from "shared";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createStore } from "@/app/store/store";
 import { InMemoryAnalytics } from "@/features/analytics/infrastructure/InMemoryAnalytics";
@@ -19,7 +19,7 @@ import PdfExportDownload from ".";
 
 // react-pdf does not render in jsdom: the file is considered generated right away,
 // and the detailed report document, made of react-pdf components, is left out.
-// The url is a fragment because jsdom cannot navigate to a blob when the link is clicked.
+// The url is a fragment because jsdom cannot navigate to a blob when the file is downloaded.
 vi.mock("@react-pdf/renderer", () => ({
   usePDF: () => [
     { url: "#generated-detailed-report-pdf", blob: { size: 250_000 }, loading: false, error: null },
@@ -28,6 +28,12 @@ vi.mock("@react-pdf/renderer", () => ({
 vi.mock("../../../pdf-impacts-export/pdf-export", () => ({
   default: () => null,
 }));
+
+const downloadedFileNames: string[] = [];
+const waitForDownload = () =>
+  waitFor(() => {
+    expect(downloadedFileNames).not.toEqual([]);
+  });
 
 const PROJECT_ID = "5bd1c7cd-22e6-4c1c-8d50-41bca284ce05";
 const SITE_ID = "13958ec7-0468-4ecb-8217-0cc80a82b633";
@@ -70,8 +76,18 @@ const setupStoreWithProjectImpacts = async ({ projectName }: { projectName: stri
 };
 
 describe("PdfExportDownload (detailed report)", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      downloadedFileNames.push(this.download);
+    });
+  });
+
   afterEach(() => {
     vi.useRealTimers();
+    vi.restoreAllMocks();
+    downloadedFileNames.length = 0;
   });
 
   it("names the downloaded file after the export, the date and the project", async () => {
@@ -85,19 +101,18 @@ describe("PdfExportDownload (detailed report)", () => {
           projectId={PROJECT_ID}
           siteId={SITE_ID}
           selectedSections={selectedSections}
-          onDownloadAvailable={() => {}}
+          onDownloaded={() => {}}
         />
       </Provider>,
     );
 
-    const downloadLink = await screen.findByRole("link", { name: /Télécharger le document/ });
-    expect(downloadLink).toHaveAttribute(
-      "download",
+    await waitForDownload();
+    expect(downloadedFileNames).toEqual([
       "Export Bénéfriches 05/03/2026 - Projet Écoquartier de la gare.pdf",
-    );
+    ]);
   });
 
-  it("reports a detailed report export with the selected sections when the user downloads the file", async () => {
+  it("reports a detailed report export with the selected sections once the file is downloaded", async () => {
     const { store, reconversionProjectImpacts, analyticsService } =
       await setupStoreWithProjectImpacts({ projectName: "Écoquartier de la gare" });
 
@@ -107,12 +122,10 @@ describe("PdfExportDownload (detailed report)", () => {
           projectId={PROJECT_ID}
           siteId={SITE_ID}
           selectedSections={selectedSections}
-          onDownloadAvailable={() => {}}
+          onDownloaded={() => {}}
         />
       </Provider>,
     );
-
-    fireEvent.click(await screen.findByRole("link", { name: /Télécharger le document/ }));
 
     await waitFor(() => {
       expect(reconversionProjectImpacts.reportedImpactsExports).toEqual([

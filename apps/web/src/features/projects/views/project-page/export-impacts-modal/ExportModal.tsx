@@ -10,7 +10,7 @@ type Props = {
 };
 
 export default function ExportImpactsModal({ projectId, siteId }: Props) {
-  // Remounting the step on close resets its state (document, sections, generated PDF)
+  // Remounting the step on close resets its state (document, sections, pending PDF)
   const [stepKey, setStepKey] = useState(0);
 
   useIsModalOpen(exportImpactsModal, {

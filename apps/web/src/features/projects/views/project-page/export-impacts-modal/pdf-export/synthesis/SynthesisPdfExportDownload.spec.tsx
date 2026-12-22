@@ -1,7 +1,7 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { Provider } from "react-redux";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createStore } from "@/app/store/store";
 import { InMemoryAnalytics } from "@/features/analytics/infrastructure/InMemoryAnalytics";
@@ -22,7 +22,7 @@ import SynthesisPdfExportDownload from ".";
 
 // react-pdf does not render in jsdom: the file is considered generated right away,
 // and the synthesis document, made of react-pdf components, is left out.
-// The url is a fragment because jsdom cannot navigate to a blob when the link is clicked.
+// The url is a fragment because jsdom cannot navigate to a blob when the file is downloaded.
 // Each document handed to react-pdf is recorded, to check what the generated file contains.
 const { generatedDocuments } = vi.hoisted(() => ({
   generatedDocuments: [] as ReactElement<{ siteMap?: unknown }>[],
@@ -38,6 +38,12 @@ vi.mock("@react-pdf/renderer", () => ({
 vi.mock("../../../../pdf-impacts-export/synthesis/ImpactsSynthesisPdfDocument", () => ({
   default: () => null,
 }));
+
+const downloadedFileNames: string[] = [];
+const waitForDownload = () =>
+  waitFor(() => {
+    expect(downloadedFileNames).not.toEqual([]);
+  });
 
 const PROJECT_ID = "5bd1c7cd-22e6-4c1c-8d50-41bca284ce05";
 const SITE_ID = "13958ec7-0468-4ecb-8217-0cc80a82b633";
@@ -79,8 +85,18 @@ const setupStoreWithProjectImpacts = async ({
 };
 
 describe("SynthesisPdfExportDownload", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      downloadedFileNames.push(this.download);
+    });
+  });
+
   afterEach(() => {
     vi.useRealTimers();
+    vi.restoreAllMocks();
+    downloadedFileNames.length = 0;
     generatedDocuments.length = 0;
   });
 
@@ -94,19 +110,18 @@ describe("SynthesisPdfExportDownload", () => {
         <SynthesisPdfExportDownload
           projectId={PROJECT_ID}
           siteId={SITE_ID}
-          onDownloadAvailable={() => {}}
+          onDownloaded={() => {}}
         />
       </Provider>,
     );
 
-    const downloadLink = await screen.findByRole("link", { name: /Télécharger le document/ });
-    expect(downloadLink).toHaveAttribute(
-      "download",
+    await waitForDownload();
+    expect(downloadedFileNames).toEqual([
       "Synthèse Bénéfriches 05/03/2026 - Projet Écoquartier de la gare.pdf",
-    );
+    ]);
   });
 
-  it("reports a synthesis export when the user downloads the file", async () => {
+  it("reports a synthesis export once the file is downloaded", async () => {
     const { store, reconversionProjectImpacts, analyticsService } =
       await setupStoreWithProjectImpacts({ projectName: "Écoquartier de la gare" });
 
@@ -115,12 +130,10 @@ describe("SynthesisPdfExportDownload", () => {
         <SynthesisPdfExportDownload
           projectId={PROJECT_ID}
           siteId={SITE_ID}
-          onDownloadAvailable={() => {}}
+          onDownloaded={() => {}}
         />
       </Provider>,
     );
-
-    fireEvent.click(await screen.findByRole("link", { name: /Télécharger le document/ }));
 
     await waitFor(() => {
       expect(reconversionProjectImpacts.reportedImpactsExports).toEqual([
@@ -135,22 +148,24 @@ describe("SynthesisPdfExportDownload", () => {
     ]);
   });
 
-  it("makes the download available once the file is generated", async () => {
+  it("tells when the file has been downloaded", async () => {
     const { store } = await setupStoreWithProjectImpacts({ projectName: "Écoquartier de la gare" });
-    const onDownloadAvailable = vi.fn();
+    const onDownloaded = vi.fn();
 
     render(
       <Provider store={store}>
         <SynthesisPdfExportDownload
           projectId={PROJECT_ID}
           siteId={SITE_ID}
-          onDownloadAvailable={onDownloadAvailable}
+          onDownloaded={onDownloaded}
         />
       </Provider>,
     );
 
-    await screen.findByRole("link", { name: /Télécharger le document/ });
-    expect(onDownloadAvailable).toHaveBeenCalled();
+    await waitFor(() => {
+      expect(onDownloaded).toHaveBeenCalledOnce();
+    });
+    expect(downloadedFileNames).toHaveLength(1);
   });
 
   it("generates the document once, with the map of the site, after waiting for the map", async () => {
@@ -171,7 +186,7 @@ describe("SynthesisPdfExportDownload", () => {
         <SynthesisPdfExportDownload
           projectId={PROJECT_ID}
           siteId={SITE_ID}
-          onDownloadAvailable={() => {}}
+          onDownloaded={() => {}}
         />
       </Provider>,
     );
@@ -189,7 +204,7 @@ describe("SynthesisPdfExportDownload", () => {
       attributionUrl: "https://www.openstreetmap.org/copyright",
     });
 
-    await screen.findByRole("link", { name: /Télécharger le document/ });
+    await waitForDownload();
     expect(new Set(generatedDocuments.map((document) => document.props.siteMap))).toEqual(
       new Set([
         {
@@ -214,12 +229,12 @@ describe("SynthesisPdfExportDownload", () => {
         <SynthesisPdfExportDownload
           projectId={PROJECT_ID}
           siteId={SITE_ID}
-          onDownloadAvailable={() => {}}
+          onDownloaded={() => {}}
         />
       </Provider>,
     );
 
-    await screen.findByRole("link", { name: /Télécharger le document/ });
+    await waitForDownload();
     expect(new Set(generatedDocuments.map((document) => document.props.siteMap))).toEqual(
       new Set([undefined]),
     );
@@ -244,12 +259,12 @@ describe("SynthesisPdfExportDownload", () => {
         <SynthesisPdfExportDownload
           projectId={PROJECT_ID}
           siteId={SITE_ID}
-          onDownloadAvailable={() => {}}
+          onDownloaded={() => {}}
         />
       </Provider>,
     );
 
-    await screen.findByRole("link", { name: /Télécharger le document/ });
+    await waitForDownload();
     expect(siteMapImageService.requestedLocations).toEqual([]);
     expect(new Set(generatedDocuments.map((document) => document.props.siteMap))).toEqual(
       new Set([undefined]),
@@ -272,11 +287,11 @@ describe("SynthesisPdfExportDownload", () => {
         <SynthesisPdfExportDownload
           projectId={PROJECT_ID}
           siteId={SITE_ID}
-          onDownloadAvailable={() => {}}
+          onDownloaded={() => {}}
         />
       </Provider>,
     );
-    await screen.findByRole("link", { name: /Télécharger le document/ });
+    await waitForDownload();
 
     // The impacts are reloaded for a site in Angers, whose map has not arrived yet.
     let sendAngersSiteMap: ((image: SiteMapImage) => void) | undefined;
@@ -311,7 +326,7 @@ describe("SynthesisPdfExportDownload", () => {
       attributionUrl: "https://www.openstreetmap.org/copyright",
     });
 
-    await screen.findByRole("link", { name: /Télécharger le document/ });
+    await waitForDownload();
     expect(new Set(generatedDocuments.map((document) => document.props.siteMap))).toEqual(
       new Set([
         {

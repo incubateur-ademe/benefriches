@@ -2,10 +2,10 @@ import { useAppSelector } from "@/app/hooks/store.hooks";
 import { selectExportImpactsView } from "@/features/projects/application/project-impacts/selectors/exportImpacts.selectors";
 
 import PdfExportDocument from "../../../pdf-impacts-export/pdf-export";
-import PdfDownloadLink, {
+import PdfFileDownload, {
   DOCUMENT_GENERATION_ERROR_MESSAGE,
   GENERATING_DOCUMENT_MESSAGE,
-} from "./PdfDownloadLink";
+} from "./PdfFileDownload";
 import type { PdfExportSectionSelection } from "./pdfExportSections";
 import { usePdfExport } from "./usePdfExport";
 
@@ -13,14 +13,14 @@ type Props = {
   projectId: string;
   siteId: string;
   selectedSections: PdfExportSectionSelection;
-  onDownloadAvailable: () => void;
+  onDownloaded: () => void;
 };
 
 export default function PdfExportDownloadContainer({
   projectId,
   siteId,
   selectedSections,
-  onDownloadAvailable,
+  onDownloaded,
 }: Props) {
   const { loadingState, evaluationPeriodInYears, projectFeatures, siteFeatures, impacts } =
     useAppSelector(selectExportImpactsView);
@@ -32,7 +32,7 @@ export default function PdfExportDownloadContainer({
     return DOCUMENT_GENERATION_ERROR_MESSAGE;
 
   return (
-    <PdfDownloadLink
+    <PdfFileDownload
       pdfDocument={
         <PdfExportDocument
           siteFeatures={siteFeatures}
@@ -44,13 +44,13 @@ export default function PdfExportDownloadContainer({
       }
       fileNamePrefix="Export Bénéfriches"
       projectName={projectFeatures.name}
-      onDownloadAvailable={onDownloadAvailable}
       onDownloaded={() => {
         reportDownloaded({
           format: "pdf",
           document: "detailed_report",
           sections: selectedSections,
         });
+        onDownloaded();
       }}
     />
   );

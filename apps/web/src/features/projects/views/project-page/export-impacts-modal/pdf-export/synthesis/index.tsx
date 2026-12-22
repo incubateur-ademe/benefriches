@@ -5,22 +5,22 @@ import { selectImpactsSynthesisExportViewData } from "@/features/projects/core/i
 import { siteMapImageRequested } from "@/features/projects/core/site-map/siteMapImageRequested.action";
 
 import ImpactsSynthesisPdfDocument from "../../../../pdf-impacts-export/synthesis/ImpactsSynthesisPdfDocument";
-import PdfDownloadLink, {
+import PdfFileDownload, {
   DOCUMENT_GENERATION_ERROR_MESSAGE,
   GENERATING_DOCUMENT_MESSAGE,
-} from "../PdfDownloadLink";
+} from "../PdfFileDownload";
 import { usePdfExport } from "../usePdfExport";
 
 type Props = {
   projectId: string;
   siteId: string;
-  onDownloadAvailable: () => void;
+  onDownloaded: () => void;
 };
 
 export default function SynthesisPdfExportDownloadContainer({
   projectId,
   siteId,
-  onDownloadAvailable,
+  onDownloaded,
 }: Props) {
   const dispatch = useAppDispatch();
   const {
@@ -44,12 +44,12 @@ export default function SynthesisPdfExportDownloadContainer({
   if (loadingState === "error" || !synthesis || !projectFeatures || !siteFeatures)
     return DOCUMENT_GENERATION_ERROR_MESSAGE;
 
-  // react-pdf generates the file when the link mounts: wait for the map (or its failure) first, so the
+  // react-pdf generates the file when the download mounts: wait for the map (or its failure) first, so the
   // file is generated once, with its final content.
   if (!isSiteMapSettled) return GENERATING_DOCUMENT_MESSAGE;
 
   return (
-    <PdfDownloadLink
+    <PdfFileDownload
       pdfDocument={
         <ImpactsSynthesisPdfDocument
           synthesis={synthesis}
@@ -60,9 +60,9 @@ export default function SynthesisPdfExportDownloadContainer({
       }
       fileNamePrefix="Synthèse Bénéfriches"
       projectName={projectFeatures.name}
-      onDownloadAvailable={onDownloadAvailable}
       onDownloaded={() => {
         reportDownloaded({ format: "pdf", document: "synthesis" });
+        onDownloaded();
       }}
     />
   );
