@@ -8,6 +8,10 @@ mkdir .tmp-build/
 cp -v pnpm-lock.yaml package.json pnpm-workspace.yaml .tmp-build/
 cp -vr .tooling .tmp-build/.tooling
 
+# Copy reference-data package sources (buildpack will build it — skip node_modules and dist)
+mkdir -p .tmp-build/packages/reference-data
+cp -rv packages/reference-data/src packages/reference-data/package.json packages/reference-data/tsconfig.json packages/reference-data/tsdown.config.ts .tmp-build/packages/reference-data/
+
 # Copy shared package sources (buildpack will build it — skip node_modules and dist)
 mkdir -p .tmp-build/packages/shared
 cp -rv packages/shared/src packages/shared/package.json packages/shared/tsconfig.json packages/shared/tsdown.config.ts .tmp-build/packages/shared/
