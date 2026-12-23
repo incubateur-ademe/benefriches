@@ -9,7 +9,7 @@ import type {
 
 import type { SumOnEvolutionPeriodService } from "../../../sum-on-evolution-period/SumOnEvolutionPeriodService";
 import type { InputReconversionProjectData, InputSiteData } from "../projectIndirectImpacts";
-import { getUrbanProjectImpacts, getNewUsagesTaxesIncomeImpact } from "./urbanProjectImpacts";
+import { getUrbanProjectImpacts } from "./urbanProjectImpacts";
 
 const baseSiteCityData = {
   cityIsRural: false,
@@ -55,92 +55,6 @@ const buildUrbanProject = (
   },
   reinstatementExpenses: [],
 });
-
-describe("getNewUsagesTaxesIncomeImpact", () => {
-  let getWeightedYearlyValuesSpy: ReturnType<typeof mock.fn>;
-  let mockService: SumOnEvolutionPeriodService;
-
-  beforeEach(() => {
-    getWeightedYearlyValuesSpy = mock.fn((value: number) => [value, value, value]);
-    mockService = {
-      getWeightedYearlyValues: getWeightedYearlyValuesSpy,
-    } as unknown as SumOnEvolutionPeriodService;
-  });
-
-  it("returns empty array if no RESIDENTIAL or OFFICES surfaces", () => {
-    const result = getNewUsagesTaxesIncomeImpact({
-      buildingsFloorAreaDistribution: { RECREATIONAL_FACILITY: 500 },
-      sumOnEvolutionPeriodService: mockService,
-    });
-    assert.strictEqual(result.length, 0);
-  });
-
-  it("returns projectNewHousesTaxesIncome > 0 if no RESIDENTIAL > 0", () => {
-    const result = getNewUsagesTaxesIncomeImpact({
-      buildingsFloorAreaDistribution: { RESIDENTIAL: 2_000 },
-      sumOnEvolutionPeriodService: mockService,
-    });
-
-    const housesImpact = result.find((r) => r.name === "projectNewHousesTaxesIncome");
-    assert.ok(housesImpact !== undefined);
-    assert.ok(housesImpact.total > 0);
-  });
-
-  it("excludes projectNewHousesTaxesIncome if no RESIDENTIAL === 0", () => {
-    const result = getNewUsagesTaxesIncomeImpact({
-      buildingsFloorAreaDistribution: { RESIDENTIAL: 0 },
-      sumOnEvolutionPeriodService: mockService,
-    });
-    assert.strictEqual(
-      result.find((r) => r.name === "projectNewHousesTaxesIncome"),
-      undefined,
-    );
-  });
-
-  it("returns projectNewCompanyTaxationIncome if OFFICES > 0", () => {
-    const result = getNewUsagesTaxesIncomeImpact({
-      buildingsFloorAreaDistribution: { OFFICES: 1_000 },
-      sumOnEvolutionPeriodService: mockService,
-    });
-
-    const officeImpact = result.find((r) => r.name === "projectNewCompanyTaxationIncome");
-    assert.ok(officeImpact !== undefined);
-    assert.ok(officeImpact.total > 0);
-  });
-
-  it("computes right taxes for new offices surfaces", () => {
-    getNewUsagesTaxesIncomeImpact({
-      buildingsFloorAreaDistribution: { OFFICES: 15 },
-      sumOnEvolutionPeriodService: mockService,
-    });
-
-    const firstArg = getWeightedYearlyValuesSpy.mock.calls[0]?.arguments[0] as number;
-    const secondArg = getWeightedYearlyValuesSpy.mock.calls[0]?.arguments[1];
-    assert.ok(Math.abs(firstArg - 2_018) < 0.5);
-    assert.deepStrictEqual(secondArg, ["gdp_evolution", "discount"]);
-  });
-
-  it("returns two entries if RESIDENTIAL > 0 and OFFICES > 0", () => {
-    const result = getNewUsagesTaxesIncomeImpact({
-      buildingsFloorAreaDistribution: { RESIDENTIAL: 1_000, OFFICES: 500 },
-      sumOnEvolutionPeriodService: mockService,
-    });
-    assert.strictEqual(result.length, 2);
-  });
-
-  it("computes coherent values for cumulativeByYear", () => {
-    const result = getNewUsagesTaxesIncomeImpact({
-      buildingsFloorAreaDistribution: { RESIDENTIAL: 1_000 },
-      sumOnEvolutionPeriodService: mockService,
-    });
-    const [item] = result;
-    assert.ok(item !== undefined);
-    assert.ok((item.cumulativeByYear[0] ?? 0) < (item.cumulativeByYear[1] ?? 0));
-    assert.ok((item.cumulativeByYear[1] ?? 0) < (item.cumulativeByYear[2] ?? 0));
-  });
-});
-
-// ---------------------------------------------------------------------------
 
 describe("getUrbanProjectImpacts", () => {
   let getWeightedYearlyValuesSpy: ReturnType<typeof mock.fn>;

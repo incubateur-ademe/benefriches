@@ -40,6 +40,7 @@ copy_env() {
   echo "=== worktree-setup $(date) ==="
 
   pnpm install && \
+  pnpm --filter reference-data build && \
   pnpm --filter shared build && \
   { copy_env apps/web; true; } && \
   { copy_env apps/api; true; } && \

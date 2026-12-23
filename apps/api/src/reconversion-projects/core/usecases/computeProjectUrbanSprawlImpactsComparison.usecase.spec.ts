@@ -330,14 +330,11 @@ describe("ComputeProjectUrbanSprawlImpactsComparisonUseCase", () => {
         Math.abs(projectNewHousesTaxesIncomeTotal - 193755) < 0.5,
     );
 
-    const projectNewCompanyTaxationIncomeTotal =
-      data.projectOnSimulationSiteImpactsData.details.find(
-        ({ name }) => name === "projectNewCompanyTaxationIncome",
-      )?.total;
-    assert.ok(
-      projectNewCompanyTaxationIncomeTotal !== undefined &&
-        Math.abs(projectNewCompanyTaxationIncomeTotal - 595807) < 0.5,
+    const projectNewCompanyTaxationIncome = data.projectOnSimulationSiteImpactsData.details.find(
+      ({ name }) => name === "projectNewCompanyTaxationIncome",
     );
+    assert.ok(projectNewCompanyTaxationIncome !== undefined);
+    assert.equal(Math.round(projectNewCompanyTaxationIncome.detailsByYear[0] ?? 0), 86777);
 
     const taxesIncomeTotal = data.simulationSiteStatuQuoImpactsData.details.find(
       ({ name }) => name === "taxesIncome",

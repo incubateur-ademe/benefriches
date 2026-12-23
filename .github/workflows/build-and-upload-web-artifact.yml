@@ -20,6 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/setup-pnpm
+      - name: Build reference-data
+        run: pnpm --filter reference-data build
       - name: Build shared
         run: pnpm --filter shared build
       - name: Build web

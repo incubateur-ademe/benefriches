@@ -87,11 +87,11 @@ describe("buildImpactsSynthesis", () => {
       evaluationPeriodInYears: 50,
       score: {
         letterGrade: "B",
-        letterGradeWithModifiers: "B",
+        letterGradeWithModifiers: "B+",
         title: "Projet à impact positif",
-        body: "Notamment sur l'emploi, la qualité de vie des riverains et l'environnement.",
+        body: "Notamment sur les finances publiques, l'emploi, la qualité de vie des riverains et l'environnement.",
         families: [
-          { key: "localAuthorityEconomicScore", letterGrade: "C", letterGradeWithModifiers: "C" },
+          { key: "localAuthorityEconomicScore", letterGrade: "B", letterGradeWithModifiers: "B" },
           { key: "fullTimeJobsScore", letterGrade: "B", letterGradeWithModifiers: "B" },
           { key: "localPeopleQualityOfLifeScore", letterGrade: "A", letterGradeWithModifiers: "A" },
           { key: "environmentScore", letterGrade: "B", letterGradeWithModifiers: "B" },
@@ -112,20 +112,21 @@ describe("buildImpactsSynthesis", () => {
         },
         {
           kind: "localAuthorityFinances",
-          value: about(57920),
+          value: about(1123306),
           // the tax revenue the Aperçu card shows; the roads and utilities maintenance is in the rest
-          mainImpact: { name: "taxesIncome", amount: about(233707) },
+          mainImpact: { name: "taxesIncome", amount: about(1299092) },
         },
       ],
       costBenefit: {
         economicBalanceTotal: -351999,
-        socioEconomicImpactsTotal: about(63767),
-        total: about(-288232),
+        socioEconomicImpactsTotal: about(1129153),
+        total: about(777154),
         breakEven: {
-          status: "notCompensatedWithinPeriod",
-          headline: "Sur 50 ans",
-          title: "Coût de l'opération non compensé",
-          body: "Les impacts socio-économiques ne compenseront pas le coût de l'opération.",
+          status: "compensated",
+          headline: "En 8 ans",
+          title: "Coût de l'opération compensé",
+          body: "Les impacts socio-économiques compenseront le coût de l'opération en 2037.",
+          year: 2037,
         },
         // the amounts of the curve are checked on shorter periods and by the invariants below
         cumulativeBalanceByYear: Array.from({ length: 50 }, (_, index) => ({
@@ -135,7 +136,7 @@ describe("buildImpactsSynthesis", () => {
       },
       byBearer: {
         developer: { name: "Anjou Aménagement", amount: -351999 },
-        localAuthority: about(57920),
+        localAuthority: about(1123306),
         localPeopleOrCompany: about(4490),
         humanity: about(1357),
       },
@@ -147,12 +148,12 @@ describe("buildImpactsSynthesis", () => {
         ],
         // the taxes on the new houses and companies, the roads and utilities maintenance
         localAuthority: [
-          { name: "taxesIncome", amount: about(233707) },
+          { name: "taxesIncome", amount: about(1299092) },
           { name: "municipalityExpenses", amount: about(-175786) },
         ],
       },
       avoidedCosts: {
-        headline: "+233\u202f707\u00a0€",
+        headline: "+1\u202f299\u202f092\u00a0€",
         title: "Gains pour la collectivité",
         body: "grâce aux recettes fiscales supplémentaires",
         isPositive: true,
@@ -221,8 +222,8 @@ describe("buildImpactsSynthesis", () => {
         { kind: "greenSoilsSurface", value: -7000, siteSurfaceArea: 14000 },
         {
           kind: "localAuthorityFinances",
-          value: about(635092),
-          mainImpact: { name: "taxesIncome", amount: about(635728) },
+          value: about(1675362),
+          mainImpact: { name: "taxesIncome", amount: about(1675998) },
         },
       ]);
     });
@@ -483,7 +484,7 @@ describe("buildImpactsSynthesis", () => {
 
     it("follows the evaluation period, as the app's card does", () => {
       expect(buildSynthesisOver(10, railwayFricheUrbanProjectEvaluation).avoidedCosts).toEqual({
-        headline: "+89\u202f262\u00a0€",
+        headline: "+455\u202f272\u00a0€",
         title: "Gains pour la collectivité",
         body: "grâce aux recettes fiscales supplémentaires",
         isPositive: true,
@@ -501,7 +502,7 @@ describe("buildImpactsSynthesis", () => {
 
     it("tells a loss when the main local authority impact is negative", () => {
       expect(buildWithIndirectEconomicImpacts(negated)).toEqual({
-        headline: "-233\u202f707\u00a0€",
+        headline: "-1\u202f299\u202f092\u00a0€",
         title: "Pertes pour la collectivité",
         body: "à cause d'une perte de recettes fiscales",
         isPositive: false,

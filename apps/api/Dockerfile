@@ -49,7 +49,7 @@ COPY packages/shared ./packages/shared
 COPY packages/reference-data ./packages/reference-data
 COPY apps/api ./apps/api
 # Build shared first (api depends on packages/shared/dist), then the API.
-RUN pnpm --filter shared build && pnpm --filter reference-data build && pnpm --filter=api build
+RUN pnpm --filter reference-data build && pnpm --filter shared build && pnpm --filter=api build
 
 # Runtime stage
 FROM base AS runtime

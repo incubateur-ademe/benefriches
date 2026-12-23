@@ -333,6 +333,9 @@ importers:
       '@types/node':
         specifier: ^26.6.6
         version: 26.6.6
+      convert-csv-to-json:
+        specifier: ~4.106.0
+        version: 4.106.0
       tsdown:
         specifier: ^0.23.7
         version: 0.23.7(oxc-resolver@11.24.2)(tsx@4.23.15)(typescript@7.0.2)(unrun@0.2.39)
@@ -348,6 +351,9 @@ importers:
 
   packages/shared:
     dependencies:
+      '@benefriches/reference-data':
+        specifier: workspace:*
+        version: link:../reference-data
       date-fns:
         specifier: ~4.4.0
         version: 4.4.0
@@ -3572,6 +3578,9 @@ packages:
   content-type@2.1.0:
     resolution: {integrity: sha512-mj7UPXE0jaqaOsukNZRUEfEi2AcL7C/vwmwcHV0O97eO1E1pxBZuyjlZrx5seTaNBg1U6+o35wpa35Qfcc+7ag==}
     engines: {node: '>=18'}
+
+  convert-csv-to-json@4.106.0:
+    resolution: {integrity: sha512-6c9Kv7PMQAsLWhJ7F6QjA4ySLLS9p/3344gNlBSsHth5zAFJ20CW9qeiA+7l0x/LTB/Mx/u1K0r40oaUvhPBPg==}
 
   convert-hrtime@5.0.0:
     resolution: {integrity: sha512-lOETlkIeYSJWcbbcvjRKGxVMXJR+8+OQb/mTPbA4ObPMytYIsUbuOE0Jzy60hjARYszq1id0j8KgVhC+WGZVTg==}
@@ -9552,6 +9561,8 @@ snapshots:
   content-disposition@2.0.1: {}
 
   content-type@2.1.0: {}
+
+  convert-csv-to-json@4.106.0: {}
 
   convert-hrtime@5.0.0: {}
 

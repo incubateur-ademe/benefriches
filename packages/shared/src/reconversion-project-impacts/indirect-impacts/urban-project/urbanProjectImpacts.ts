@@ -1,5 +1,3 @@
-import { computeEstimatedPropertyTaxesAmount } from "../../../financial";
-import type { BuildingsUseDistribution } from "../../../reconversion-projects";
 import { computeDefaultOperationsFullTimeJobsFromBuildingsAreaDistribution } from "../../../reconversion-projects";
 import { sumList, sumListWithKey } from "../../../services";
 import type { SumOnEvolutionPeriodService } from "../../../sum-on-evolution-period/SumOnEvolutionPeriodService";
@@ -15,50 +13,9 @@ import {
   getFricheRoadsAndUtilitiesExpensesImpact,
   getLocalPropertyIncreaseWithFricheRemovalImpacts,
 } from "../site-reconversion/siteReconversionRelatedEconomicImpacts";
+import { getNewUsagesTaxesIncomeImpact } from "./taxes-income/urbanProjectTaxesIncomes";
 import { YearlyTravelRelatedImpacts } from "./travel-related-impacts-service/YearlyTravelRelatedImpacts";
 import { YearlyUrbanFreshnessRelatedImpacts } from "./urban-freshness-related-impacts-service/YearlyUrbanFreshnessRelatedImpacts";
-
-export const getNewUsagesTaxesIncomeImpact = ({
-  buildingsFloorAreaDistribution,
-  sumOnEvolutionPeriodService,
-}: {
-  buildingsFloorAreaDistribution: BuildingsUseDistribution;
-  sumOnEvolutionPeriodService: SumOnEvolutionPeriodService;
-}): ProjectIndirectImpactItemView<ProjectIndirectEconomicImpactName>[] => {
-  const impacts: ProjectIndirectImpactItemView<ProjectIndirectEconomicImpactName>[] = [];
-
-  const newHousesSurfaceArea = buildingsFloorAreaDistribution.RESIDENTIAL ?? 0;
-
-  if (newHousesSurfaceArea > 0) {
-    const detailsByYear = sumOnEvolutionPeriodService.getWeightedYearlyValues(
-      computeEstimatedPropertyTaxesAmount(newHousesSurfaceArea),
-      ["gdp_evolution", "discount"],
-    );
-    impacts.push({
-      detailsByYear,
-      total: sumList(detailsByYear),
-      cumulativeByYear: computeCumulativeByYear(detailsByYear),
-      name: "projectNewHousesTaxesIncome",
-    });
-  }
-
-  const newCompanySurfaceArea = buildingsFloorAreaDistribution.OFFICES ?? 0;
-
-  if (newCompanySurfaceArea > 0) {
-    const detailsByYear = sumOnEvolutionPeriodService.getWeightedYearlyValues(
-      (2018 * newCompanySurfaceArea) / 15,
-      ["gdp_evolution", "discount"],
-    );
-    impacts.push({
-      detailsByYear,
-      cumulativeByYear: computeCumulativeByYear(detailsByYear),
-      total: sumList(detailsByYear),
-      name: "projectNewCompanyTaxationIncome",
-    });
-  }
-
-  return impacts;
-};
 
 type UrbanProjectImpactsProps = {
   reconversionProject: InputReconversionProjectData & {
@@ -122,15 +79,6 @@ export const getUrbanProjectImpacts = ({
     });
   };
 
-  // --- Taxes liées aux nouveaux usages ---
-  economicImpacts.push(
-    ...getNewUsagesTaxesIncomeImpact({
-      buildingsFloorAreaDistribution:
-        reconversionProject.developmentPlan.features.buildingsFloorAreaDistribution,
-      sumOnEvolutionPeriodService,
-    }),
-  );
-
   // ETP
   const operationsFullTimeJobs = computeDefaultOperationsFullTimeJobsFromBuildingsAreaDistribution(
     reconversionProject.developmentPlan.features.buildingsFloorAreaDistribution,
@@ -138,9 +86,19 @@ export const getUrbanProjectImpacts = ({
   if (operationsFullTimeJobs) {
     impactsMetrics.push({
       name: "operationsFullTimeJobs",
-      total: operationsFullTimeJobs,
+      total: operationsFullTimeJobs.total,
     });
   }
+
+  // --- Taxes liées aux nouveaux usages ---
+  economicImpacts.push(
+    ...getNewUsagesTaxesIncomeImpact({
+      buildingsFloorAreaDistribution:
+        reconversionProject.developmentPlan.features.buildingsFloorAreaDistribution,
+      operationsFullTimeJobs,
+      sumOnEvolutionPeriodService,
+    }),
+  );
 
   if (relatedSite.nature === "FRICHE") {
     economicImpacts.push(

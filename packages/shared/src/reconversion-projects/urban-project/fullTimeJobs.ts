@@ -1,5 +1,5 @@
-import { typedObjectEntries } from "../../object-entries";
-import { roundTo1Digit } from "../../services";
+import { typedFromEntries, typedObjectEntries } from "../../object-entries";
+import { roundTo1Digit, sumObjectValues } from "../../services";
 import type { BuildingsUseDistribution } from "./uses/urbanProjectUse";
 
 export const JOBS_RATIO_PER_BUILDING_USAGE_SQUARE_METER: BuildingsUseDistribution = {
@@ -34,23 +34,21 @@ export const JOBS_RATIO_PER_BUILDING_USAGE: BuildingsUseDistribution = {
 export const computeDefaultOperationsFullTimeJobsFromBuildingsAreaDistribution = (
   buildingsFloorAreaDistribution: BuildingsUseDistribution,
 ) => {
-  const value = roundTo1Digit(
-    typedObjectEntries(buildingsFloorAreaDistribution).reduce(
-      (total, [surfaceName, surfaceArea]) => {
-        const squareMetersPerWorker = JOBS_RATIO_PER_BUILDING_USAGE_SQUARE_METER[surfaceName];
-        if (squareMetersPerWorker && surfaceArea) {
-          return total + roundTo1Digit(surfaceArea / squareMetersPerWorker);
-        }
-        if (JOBS_RATIO_PER_BUILDING_USAGE[surfaceName]) {
-          return total + JOBS_RATIO_PER_BUILDING_USAGE[surfaceName];
-        }
-        return total;
-      },
-      0,
-    ),
+  const fullTimeJobsByUsage = typedFromEntries(
+    typedObjectEntries(buildingsFloorAreaDistribution).map(([surfaceName, surfaceArea]) => {
+      const squareMetersPerWorker = JOBS_RATIO_PER_BUILDING_USAGE_SQUARE_METER[surfaceName];
+      if (squareMetersPerWorker && surfaceArea) {
+        return [surfaceName, roundTo1Digit(surfaceArea / squareMetersPerWorker)];
+      }
+      if (JOBS_RATIO_PER_BUILDING_USAGE[surfaceName]) {
+        return [surfaceName, JOBS_RATIO_PER_BUILDING_USAGE[surfaceName]];
+      }
+      return [surfaceName, undefined];
+    }),
   );
-  if (value === 0) {
+  const total = roundTo1Digit(sumObjectValues(fullTimeJobsByUsage));
+  if (total === 0) {
     return undefined;
   }
-  return value;
+  return { total, fullTimeJobsByUsage };
 };

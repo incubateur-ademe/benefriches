@@ -29,6 +29,7 @@ FROM base AS deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml ./
 # .tooling holds tsconfig.base.json, extended by packages/shared during its build.
 COPY .tooling ./.tooling/
+COPY packages/reference-data/package.json ./packages/reference-data/package.json
 COPY packages/shared/package.json ./packages/shared/package.json
 COPY apps/web/package.json ./apps/web/package.json
 # Required by web's `copy-dsfr-to-public` postinstall: it asserts an index.html
@@ -51,6 +52,7 @@ FROM deps AS build
 # Bring in source on top of the installed node_modules + generated public/dsfr.
 # packages/shared is copied whole; apps/web src is layered over the deps stage,
 # preserving the generated apps/web/public/dsfr produced by postinstall above.
+COPY packages/reference-data ./packages/reference-data
 COPY packages/shared ./packages/shared
 COPY apps/web/src ./apps/web/src
 COPY apps/web/vite-plugins ./apps/web/vite-plugins
@@ -58,7 +60,7 @@ COPY apps/web/vite.config.ts apps/web/tsconfig*.json ./apps/web/
 # Build shared first (web depends on packages/shared/dist), then the webapp.
 # `pnpm --filter web build` self-runs the prebuild `react-dsfr update-icons`,
 # which crawls the full web source to patch icons.css (needs source present here).
-RUN pnpm --filter shared build && pnpm --filter=web build
+RUN pnpm --filter reference-data build && pnpm --filter shared build && pnpm --filter=web build
 
 # Runtime stage with nginx (no node/pnpm needed).
 FROM nginx:alpine AS runtime-nginx

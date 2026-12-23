@@ -26,7 +26,8 @@
   "dependencies": {
     "date-fns": "~4.4.0",
     "uuid": "~14.0.3",
-    "zod": "~4.6.7"
+    "zod": "~4.6.7",
+    "@benefriches/reference-data": "workspace:*"
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "~6.0.2",

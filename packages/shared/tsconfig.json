@@ -5,6 +5,7 @@
     "module": "preserve",
     "lib": ["es2024"],
     "moduleDetection": "force",
+    "moduleResolution": "bundler",
     "outDir": "dist",
     "rootDir": "src",
     "declaration": true,
