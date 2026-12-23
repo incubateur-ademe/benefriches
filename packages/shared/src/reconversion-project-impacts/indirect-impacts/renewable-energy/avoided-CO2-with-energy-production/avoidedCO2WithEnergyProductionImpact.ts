@@ -1,10 +1,8 @@
+import { REFERENCE_DATA } from "@benefriches/reference-data";
+
 type AvoidedCO2WithEnergyProductionImpactInput = {
   forecastAnnualEnergyProductionMWh: number;
 };
-
-const AVERAGE_FRENCH_ENERGY_PRODUCTION_CO2_GRAMS_PER_KWH = 80.1;
-
-const PHOTOVOLTAIC_FRENCH_ENERGY_PRODUCTION_CO2_GRAMS_PER_KWH = 55;
 
 const GRAMS_TO_TONS_RATIO = 0.000001;
 
@@ -15,8 +13,8 @@ export const computeAvoidedCO2TonsWithEnergyProductionImpact = (
 
   const resultInGrams =
     forecastAnnualEnergyProductionKWh *
-    (AVERAGE_FRENCH_ENERGY_PRODUCTION_CO2_GRAMS_PER_KWH -
-      PHOTOVOLTAIC_FRENCH_ENERGY_PRODUCTION_CO2_GRAMS_PER_KWH);
+    (REFERENCE_DATA.CONTENU_CO2EQ_PHOTOVOLTAIQUE_GCO2_PAR_KWH.value -
+      REFERENCE_DATA.CONTENU_CO2EQ_MIX_MOYEN_FRANCE_GCO2_PAR_KWH.value);
 
   return resultInGrams * GRAMS_TO_TONS_RATIO;
 };

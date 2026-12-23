@@ -1,3 +1,5 @@
+import { REFERENCE_DATA } from "@benefriches/reference-data";
+
 import type { TExpense } from "../../financial";
 import { roundEstimatedValue } from "../../services/round-numbers/roundEstimatedValue";
 
@@ -8,9 +10,9 @@ export type RecurringExpense = TExpense<RecurringExpensePurpose>;
 
 // All data from Comité de régulation de l'énergie 2026
 const PHOTOVOLTAIC_POWER_PLANT_ECONOMICAL_RATIO_EURO_PER_KWC_PER_YEAR = {
-  rent: 7,
-  maintenance: 18,
-  taxes: 3.542,
+  rent: REFERENCE_DATA.COUT_DEXPLOITATION_CENTRALE_PV_LOYER_EUR_PAR_KWC.value,
+  maintenance: REFERENCE_DATA.COUT_DEXPLOITATION_CENTRALE_PV_ENTRETIEN_EUR_PAR_KWC.value,
+  taxes: REFERENCE_DATA.COUT_DEXPLOITATION_CENTRALE_PV_IMPOTS_ET_TAXES_EUR_PAR_KWC.value,
 };
 
 const computeDefaultPhotovoltaicYearlyRentAmount = (electricalPowerKWc: number) => {

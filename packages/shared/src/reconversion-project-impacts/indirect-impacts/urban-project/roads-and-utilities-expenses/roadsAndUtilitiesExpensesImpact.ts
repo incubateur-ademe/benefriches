@@ -1,8 +1,9 @@
+import { REFERENCE_DATA } from "@benefriches/reference-data";
+
 import type { SumOnEvolutionPeriodService } from "../../../../sum-on-evolution-period/SumOnEvolutionPeriodService";
 
-const FRICHE_ROAD_AND_UTILITIES_MAINTENANCE_EURO_PER_HECTARE_PER_YEAR = 8995;
 export const computeFricheYearlyRoadsAndUtilitiesMaintenanceExpenses = (surfaceArea: number) => {
-  return (surfaceArea / 10000) * FRICHE_ROAD_AND_UTILITIES_MAINTENANCE_EURO_PER_HECTARE_PER_YEAR;
+  return (surfaceArea / 10000) * REFERENCE_DATA.ENTRETIEN_DES_VRD_FRICHE_EUR_PAR_HA_PAR_AN.value;
 };
 
 type Props = {
@@ -25,12 +26,11 @@ export const computeFricheRoadsAndUtilitiesExpensesImpacts = ({
   return undefined;
 };
 
-const AVOIDED_ROAD_AND_UTILITIES_MAINTENANCE_WITH_FRICHE_EURO_PER_HECTARE_PER_YEAR = 19952;
 export const computeAvoidedWithFricheYearlyRoadsAndUtilitiesMaintenanceExpenses = (
   surfaceArea: number,
 ) => {
   return (
     (surfaceArea / 10000) *
-    AVOIDED_ROAD_AND_UTILITIES_MAINTENANCE_WITH_FRICHE_EURO_PER_HECTARE_PER_YEAR
+    REFERENCE_DATA.ENTRETIEN_DES_VRD_EXTENSION_URBAINE_EUR_PAR_HA_PAR_AN.value
   );
 };

@@ -1,7 +1,182 @@
-﻿Libellé,Clé,Valeur,Unité,Source,Url,"Vérifié le ",Année de référence
+﻿Libellé,Valeur,Unité,Clé d'identification dans le code,Année de référence,Source,Url,"Vérifié le ",Groupe
 "Fiscalité locale par salarié du
-secteur privé",FISCALITE_LOCALE_PAR_SALARIE_DU_SECTEUR_PRIVE_EUR,1785,€,"BAROMETRE DE LA
+secteur privé",1785,€,FISCALITE_LOCALE_PAR_SALARIE_DU_SECTEUR_PRIVE_EUR,2025,"BAROMETRE DE LA
 FISCALITE LOCALE
-EDITION 2026 - DONNÉES 2025",https://www.medef.com/uploads/media/node/0020/09/1908742-barometre-de-la-fiscalite-locale-2026-07-10-2026.pdf,22 décembre 2026,2025
-,,,,,,,
-,,,,,,,
+EDITION 2026 - DONNÉES 2025",https://www.medef.com/uploads/media/node/0020/09/1908742-barometre-de-la-fiscalite-locale-2026-07-10-2026.pdf,22 décembre 2026,
+"Employé par établissement - Loisirs, sports et culture",6,,EMPLOYE_PAR_ETABLISSEMENT_LOISIRS_SPORTS_ET_CULTURE,,,,,Emploi
+Exploitation agricole -  Élevage bovin,"1,09",emploi par ha,EXPLOITATION_AGRICOLE_ELEVAGE_BOVIN_EMPLOI_PAR_HA,,,,,Emploi
+Exploitation agricole -  Élevage de volailles et granivores,"1,17",emploi par ha,EXPLOITATION_AGRICOLE_ELEVAGE_DE_VOLAILLES_ET_GRANIVORES_EMPLOI_PAR_HA,,,,,Emploi
+Exploitation agricole -  Élevage ovin et caprin,"0,82",emploi par ha,EXPLOITATION_AGRICOLE_ELEVAGE_OVIN_ET_CAPRIN_EMPLOI_PAR_HA,,,,,Emploi
+Exploitation agricole -  Élevage porcin,"1,23",emploi par ha,EXPLOITATION_AGRICOLE_ELEVAGE_PORCIN_EMPLOI_PAR_HA,,,,,Emploi
+Exploitation agricole -  Fruits et autres cultures permanentes,"1,68",emploi par ha,EXPLOITATION_AGRICOLE_FRUITS_ET_AUTRES_CULTURES_PERMANENTES_EMPLOI_PAR_HA,,,,,Emploi
+Exploitation agricole -  Polyculture / polyélevage,"1,09",emploi par ha,EXPLOITATION_AGRICOLE_POLYCULTURE_POLYELEVAGE_EMPLOI_PAR_HA,,,,,Emploi
+"Exploitation agricole - céréales et oléagineux ","0,7",emploi par ha,EXPLOITATION_AGRICOLE_CEREALES_ET_OLEAGINEUX_EMPLOI_PAR_HA,,,,,Emploi
+Exploitation agricole - horticulture,"2,75",emploi par ha,EXPLOITATION_AGRICOLE_HORTICULTURE_EMPLOI_PAR_HA,,,,,Emploi
+Exploitation agricole - Maraîchage,"2,6",emploi par ha,EXPLOITATION_AGRICOLE_MARAICHAGE_EMPLOI_PAR_HA,,,,,Emploi
+Exploitation agricole - Viticulture,"1,51",emploi par ha,EXPLOITATION_AGRICOLE_VITICULTURE_EMPLOI_PAR_HA,,,,,Emploi
+Exploitation agricole - grandes cultures légumières,"1,1",emploi par ha,EXPLOITATION_AGRICOLE_GRANDES_CULTURES_LEGUMIERES_EMPLOI_PAR_HA,,,,,Emploi
+Surface pour un employé - Autres équipements (hors parking silo),20,m2,SURFACE_POUR_UN_EMPLOYE_AUTRES_EQUIPEMENTS_HORS_PARKING_SILO_M2,,,,,Emploi
+Surface pour un employé - Bureaux,15,m2,SURFACE_POUR_UN_EMPLOYE_BUREAUX_M2,,,,,Emploi
+Surface pour un employé - Commerces,23,m2,SURFACE_POUR_UN_EMPLOYE_COMMERCES_M2,,,,,Emploi
+Surface pour un employé - Etablissement hospitalier,30,m2,SURFACE_POUR_UN_EMPLOYE_ETABLISSEMENT_HOSPITALIER_M2,,,,,Emploi
+Surface pour un employé - Etablissement médico-social,72,m2,SURFACE_POUR_UN_EMPLOYE_ETABLISSEMENT_MEDICOSOCIAL_M2,,,,,Emploi
+Surface pour un employé - Etablissements éducatifs,130,m2,SURFACE_POUR_UN_EMPLOYE_ETABLISSEMENTS_EDUCATIFS_M2,,,,,Emploi
+"Surface pour un employé - Locaux artisanaux, industriels",70,m2,SURFACE_POUR_UN_EMPLOYE_LOCAUX_ARTISANAUX_INDUSTRIELS_M2,,,,,Emploi
+Surface pour un employé - Parking silo,0,m2,SURFACE_POUR_UN_EMPLOYE_PARKING_SILO_M2,,,,,Emploi
+Surface pour un employé - Services de proximité,20,m2,SURFACE_POUR_UN_EMPLOYE_SERVICES_DE_PROXIMITE_M2,,,,,Emploi
+Surface pour un employé - Services de santé de proximité,25,m2,SURFACE_POUR_UN_EMPLOYE_SERVICES_DE_SANTE_DE_PROXIMITE_M2,,,,,Emploi
+Revenus exploitation agricole - céréales et oléagineux - subventions,270,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_CEREALES_ET_OLEAGINEUX_SUBVENTIONS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole - céréales et oléagineux - vente de produits,1350,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_CEREALES_ET_OLEAGINEUX_VENTE_DE_PRODUITS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole - céréales et oléagineux - autres,70,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_CEREALES_ET_OLEAGINEUX_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole - Maraîchage - subventions,1160,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_MARAICHAGE_SUBVENTIONS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole - Maraîchage - vente de produits,21630,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_MARAICHAGE_VENTE_DE_PRODUITS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole - Maraîchage - autres,880,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_MARAICHAGE_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole - horticulture - subventions,630,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_HORTICULTURE_SUBVENTIONS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole - horticulture - vente de produits,37550,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_HORTICULTURE_VENTE_DE_PRODUITS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole - horticulture - autres,1660,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_HORTICULTURE_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole - Viticulture - subventions,380,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_VITICULTURE_SUBVENTIONS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole - Viticulture - vente de produits,9330,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_VITICULTURE_VENTE_DE_PRODUITS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole - Viticulture - autres,1260,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_VITICULTURE_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Fruits et autres cultures permanentes - subventions,1190,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_FRUITS_ET_AUTRES_CULTURES_PERMANENTES_SUBVENTIONS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Fruits et autres cultures permanentes  - vente de produits,6390,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_FRUITS_ET_AUTRES_CULTURES_PERMANENTES_VENTE_DE_PRODUITS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Fruits et autres cultures permanentes  - autres,550,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_FRUITS_ET_AUTRES_CULTURES_PERMANENTES_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Élevage bovin - subventions,410,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_ELEVAGE_BOVIN_SUBVENTIONS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Élevage bovin - vente de produits,2040,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_ELEVAGE_BOVIN_VENTE_DE_PRODUITS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Élevage bovin - autres,160,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_ELEVAGE_BOVIN_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Élevage porcin - subventions,370,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_ELEVAGE_PORCIN_SUBVENTIONS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Élevage porcin - vente de produits,12960,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_ELEVAGE_PORCIN_VENTE_DE_PRODUITS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Élevage porcin - autres,360,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_ELEVAGE_PORCIN_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Élevage de volailles et granivores - subventions,450,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_ELEVAGE_DE_VOLAILLES_ET_GRANIVORES_SUBVENTIONS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Élevage de volailles et granivores - vente de produits,4900,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_ELEVAGE_DE_VOLAILLES_ET_GRANIVORES_VENTE_DE_PRODUITS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Élevage de volailles et granivores - autres,350,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_ELEVAGE_DE_VOLAILLES_ET_GRANIVORES_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Élevage ovin et caprin - subventions,490,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_ELEVAGE_OVIN_ET_CAPRIN_SUBVENTIONS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Élevage ovin et caprin - vente de produits,1120,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_ELEVAGE_OVIN_ET_CAPRIN_VENTE_DE_PRODUITS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Élevage ovin et caprin - autres,70,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_ELEVAGE_OVIN_ET_CAPRIN_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Polyculture / polyélevage - subventions,390,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_POLYCULTURE_POLYELEVAGE_SUBVENTIONS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Polyculture / polyélevage - vente de produits,2250,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_POLYCULTURE_POLYELEVAGE_VENTE_DE_PRODUITS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Polyculture / polyélevage - autres,180,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_POLYCULTURE_POLYELEVAGE_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Grandes cultures légumières - subventions,360,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_GRANDES_CULTURES_LEGUMIERES_SUBVENTIONS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Grandes cultures légumières - vente de produits,3020,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_GRANDES_CULTURES_LEGUMIERES_VENTE_DE_PRODUITS_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+Revenus exploitation agricole -  Grandes cultures légumières - autres,230,€ par ha par an,REVENUS_EXPLOITATION_AGRICOLE_GRANDES_CULTURES_LEGUMIERES_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Revenus d’exploitation
+"Entretien des VRD Friche ",8995,€ par ha par an,ENTRETIEN_DES_VRD_FRICHE_EUR_PAR_HA_PAR_AN,,,,,
+Entretien des VRD - extension urbaine,19952,€ par ha par an,ENTRETIEN_DES_VRD_EXTENSION_URBAINE_EUR_PAR_HA_PAR_AN,,,,,
+Investissement VRD - extension urbaine,86289,€ par ha,INVESTISSEMENT_VRD_EXTENSION_URBAINE_EUR_PAR_HA,,,,,
+"Durée moyenne détention logement ",33,années,DUREE_MOYENNE_DETENTION_LOGEMENT_ANNEES,,,,,
+Part des logement sociaux,20,pourcentage,PART_DES_LOGEMENT_SOCIAUX_POURCENTAGE,,,,,
+Coût d’installation - projet urbain - développement,54,€ par m2,COUT_DINSTALLATION_PROJET_URBAIN_DEVELOPPEMENT_EUR_PAR_M2,,,,,
+Coût d’installation - projet urbain - Études,6,€ par m2,COUT_DINSTALLATION_PROJET_URBAIN_ETUDES_EUR_PAR_M2,,,,,
+Kilometres évités par voyageur,"1,2",,KILOMETRES_EVITES_PAR_VOYAGEUR,,,,,Déplacement
+Personnes impactées,"50",pourcentage,PERSONNES_IMPACTEES_POURCENTAGE,,,,,Déplacement
+Personne par vehicule,"1,45",,PERSONNE_PAR_VEHICULE,,,,,Déplacement
+"Temps de déplacement gagné ",2,min par personne,TEMPS_DE_DEPLACEMENT_GAGNE_MIN_PAR_PERSONNE,,,,,Déplacement
+Nombre de jours impactés par résident,365,,NOMBRE_DE_JOURS_IMPACTES_PAR_RESIDENT,,,,,Déplacement
+Nombre de jours impactés par travailleur,220,,NOMBRE_DE_JOURS_IMPACTES_PAR_TRAVAILLEUR,,,,,Déplacement
+Nombre moyen d’accidents de la route pour 100 000 000 véhicules,"4,77",,NOMBRE_MOYEN_DACCIDENTS_DE_LA_ROUTE_POUR_100_000_000_VEHICULES,,,,,Déplacement
+"Dégât materiel par accident  ",6264,€,DEGAT_MATERIEL_PAR_ACCIDENT_EUR,,,,,Déplacement
+Valeur de la vie statistique,3877066,€,VALEUR_DE_LA_VIE_STATISTIQUE_EUR,,,,,Déplacement
+Valeur blessé grave,484633,€,VALEUR_BLESSE_GRAVE_EUR,,,,,Déplacement
+Valeur blessé leger,19385,€,VALEUR_BLESSE_LEGER_EUR,,,,,Déplacement
+Valeur du temps en France,"9,97",€ par voy.h,VALEUR_DU_TEMPS_EN_FRANCE_EUR_PAR_VOYH,,,,,Déplacement
+Coût déplacement,"0,12",€ par voy.km,COUT_DEPLACEMENT_EUR_PAR_VOYKM,,,,,Déplacement
+Émission CO2 évités - îlot de fraîcheur - Bureaux,"26,4",gramme CO2eq par m2 par an,EMISSION_CO2_EVITES_ILOT_DE_FRAICHEUR_BUREAUX_GRAMME_CO2EQ_PAR_M2_PAR_AN,,,,,Ilot de fraicheur
+Émission CO2 évités - îlot de fraîcheur - Logement,15,gramme CO2eq par m2 par an,EMISSION_CO2_EVITES_ILOT_DE_FRAICHEUR_LOGEMENT_GRAMME_CO2EQ_PAR_M2_PAR_AN,,,,,Ilot de fraicheur
+"Pollution locale urbain très dense ","14,05",€ pour 100 veh.km,POLLUTION_LOCALE_URBAIN_TRES_DENSE_EUR_POUR_100_VEHKM,,,,,Déplacement
+Pollution locale urbain dense,"3,88",€ pour 100 veh.km,POLLUTION_LOCALE_URBAIN_DENSE_EUR_POUR_100_VEHKM,,,,,Déplacement
+Pollution locale urbain,"1,58",€ pour 100 veh.km,POLLUTION_LOCALE_URBAIN_EUR_POUR_100_VEHKM,,,,,Déplacement
+Pollution locale urbain diffus,"1,33",€ pour 100 veh.km,POLLUTION_LOCALE_URBAIN_DIFFUS_EUR_POUR_100_VEHKM,,,,,Déplacement
+Pollution locale interurbain,"0,97",€ pour 100 veh.km,POLLUTION_LOCALE_INTERURBAIN_EUR_POUR_100_VEHKM,,,,,Déplacement
+Décès pour 100 000 000 http://veh.km/ - milieu urbain très dense,"2,3","  pour 100 accidents",DECES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_TRES_DENSE__POUR_100_ACCIDENTS,,,,,Déplacement
+Décès pour 100 000 000 http://veh.km/ - milieu urbain dense,"3,1","  pour 100 accidents",DECES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_DENSE__POUR_100_ACCIDENTS,,,,,Déplacement
+Décès pour 100 000 000 http://veh.km/ - milieu urbain,3,"  pour 100 accidents",DECES_POUR_100_000_000_VEHKM_MILIEU_URBAIN__POUR_100_ACCIDENTS,,,,,Déplacement
+Décès pour 100 000 000 http://veh.km/ - milieu urbain diffus,"4,8","  pour 100 accidents",DECES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_DIFFUS__POUR_100_ACCIDENTS,,,,,Déplacement
+"Décès pour 100 000 000 http://veh.km/ - milieu urbain interurbain ","9,6"," pour 100 accidents",DECES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_INTERURBAIN__POUR_100_ACCIDENTS,,,,,Déplacement
+Émission CO2 évités - îlot de fraîcheur - Logement (1),15,gramme CO2eq par m2 par an,EMISSION_CO2_EVITES_ILOT_DE_FRAICHEUR_LOGEMENT_1_GRAMME_CO2EQ_PAR_M2_PAR_AN,,,,,Ilot de fraicheur
+Économie climatisation - îlot de fraicheur - Logement,"4,2",€ par menage,ECONOMIE_CLIMATISATION_ILOT_DE_FRAICHEUR_LOGEMENT_EUR_PAR_MENAGE,,,,,Ilot de fraicheur
+Économie climatisation - îlot de fraicheur - Bureaux et commerces,"0,07",€ par m2 par an,ECONOMIE_CLIMATISATION_ILOT_DE_FRAICHEUR_BUREAUX_ET_COMMERCES_EUR_PAR_M2_PAR_AN,,,,,Ilot de fraicheur
+Blessés graves pour 100 000 000 http://veh.km/ - milieu urbain très dense,"7,7"," pour 100 accidents",BLESSES_GRAVES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_TRES_DENSE__POUR_100_ACCIDENTS,,,,,Déplacement
+Blessés graves  pour 100 000 000 http://veh.km/ - milieu urbain dense,"11,9","  pour 100 accidents",BLESSES_GRAVES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_DENSE__POUR_100_ACCIDENTS,,,,,Déplacement
+"Blessés graves  pour 100 000 000 http://veh.km/ - milieu urbain ","12,3","  pour 100 accidents",BLESSES_GRAVES_POUR_100_000_000_VEHKM_MILIEU_URBAIN__POUR_100_ACCIDENTS,,,,,Déplacement
+Blessés graves  pour 100 000 000 http://veh.km/ - milieu urbain diffus,"23,4","  pour 100 accidents",BLESSES_GRAVES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_DIFFUS__POUR_100_ACCIDENTS,,,,,Déplacement
+Blessés graves  pour 100 000 000 http://veh.km/ - milieu urbain interurbain,"37,4"," pour 100 accidents",BLESSES_GRAVES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_INTERURBAIN__POUR_100_ACCIDENTS,,,,,Déplacement
+Blessés légers pour 100 000 000 http://veh.km/ - milieu urbain très dense,"123,2","  pour 100 accidents",BLESSES_LEGERS_POUR_100_000_000_VEHKM_MILIEU_URBAIN_TRES_DENSE__POUR_100_ACCIDENTS,,,,,Déplacement
+Blessés légers  pour 100 000 000 http://veh.km/ - milieu urbain dense,"110,9","  pour 100 accidents",BLESSES_LEGERS_POUR_100_000_000_VEHKM_MILIEU_URBAIN_DENSE__POUR_100_ACCIDENTS,,,,,Déplacement
+Blessés légers  pour 100 000 000 http://veh.km/ - milieu urbain,"115,8","  pour 100 accidents",BLESSES_LEGERS_POUR_100_000_000_VEHKM_MILIEU_URBAIN__POUR_100_ACCIDENTS,,,,,Déplacement
+Blessés légers  pour 100 000 000 http://veh.km/ - milieu urbain diffus,"106,3","  pour 100 accidents",BLESSES_LEGERS_POUR_100_000_000_VEHKM_MILIEU_URBAIN_DIFFUS__POUR_100_ACCIDENTS,,,,,Déplacement
+"Blessés légers pour 100 000 000 http://veh.km/ - milieu urbain interurbain ","101,6"," pour 100 accidents",BLESSES_LEGERS_POUR_100_000_000_VEHKM_MILIEU_URBAIN_INTERURBAIN__POUR_100_ACCIDENTS,,,,,Déplacement
+Accidents pour 100 000 000 veh.km,"4,77",,ACCIDENTS_POUR_100_000_000_VEHKM,,,,,Déplacement
+Émissions CO2eq - Véhicules - 2015,"157,2",g par veh.km,EMISSIONS_CO2EQ_VEHICULES_2015_G_PAR_VEHKM,,,,,Déplacement
+Émissions CO2eq - Véhicules - 2030,"120,9",g par veh.km,EMISSIONS_CO2EQ_VEHICULES_2030_G_PAR_VEHKM,,,,,Déplacement
+Émissions CO2eq - Véhicules - 2050,"87,2",g par veh.km,EMISSIONS_CO2EQ_VEHICULES_2050_G_PAR_VEHKM,,,,,Déplacement
+Surface par personne,32,m2,SURFACE_PAR_PERSONNE_M2,,,,,Zone d'influence
+Nombre moyen de personne par ménage,"2,2",,NOMBRE_MOYEN_DE_PERSONNE_PAR_MENAGE,,,,,Zone d'influence
+Consommation annuelle moyen d’un foyer,"4890,6",Kwh,CONSOMMATION_ANNUELLE_MOYEN_DUN_FOYER_KWH,,,,,Photovoltaïque
+Contenu CO2eq mix moyen France,55,gCO2 par kWh,CONTENU_CO2EQ_MIX_MOYEN_FRANCE_GCO2_PAR_KWH,,,,,Photovoltaïque
+Contenu CO2eq photovoltaïque,"80,1",gCO2 par kWh,CONTENU_CO2EQ_PHOTOVOLTAIQUE_GCO2_PAR_KWH,,,,,Photovoltaïque
+Coût d’exploitation - centrale PV - entretien,18,€ par Kwc,COUT_DEXPLOITATION_CENTRALE_PV_ENTRETIEN_EUR_PAR_KWC,2026,Comité de régulation de l'énergie 2026,,,Photovoltaïque
+Coût d’exploitation - centrale PV - impôts et taxes,"3,542",€ par Kwc,COUT_DEXPLOITATION_CENTRALE_PV_IMPOTS_ET_TAXES_EUR_PAR_KWC,2026,Comité de régulation de l'énergie 2026,,,Photovoltaïque
+Coût d’exploitation - centrale PV - loyer,7,€ par Kwc,COUT_DEXPLOITATION_CENTRALE_PV_LOYER_EUR_PAR_KWC,2026,Comité de régulation de l'énergie 2026,,,Photovoltaïque
+Coût d’installation - centrale PV - autre,85,€ par m2,COUT_DINSTALLATION_CENTRALE_PV_AUTRE_EUR_PAR_M2,2026,Comité de régulation de l'énergie 2026,,,Photovoltaïque
+Coût d’installation - centrale PV - études,40,€ par m2,COUT_DINSTALLATION_CENTRALE_PV_ETUDES_EUR_PAR_M2,2026,Comité de régulation de l'énergie 2026,,,Photovoltaïque
+Coût d’installation - centrale PV - Travaux,830,€ par m2,COUT_DINSTALLATION_CENTRALE_PV_TRAVAUX_EUR_PAR_M2,2026,Comité de régulation de l'énergie 2026,,,Photovoltaïque
+Emploi - exploitation centrale PV,"0,0002",emplois par Kwc,EMPLOI_EXPLOITATION_CENTRALE_PV_EMPLOIS_PAR_KWC,,,,,Photovoltaïque
+"Emploi - installation centrale PV ","0,0013",emplois par Kwc,EMPLOI_INSTALLATION_CENTRALE_PV_EMPLOIS_PAR_KWC,,,,,Photovoltaïque
+Revenus d’exploitation - centrale PV,75,€ par MWh,REVENUS_DEXPLOITATION_CENTRALE_PV_EUR_PAR_MWH,2026,Comité de régulation de l'énergie 2026,,,Photovoltaïque
+"Surface centrale photovoltaïque ",10,m2 par KWc,SURFACE_CENTRALE_PHOTOVOLTAIQUE_M2_PAR_KWC,,,,,Photovoltaïque
+Surface recommandée pour les accès aux panneaux,"0,88",m2 par KWc,SURFACE_RECOMMANDEE_POUR_LES_ACCES_AUX_PANNEAUX_M2_PAR_KWC,,,,,Photovoltaïque
+Surface recommandée pour les fondations des panneaux,"0,02",m2 par KWc,SURFACE_RECOMMANDEE_POUR_LES_FONDATIONS_DES_PANNEAUX_M2_PAR_KWC,,,,,Photovoltaïque
+Durée moyenne  contrat de revente - centrale PV,20,,DUREE_MOYENNE_CONTRAT_DE_REVENTE_CENTRALE_PV,,,,,Photovoltaïque
+Coût de sécurisation,22000,€ par ha par an,COUT_DE_SECURISATION_EUR_PAR_HA_PAR_AN,,,,,Dépenses liés aux friches
+Coût d’entretien des bâtiments,7,€ par m2 par an,COUT_DENTRETIEN_DES_BATIMENTS_EUR_PAR_M2_PAR_AN,,,,,Dépenses liés aux friches
+Coût débarras sauvage,900,€ par tonne,COUT_DEBARRAS_SAUVAGE_EUR_PAR_TONNE,,,,,Dépenses liés aux friches
+Débarras sauvage par habitant par an,"0,0047",tonne,DEBARRAS_SAUVAGE_PAR_HABITANT_PAR_AN_TONNE,,,,,Dépenses liés aux friches
+Débarras sauvage - ratio estimé,1,pourcentage,DEBARRAS_SAUVAGE_RATIO_ESTIME_POURCENTAGE,,,,,Dépenses liés aux friches
+Produits issus de la forêt,"0,0157",€ par an,PRODUITS_ISSUS_DE_LA_FORET_EUR_PAR_AN,,,,,Environnement
+Régulation des espèces invasives,"0,0034",€ par an,REGULATION_DES_ESPECES_INVASIVES_EUR_PAR_AN,,,,,Environnement
+Cycle de l'azote - prairie,"0,0069",€ par an,CYCLE_DE_LAZOTE_PRAIRIE_EUR_PAR_AN,,,,,Environnement
+Cycle de l'azote - zone humide,"0,0199",€ par an,CYCLE_DE_LAZOTE_ZONE_HUMIDE_EUR_PAR_AN,,,,,Environnement
+Service de pollinisation,"0,0092",€ par an,SERVICE_DE_POLLINISATION_EUR_PAR_AN,,,,,Environnement
+Bien-être et loisirs liés à la nature - Zone humide,"0,0234",€ par an,BIENETRE_ET_LOISIRS_LIES_A_LA_NATURE_ZONE_HUMIDE_EUR_PAR_AN,,,,,Environnement
+Bien-être et loisirs liés à la nature - Prairie,"0,0071",€ par an,BIENETRE_ET_LOISIRS_LIES_A_LA_NATURE_PRAIRIE_EUR_PAR_AN,,,,,Environnement
+Bien-être et loisirs liés à la nature - Forêt,"0,0315",€ par an,BIENETRE_ET_LOISIRS_LIES_A_LA_NATURE_FORET_EUR_PAR_AN,,,,,Environnement
+Cycle de l’eau - végétation permanente,"0,1356",€ par an,CYCLE_DE_LEAU_VEGETATION_PERMANENTE_EUR_PAR_AN,,,,,Environnement
+Cycle de l’eau - végétation non permanente,"0,0254",€ par an,CYCLE_DE_LEAU_VEGETATION_NON_PERMANENTE_EUR_PAR_AN,,,,,Environnement
+Régulation de l’eau - prairie et dépollution,"0,01184",€ par an,REGULATION_DE_LEAU_PRAIRIE_ET_DEPOLLUTION_EUR_PAR_AN,,,,,Environnement
+Régulation de l’eau - Zone humide,"0,08813",€ par an,REGULATION_DE_LEAU_ZONE_HUMIDE_EUR_PAR_AN,,,,,Environnement
+Érosion des sols,"0,025",€ par an,EROSION_DES_SOLS_EUR_PAR_AN,,,,,Environnement
+Valeur monétaire des émissions de CO2eq - 2020,90,€,VALEUR_MONETAIRE_DES_EMISSIONS_DE_CO2EQ_2020_EUR,,,,,Environnement
+Valeur monétaire des émissions de CO2eq - 2030,250,€,VALEUR_MONETAIRE_DES_EMISSIONS_DE_CO2EQ_2030_EUR,,,,,Environnement
+Valeur monétaire des émissions de CO2eq - 2040,500,€,VALEUR_MONETAIRE_DES_EMISSIONS_DE_CO2EQ_2040_EUR,,,,,Environnement
+Valeur monétaire des émissions de CO2eq - 2050,775,€,VALEUR_MONETAIRE_DES_EMISSIONS_DE_CO2EQ_2050_EUR,,,,,Environnement
+Dépenses exploitation agricole - céréales et oléagineux - loyer,130,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_CEREALES_ET_OLEAGINEUX_LOYER_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole - céréales et oléagineux - taxes et impots,20,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_CEREALES_ET_OLEAGINEUX_TAXES_ET_IMPOTS_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole - céréales et oléagineux - autres,1420,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_CEREALES_ET_OLEAGINEUX_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole - Maraîchage - loyer,320,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_MARAICHAGE_LOYER_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole - Maraîchage - taxes et impôts,120,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_MARAICHAGE_TAXES_ET_IMPOTS_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole - Maraîchage - autres,19260,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_MARAICHAGE_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole - horticulture - loyer,530,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_HORTICULTURE_LOYER_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole - horticulture - taxes et impôts,260,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_HORTICULTURE_TAXES_ET_IMPOTS_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+"Dépenses exploitation agricole - horticulture - autres ",31740,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_HORTICULTURE_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole - Viticulture - loyer,1010,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_VITICULTURE_LOYER_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole - Viticulture - taxes et impôts,120,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_VITICULTURE_TAXES_ET_IMPOTS_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole - Viticulture - autres,7240,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_VITICULTURE_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Fruits et autres cultures permanentes - taxes et impôts,60,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_FRUITS_ET_AUTRES_CULTURES_PERMANENTES_TAXES_ET_IMPOTS_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Fruits et autres cultures permanentes  - autres,6820,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_FRUITS_ET_AUTRES_CULTURES_PERMANENTES_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Fruits et autres cultures permanentes  - loyer,250,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_FRUITS_ET_AUTRES_CULTURES_PERMANENTES_LOYER_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Élevage bovin - impôts et taxes,20,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_ELEVAGE_BOVIN_IMPOTS_ET_TAXES_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Élevage bovin - loyer,110,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_ELEVAGE_BOVIN_LOYER_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Élevage bovin - autres,1930,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_ELEVAGE_BOVIN_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Élevage porcin - taxes et impôts,50,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_ELEVAGE_PORCIN_TAXES_ET_IMPOTS_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Élevage porcin - loyer,170,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_ELEVAGE_PORCIN_LOYER_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Élevage porcin - autres,10700,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_ELEVAGE_PORCIN_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Élevage de volailles et granivores - loyer,160,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_ELEVAGE_DE_VOLAILLES_ET_GRANIVORES_LOYER_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+"Dépenses exploitation agricole -  Élevage de volailles et granivores - autres ",4320,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_ELEVAGE_DE_VOLAILLES_ET_GRANIVORES_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Élevage de volailles et granivores - taxes et impôts,30,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_ELEVAGE_DE_VOLAILLES_ET_GRANIVORES_TAXES_ET_IMPOTS_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Élevage ovin et caprin - loyer,60,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_ELEVAGE_OVIN_ET_CAPRIN_LOYER_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Élevage ovin et caprin - taxes et impôts,10,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_ELEVAGE_OVIN_ET_CAPRIN_TAXES_ET_IMPOTS_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Élevage ovin et caprin - autres,1330,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_ELEVAGE_OVIN_ET_CAPRIN_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Polyculture / polyélevage - loyer,130,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_POLYCULTURE_POLYELEVAGE_LOYER_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Polyculture / polyélevage - taxes et impôts,20,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_POLYCULTURE_POLYELEVAGE_TAXES_ET_IMPOTS_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Grandes cultures légumières - loyer,220,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_GRANDES_CULTURES_LEGUMIERES_LOYER_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Polyculture / polyélevage - autres,2200,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_POLYCULTURE_POLYELEVAGE_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+"Dépenses exploitation agricole -  Grandes cultures légumières - autres ",2630,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_GRANDES_CULTURES_LEGUMIERES_AUTRES_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation
+Dépenses exploitation agricole -  Grandes cultures légumières - taxes et impôts,30,€ par ha par an,DEPENSES_EXPLOITATION_AGRICOLE_GRANDES_CULTURES_LEGUMIERES_TAXES_ET_IMPOTS_EUR_PAR_HA_PAR_AN,,,,,Dépenses d’exploitation

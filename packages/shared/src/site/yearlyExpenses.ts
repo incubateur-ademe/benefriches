@@ -1,3 +1,4 @@
+import { REFERENCE_DATA } from "@benefriches/reference-data";
 import z from "zod";
 
 import { computeEstimatedPropertyTaxesAmount } from "../financial/propertyTaxes";
@@ -38,11 +39,16 @@ export const siteYearlyExpenseSchema = z.object({
 
 export type SiteYearlyExpense = z.infer<typeof siteYearlyExpenseSchema>;
 
-export const SECURITY_COST_BY_HECTARE_PER_YEAR = 22000;
-export const MAINTENANCE_COST_BY_BUILDING_SQUARE_METER_PER_YEAR = 7;
-export const ILLEGAL_DUMPING_COST_PER_TON = 900;
-export const ILLEGAL_DUMPING_TON_PER_INHABITANT_PER_YEAR = 0.0047;
-export const ILLEGAL_DUMPING_ESTIMATED_RATIO = 1 / 100;
+export const SECURITY_COST_BY_HECTARE_PER_YEAR =
+  REFERENCE_DATA.COUT_DE_SECURISATION_EUR_PAR_HA_PAR_AN.value;
+export const MAINTENANCE_COST_BY_BUILDING_SQUARE_METER_PER_YEAR =
+  REFERENCE_DATA.COUT_DENTRETIEN_DES_BATIMENTS_EUR_PAR_M2_PAR_AN.value;
+export const ILLEGAL_DUMPING_COST_PER_TON =
+  REFERENCE_DATA.COUT_DEBARRAS_SAUVAGE_EUR_PAR_TONNE.value;
+export const ILLEGAL_DUMPING_TON_PER_INHABITANT_PER_YEAR =
+  REFERENCE_DATA.DEBARRAS_SAUVAGE_PAR_HABITANT_PAR_AN_TONNE.value;
+export const ILLEGAL_DUMPING_ESTIMATED_RATIO =
+  REFERENCE_DATA.DEBARRAS_SAUVAGE_RATIO_ESTIME_POURCENTAGE.value / 100;
 
 export const computeIllegalDumpingDefaultCost = (population: number) => {
   return roundEstimatedValue(

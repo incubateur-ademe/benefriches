@@ -1,6 +1,8 @@
+import { REFERENCE_DATA } from "@benefriches/reference-data";
+
 const DEFAULT_IMPACT_RADIUS = 500;
-const SQUARE_METERS_PER_PERSON = 32;
-const PERSONS_PER_HOUSEHOLD = 2.2;
+const SQUARE_METERS_PER_PERSON = REFERENCE_DATA.SURFACE_PAR_PERSONNE_M2.value;
+const PERSONS_PER_HOUSEHOLD = REFERENCE_DATA.NOMBRE_MOYEN_DE_PERSONNE_PAR_MENAGE.value;
 
 type Props = {
   siteSquareMetersSurfaceArea: number;

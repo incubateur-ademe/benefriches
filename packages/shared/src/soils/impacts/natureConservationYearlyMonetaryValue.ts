@@ -1,6 +1,4 @@
-const WET_LAND_ECOSYSTEMIC_SERVICES_MONETARY_VALUE_EURO_PER_SQUARE_METER = 0.0234;
-const ENVIRONMENTAL_AMENITIES_PRAIRIE_MONETARY_VALUE_EURO_PER_SQUARE_METER = 0.0071;
-const ENVIRONMENTAL_AMENITIES_FOREST_MONETARY_VALUE_EURO_PER_SQUARE_METER = 0.0315;
+import { REFERENCE_DATA } from "@benefriches/reference-data";
 
 type NatureAndRelatedWellnessProps = {
   prairieSurfaceArea?: number;
@@ -13,29 +11,29 @@ export const computeNatureRelatedWellnessAndLeisureMonetaryValue = ({
   wetLandSurfaceArea = 0,
 }: NatureAndRelatedWellnessProps) => {
   const prairieEnvironmentalAmenities =
-    prairieSurfaceArea * ENVIRONMENTAL_AMENITIES_PRAIRIE_MONETARY_VALUE_EURO_PER_SQUARE_METER;
+    prairieSurfaceArea *
+    REFERENCE_DATA.BIENETRE_ET_LOISIRS_LIES_A_LA_NATURE_PRAIRIE_EUR_PAR_AN.value;
   const forestEnvironmentalAmenities =
-    forestSurfaceArea * ENVIRONMENTAL_AMENITIES_FOREST_MONETARY_VALUE_EURO_PER_SQUARE_METER;
+    forestSurfaceArea * REFERENCE_DATA.BIENETRE_ET_LOISIRS_LIES_A_LA_NATURE_FORET_EUR_PAR_AN.value;
 
   const environmentalAmenities = prairieEnvironmentalAmenities + forestEnvironmentalAmenities;
   const wetLandEcosystemServices =
-    wetLandSurfaceArea * WET_LAND_ECOSYSTEMIC_SERVICES_MONETARY_VALUE_EURO_PER_SQUARE_METER;
+    wetLandSurfaceArea *
+    REFERENCE_DATA.BIENETRE_ET_LOISIRS_LIES_A_LA_NATURE_ZONE_HUMIDE_EUR_PAR_AN.value;
 
   return environmentalAmenities + wetLandEcosystemServices;
 };
 
-const WATER_CYCLE_PERMANENT_VEGETATION_MONETARY_VALUE_EURO_PER_SQUARE_METER = 0.1356;
-const WATER_CYCLE_NON_PERMANENT_VEGETATION_MONETARY_VALUE_EURO_PER_SQUARE_METER = 0.0254;
 export const computeWaterCycleMonetaryValue = (
   surfaceWithPermanentVegetation: number,
   permeableSurfaceWithoutPermanentVegetation: number,
 ) => {
   const permanentVegetation =
     surfaceWithPermanentVegetation *
-    WATER_CYCLE_PERMANENT_VEGETATION_MONETARY_VALUE_EURO_PER_SQUARE_METER;
+    REFERENCE_DATA.CYCLE_DE_LEAU_VEGETATION_PERMANENTE_EUR_PAR_AN.value;
   const other =
     permeableSurfaceWithoutPermanentVegetation *
-    WATER_CYCLE_NON_PERMANENT_VEGETATION_MONETARY_VALUE_EURO_PER_SQUARE_METER;
+    REFERENCE_DATA.CYCLE_DE_LEAU_VEGETATION_NON_PERMANENTE_EUR_PAR_AN.value;
 
   return permanentVegetation + other;
 };
@@ -46,8 +44,7 @@ type WaterRegulationProps = {
   forestSurfaceArea?: number;
   decontaminatedSurfaceArea?: number;
 };
-const WATER_REGULATION_MONETARY_VALUE_EURO_PER_PRAIRIE_FOREST_DECONTAMINATED_SQUARE_METER = 0.01184;
-const WATER_REGULATION_MONETARY_VALUE_EURO_PER_WET_LAND_SQUARE_METER = 0.08813;
+
 export const computeWaterRegulationMonetaryValue = ({
   prairieSurfaceArea = 0,
   wetLandSurfaceArea = 0,
@@ -56,44 +53,38 @@ export const computeWaterRegulationMonetaryValue = ({
 }: WaterRegulationProps) => {
   return (
     (forestSurfaceArea + prairieSurfaceArea + decontaminatedSurfaceArea) *
-      WATER_REGULATION_MONETARY_VALUE_EURO_PER_PRAIRIE_FOREST_DECONTAMINATED_SQUARE_METER +
-    wetLandSurfaceArea * WATER_REGULATION_MONETARY_VALUE_EURO_PER_WET_LAND_SQUARE_METER
+      REFERENCE_DATA.REGULATION_DE_LEAU_PRAIRIE_ET_DEPOLLUTION_EUR_PAR_AN.value +
+    wetLandSurfaceArea * REFERENCE_DATA.REGULATION_DE_LEAU_ZONE_HUMIDE_EUR_PAR_AN.value
   );
 };
 
-const POLLINATION_MONETARY_VALUE_EURO_PER_SQUARE_METER = 0.0092;
 export const computePollinisationMonetaryValue = (surfaceWithEcosystemBenefits: number) => {
-  return surfaceWithEcosystemBenefits * POLLINATION_MONETARY_VALUE_EURO_PER_SQUARE_METER;
+  return surfaceWithEcosystemBenefits * REFERENCE_DATA.SERVICE_DE_POLLINISATION_EUR_PAR_AN.value;
 };
 
-const FOREST_RELATED_PRODUCT_MONETARY_VALUE_EURO_PER_SQUARE_METER = 0.0157;
 export const computeForestRelatedProductMonetaryValue = (forestSurfaceArea: number) => {
-  return forestSurfaceArea * FOREST_RELATED_PRODUCT_MONETARY_VALUE_EURO_PER_SQUARE_METER;
+  return forestSurfaceArea * REFERENCE_DATA.PRODUITS_ISSUS_DE_LA_FORET_EUR_PAR_AN.value;
 };
 
 type NitrogenCycleProps = { prairieSurfaceArea?: number; wetLandSurfaceArea?: number };
-const NITROGEN_CYCLE_PRAIRIE_MONETARY_VALUE_EURO_PER_SQUARE_METER = 0.0069;
-const NITROGEN_CYCLE_WET_LAND_MONETARY_VALUE_EURO_PER_SQUARE_METER = 0.0199;
 export const computeNitrogenCycleMonetaryValue = ({
   prairieSurfaceArea = 0,
   wetLandSurfaceArea = 0,
 }: NitrogenCycleProps) => {
-  const prairie = prairieSurfaceArea * NITROGEN_CYCLE_PRAIRIE_MONETARY_VALUE_EURO_PER_SQUARE_METER;
-  const wetLand = wetLandSurfaceArea * NITROGEN_CYCLE_WET_LAND_MONETARY_VALUE_EURO_PER_SQUARE_METER;
+  const prairie = prairieSurfaceArea * REFERENCE_DATA.CYCLE_DE_LAZOTE_PRAIRIE_EUR_PAR_AN.value;
+  const wetLand = wetLandSurfaceArea * REFERENCE_DATA.CYCLE_DE_LAZOTE_ZONE_HUMIDE_EUR_PAR_AN.value;
 
   return prairie + wetLand;
 };
 
-const SOIL_EROSION_MONETARY_VALUE_EURO_PER_SQUARE_METER = 0.025;
 export const computeSoilErosionMonetaryValue = (surfaceWithEcosystemBenefits: number) => {
-  return surfaceWithEcosystemBenefits * SOIL_EROSION_MONETARY_VALUE_EURO_PER_SQUARE_METER;
+  return surfaceWithEcosystemBenefits * REFERENCE_DATA.EROSION_DES_SOLS_EUR_PAR_AN.value;
 };
 
-const INVASIVE_SPECIES_REGULATION_MONETARY_VALUE_EURO_PER_SQUARE_METER = 0.0034;
 export const computeInvasiveSpeciesRegulationMonetaryValue = (
   surfaceWithEcosystemBenefits: number,
 ) => {
   return (
-    surfaceWithEcosystemBenefits * INVASIVE_SPECIES_REGULATION_MONETARY_VALUE_EURO_PER_SQUARE_METER
+    surfaceWithEcosystemBenefits * REFERENCE_DATA.REGULATION_DES_ESPECES_INVASIVES_EUR_PAR_AN.value
   );
 };

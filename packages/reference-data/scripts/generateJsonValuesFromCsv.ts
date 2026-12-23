@@ -6,13 +6,15 @@ import { z } from "zod";
 const schema = z.object({
   label: z.string(),
   value: z.number(),
-  unit: z.enum(["%", "€", "kgCO2e", "kWh", "habitants"]),
-  source: z.object({
-    label: z.string().min(1),
-    url: z.url().optional(),
-  }),
-  year: z.number().int(),
-  updatedAt: z.string().min(1),
+  unit: z.string(),
+  source: z
+    .object({
+      label: z.string().optional(),
+      url: z.url().optional(),
+    })
+    .optional(),
+  year: z.number().int().optional(),
+  updatedAt: z.string().min(1).optional(),
 });
 
 const path = fileURLToPath(import.meta.resolve("../data/values.csv"));
@@ -26,19 +28,24 @@ const rows = csvToJson
 
 const data = Object.fromEntries(
   rows.map((l) => {
-    const cle = l["Clé"]?.trim();
+    const cle = l["Cléd'identificationdanslecode"]?.trim();
     const brut = l["Valeur"]?.replace(/\s/g, "").replace(",", ".");
     const valeur = Number(brut);
     if (!cle || !brut || Number.isNaN(valeur)) {
       throw new Error(`Ligne invalide : ${JSON.stringify(l)}`);
     }
+    const sourceLabel = l["Source"] || undefined;
+    const sourceUrl = l["Url"] || undefined;
     return [
       cle,
       schema.parse({
         label: l["Libellé"],
         value: valeur,
         unit: l["Unité"],
-        source: { label: l["Source"], url: l["Url"] || undefined },
+        source:
+          sourceUrl || sourceLabel
+            ? { label: sourceLabel, url: sourceUrl }
+            : undefined,
         year: Number(l["Annéederéférence"]) || undefined,
         updatedAt: l["Vérifiéle"] || undefined,
       }),

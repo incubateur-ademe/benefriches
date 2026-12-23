@@ -1,3 +1,5 @@
+import { REFERENCE_DATA } from "@benefriches/reference-data";
+
 import type { TExpense } from "../../financial";
 import { roundEstimatedValue } from "../../services/round-numbers/roundEstimatedValue";
 
@@ -7,9 +9,9 @@ export type PhotovoltaicInstallationExpense = TExpense<
 
 // All data from Comité de régulation de l'énergie 2026
 export const PHOTOVOLTAIC_POWER_PLANT_ECONOMICAL_RATIO_EURO_PER_KWC = {
-  works: 830,
-  technicalStudyAmount: 40,
-  other: 85,
+  works: REFERENCE_DATA.COUT_DINSTALLATION_CENTRALE_PV_TRAVAUX_EUR_PAR_M2.value,
+  technicalStudyAmount: REFERENCE_DATA.COUT_DINSTALLATION_CENTRALE_PV_ETUDES_EUR_PAR_M2.value,
+  other: REFERENCE_DATA.COUT_DINSTALLATION_CENTRALE_PV_AUTRE_EUR_PAR_M2.value,
 };
 
 const computeDefaultPhotovoltaicWorksAmountExpenses = (electricalPowerKWc: number) => {

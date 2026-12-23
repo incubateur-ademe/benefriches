@@ -1,10 +1,11 @@
+import { REFERENCE_DATA } from "@benefriches/reference-data";
+
 // 10 000 m² pour 1000 kWc
-export const PHOTOVOLTAIC_RATIO_M2_PER_KWC = 10;
+export const PHOTOVOLTAIC_RATIO_M2_PER_KWC =
+  REFERENCE_DATA.SURFACE_CENTRALE_PHOTOVOLTAIQUE_M2_PAR_KWC.value;
 
-export const AVERAGE_PHOTOVOLTAIC_CONTRACT_DURATION_IN_YEARS = 20;
-
-const RECOMMENDED_M2_PER_KWC_FOR_ACCESS_PATHS = 0.88;
-const RECOMMENDED_M2_PER_KWC_FOR_FOUNDATIONS = 0.02;
+export const AVERAGE_PHOTOVOLTAIC_CONTRACT_DURATION_IN_YEARS =
+  REFERENCE_DATA.DUREE_MOYENNE_CONTRAT_DE_REVENTE_CENTRALE_PV.value;
 
 export const getRecommendedPowerKWcFromPhotovoltaicPanelsSurfaceArea = (
   photovoltaicPanelsSurfaceArea: number,
@@ -21,11 +22,17 @@ export const getRecommendedPhotovoltaicPanelsSurfaceAreaFromElectricalPower = (
 export const getRecommendedPhotovoltaicPanelsAccessPathSurfaceArea = (
   photovoltaicInstallationElectricalPowerKWc: number,
 ) => {
-  return photovoltaicInstallationElectricalPowerKWc * RECOMMENDED_M2_PER_KWC_FOR_ACCESS_PATHS;
+  return (
+    photovoltaicInstallationElectricalPowerKWc *
+    REFERENCE_DATA.SURFACE_RECOMMANDEE_POUR_LES_ACCES_AUX_PANNEAUX_M2_PAR_KWC.value
+  );
 };
 
 export const getRecommendedPhotovoltaicPanelsFoundationsSurfaceArea = (
   photovoltaicInstallationElectricalPowerKWc: number,
 ) => {
-  return photovoltaicInstallationElectricalPowerKWc * RECOMMENDED_M2_PER_KWC_FOR_FOUNDATIONS;
+  return (
+    photovoltaicInstallationElectricalPowerKWc *
+    REFERENCE_DATA.SURFACE_RECOMMANDEE_POUR_LES_FONDATIONS_DES_PANNEAUX_M2_PAR_KWC.value
+  );
 };

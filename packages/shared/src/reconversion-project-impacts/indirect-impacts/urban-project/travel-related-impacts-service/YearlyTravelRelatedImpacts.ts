@@ -1,3 +1,5 @@
+import { REFERENCE_DATA as rd } from "@benefriches/reference-data";
+
 import type {
   BuildingsUseDistribution,
   UrbanProjectUseWithBuilding,
@@ -6,24 +8,25 @@ import { BUILDINGS_ECONOMIC_ACTIVITY_USE } from "../../../../reconversion-projec
 import { filterObjectWithKeys, sumObjectValues } from "../../../../services";
 import { InfluenceAreaService } from "../../influence-area-service/InfluenceAreaService";
 
-const AVOIDED_KILOMETER_FOR_TRAVELERS = 1.2;
-const PERCENT_OF_PEOPLE_IMPACTED = 0.5;
-const PEOPLE_PER_VEHICULE = 1.45;
-const AVERAGE_TIME_SAVED_IN_HOURS = 2 / 60;
-const DAYS_IMPACTED_PER_YEAR_FOR_INHABITANTS = 365;
-const DAYS_IMPACTED_PER_YEAR_FOR_WORKERS = 220;
+const AVOIDED_KILOMETER_FOR_TRAVELERS = rd.KILOMETRES_EVITES_PAR_VOYAGEUR.value;
+const PERCENT_OF_PEOPLE_IMPACTED = rd.PERSONNES_IMPACTEES_POURCENTAGE.value / 100;
+const PEOPLE_PER_VEHICULE = rd.PERSONNE_PAR_VEHICULE.value;
+const AVERAGE_TIME_SAVED_IN_HOURS = rd.TEMPS_DE_DEPLACEMENT_GAGNE_MIN_PAR_PERSONNE.value / 60;
+const DAYS_IMPACTED_PER_YEAR_FOR_INHABITANTS = rd.NOMBRE_DE_JOURS_IMPACTES_PAR_RESIDENT.value;
+const DAYS_IMPACTED_PER_YEAR_FOR_WORKERS = rd.NOMBRE_DE_JOURS_IMPACTES_PAR_TRAVAILLEUR.value;
 
-const OFFICE_SQUARE_METERS_PER_WORKER = 15;
-const OTHER_ECONOMIC_ACTIVITY_SQUARE_METERS_PER_WORKER = 70;
+const OFFICE_SQUARE_METERS_PER_WORKER = rd.SURFACE_POUR_UN_EMPLOYE_BUREAUX_M2.value;
+const OTHER_ECONOMIC_ACTIVITY_SQUARE_METERS_PER_WORKER =
+  rd.SURFACE_POUR_UN_EMPLOYE_LOCAUX_ARTISANAUX_INDUSTRIELS_M2.value;
 
-const NB_OF_ACCIDENTS_PER_100000000_VEHICULES = 4.77;
+const NB_OF_ACCIDENTS_PER_100000000_VEHICULES = rd.ACCIDENTS_POUR_100_000_000_VEHKM.value;
 
-const PROPERTY_DAMAGE_EURO_VALUE = 6264;
-const STATISTICAL_LIFE_EURO_VALUE = 3_877_066;
-const SEVERE_INJURY_EURO_VALUE = 484_633;
-const MINOR_INJURY_EURO_VALUE = 19_385;
-const FRENCH_TIME_EURO_VALUE_PER_HOUR = 9.97;
-const TRAVEL_COST_EURO_PER_KILOMETER = 0.12;
+const PROPERTY_DAMAGE_EURO_VALUE = rd.DEGAT_MATERIEL_PAR_ACCIDENT_EUR.value;
+const STATISTICAL_LIFE_EURO_VALUE = rd.VALEUR_DE_LA_VIE_STATISTIQUE_EUR.value;
+const SEVERE_INJURY_EURO_VALUE = rd.VALEUR_BLESSE_GRAVE_EUR.value;
+const MINOR_INJURY_EURO_VALUE = rd.VALEUR_BLESSE_LEGER_EUR.value;
+const FRENCH_TIME_EURO_VALUE_PER_HOUR = rd.VALEUR_DU_TEMPS_EN_FRANCE_EUR_PAR_VOYH.value;
+const TRAVEL_COST_EURO_PER_KILOMETER = rd.COUT_DEPLACEMENT_EUR_PAR_VOYKM.value;
 
 const PUBLIC_CULTURAL_AND_SPORTS_FACILITIES: UrbanProjectUseWithBuilding[] = [
   "OTHER_CULTURAL_PLACE",
@@ -213,57 +216,83 @@ export class YearlyTravelRelatedImpacts extends InfluenceAreaService {
     const municipalDensity = this.municipalDensityInhabitantPerSquareMeter * 1000000;
 
     if (municipalDensity < 37) {
-      return 0.97 / 100;
+      return rd.POLLUTION_LOCALE_INTERURBAIN_EUR_POUR_100_VEHKM.value / 100;
     } else if (municipalDensity < 450) {
-      return 1.33 / 100;
+      return rd.POLLUTION_LOCALE_URBAIN_DIFFUS_EUR_POUR_100_VEHKM.value / 100;
     } else if (municipalDensity < 1500) {
-      return 1.58 / 100;
+      return rd.POLLUTION_LOCALE_URBAIN_EUR_POUR_100_VEHKM.value / 100;
     } else if (municipalDensity < 4500) {
-      return 3.88 / 100;
+      return rd.POLLUTION_LOCALE_URBAIN_DENSE_EUR_POUR_100_VEHKM.value / 100;
     } else {
-      return 14.05 / 100;
+      return rd.POLLUTION_LOCALE_URBAIN_TRES_DENSE_EUR_POUR_100_VEHKM.value / 100;
     }
   }
 
   protected get deathsRatioPerAccident() {
     if (this.cityPopulation < 5000) {
-      return 9.6 / 100;
+      return (
+        rd.DECES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_INTERURBAIN__POUR_100_ACCIDENTS.value / 100
+      );
     } else if (this.cityPopulation < 20000) {
-      return 4.8 / 100;
+      return rd.DECES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_DIFFUS__POUR_100_ACCIDENTS.value / 100;
     } else if (this.cityPopulation < 50000) {
-      return 3 / 100;
+      return rd.DECES_POUR_100_000_000_VEHKM_MILIEU_URBAIN__POUR_100_ACCIDENTS.value / 100;
     } else if (this.cityPopulation < 100000) {
-      return 3.1 / 100;
+      return rd.DECES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_DENSE__POUR_100_ACCIDENTS.value / 100;
     } else {
-      return 2.3 / 100;
+      return (
+        rd.DECES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_TRES_DENSE__POUR_100_ACCIDENTS.value / 100
+      );
     }
   }
 
   protected get severeInjuriesRatioPerAccident() {
     if (this.cityPopulation < 5000) {
-      return 37.4 / 100;
+      return (
+        rd.BLESSES_GRAVES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_INTERURBAIN__POUR_100_ACCIDENTS
+          .value / 100
+      );
     } else if (this.cityPopulation < 20000) {
-      return 23.4 / 100;
+      return (
+        rd.BLESSES_GRAVES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_DIFFUS__POUR_100_ACCIDENTS.value /
+        100
+      );
     } else if (this.cityPopulation < 50000) {
-      return 12.3 / 100;
+      return rd.BLESSES_GRAVES_POUR_100_000_000_VEHKM_MILIEU_URBAIN__POUR_100_ACCIDENTS.value / 100;
     } else if (this.cityPopulation < 100000) {
-      return 11.9 / 100;
+      return (
+        rd.BLESSES_GRAVES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_DENSE__POUR_100_ACCIDENTS.value / 100
+      );
     } else {
-      return 7.7 / 100;
+      return (
+        rd.BLESSES_GRAVES_POUR_100_000_000_VEHKM_MILIEU_URBAIN_TRES_DENSE__POUR_100_ACCIDENTS
+          .value / 100
+      );
     }
   }
 
   protected get minorInjuriesRatioPerAccident() {
     if (this.cityPopulation < 5000) {
-      return 101.6 / 100;
+      return (
+        rd.BLESSES_LEGERS_POUR_100_000_000_VEHKM_MILIEU_URBAIN_INTERURBAIN__POUR_100_ACCIDENTS
+          .value / 100
+      );
     } else if (this.cityPopulation < 20000) {
-      return 106.3 / 100;
+      return (
+        rd.BLESSES_LEGERS_POUR_100_000_000_VEHKM_MILIEU_URBAIN_DIFFUS__POUR_100_ACCIDENTS.value /
+        100
+      );
     } else if (this.cityPopulation < 50000) {
-      return 115.8 / 100;
+      return rd.BLESSES_LEGERS_POUR_100_000_000_VEHKM_MILIEU_URBAIN__POUR_100_ACCIDENTS.value / 100;
     } else if (this.cityPopulation < 100000) {
-      return 110.9 / 100;
+      return (
+        rd.BLESSES_LEGERS_POUR_100_000_000_VEHKM_MILIEU_URBAIN_DENSE__POUR_100_ACCIDENTS.value / 100
+      );
     } else {
-      return 123.2 / 100;
+      return (
+        rd.BLESSES_LEGERS_POUR_100_000_000_VEHKM_MILIEU_URBAIN_TRES_DENSE__POUR_100_ACCIDENTS
+          .value / 100
+      );
     }
   }
 

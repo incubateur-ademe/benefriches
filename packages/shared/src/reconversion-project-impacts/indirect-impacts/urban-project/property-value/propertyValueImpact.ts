@@ -1,3 +1,5 @@
+import { REFERENCE_DATA } from "@benefriches/reference-data";
+
 import { TRANSFER_TAX_PERCENT_PER_TRANSACTION } from "../../../../financial";
 import { roundToInteger, sumList } from "../../../../services";
 import type { SumOnEvolutionPeriodService } from "../../../../sum-on-evolution-period/SumOnEvolutionPeriodService";
@@ -37,8 +39,8 @@ const FRICHE_REMOVAL_AND_RENATURATION_PRICE_RISES = [
   },
 ];
 
-const SOCIAL_HOUSING_SHARE = 0.2;
-const AVERAGE_HOUSE_HOLDING_PERIOD = 33;
+const SOCIAL_HOUSING_SHARE = REFERENCE_DATA.PART_DES_LOGEMENT_SOCIAUX_POURCENTAGE.value / 100;
+const AVERAGE_HOUSE_HOLDING_PERIOD = REFERENCE_DATA.DUREE_MOYENNE_DETENTION_LOGEMENT_ANNEES.value;
 
 type Props = {
   siteSurfaceArea: number;
