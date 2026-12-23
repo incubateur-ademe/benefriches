@@ -10,7 +10,7 @@ cp -vr .tooling .tmp-build/.tooling
 
 # Copy reference-data package sources (buildpack will build it — skip node_modules and dist)
 mkdir -p .tmp-build/packages/reference-data
-cp -rv packages/reference-data/src packages/reference-data/package.json packages/reference-data/tsconfig.json packages/reference-data/tsdown.config.ts .tmp-build/packages/reference-data/
+cp -rv packages/reference-data/src packages/reference-data/scripts packages/reference-data/data packages/reference-data/package.json packages/reference-data/tsconfig.json packages/reference-data/tsdown.config.ts .tmp-build/packages/reference-data/
 
 # Copy shared package sources (buildpack will build it — skip node_modules and dist)
 mkdir -p .tmp-build/packages/shared
