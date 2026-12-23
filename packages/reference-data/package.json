@@ -16,7 +16,7 @@
     "data/seeds"
   ],
   "scripts": {
-    "convert": "node scripts/generateJsonValuesFromCsv.ts",
+    "convert": "node scripts/generateJsonValuesFromCsv.ts && prettier --write src/values.ts",
     "build": "pnpm run convert && tsdown",
     "dev": "tsdown --watch",
     "test": "pnpm run convert && node --import=tsx --test 'src/**/*.spec.ts'",
